@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Göz Kapağı Hastalıkları | Prof. Dr. Özlem Eşki Yücel</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.teal { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .teal .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 16 • OKÜLOPLASTİ VE KAPAK HASTALIKLARI</span>
+      <h1>Göz Kapağı Hastalıkları: Enfeksiyonlar, Pozisyon Bozuklukları ve Tümörler</h1>
+      <p>Prof. Dr. Özlem Eşki Yücel Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. GÖZ KAPAĞI ANATOMİSİ VE BEZLERİ -->
+    <section>
+      <h2>1. Göz Kapağı Lamel Yapısı, Retraktörleri ve Bezleri</h2>
+      <div class="grid-2">
+        <div class="card teal">
+          <div class="card-title">🧱 Ön ve Arka Lamel Ayrımı (Grey Line)</div>
+          <ul>
+            <li><strong>Marjinal Kenar (Grey Line / Gri Çizgi):</strong> Kapağı cerrahi olarak <strong>ön lamel</strong> ve <strong>arka lamel</strong> diye ikiye ayırır.</li>
+            <li><strong>Ön Lamel:</strong> Vücuttaki en ince deri (subkutan yağ dokusu yoktur → ödem/ekimoz kolay yayılır) + <strong>m. orbicularis oculi</strong> (7. CN — kapağı kapatır).</li>
+            <li><strong>Arka Lamel:</strong> Sıkı bağ dokusu iskelet <strong>Tarsus</strong> (üstte 10 mm, altta 5 mm; içinde <em>Meibomius bezleri</em>) + <strong>Palpebral konjonktiva</strong>.</li>
+            <li><strong>Orbital Septum:</strong> Periosttan tarsa/levatora uzanır; yüzeyel enfeksiyonların (preseptal selülit) orbita içine (orbital selülit) geçmesini önleyen anatomik bariyerdir.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">⚙️ Kapak Retraktörleri (Açıcı Kaslar) &amp; Bezler</div>
+          <ul>
+            <li><strong>Levator Palpebra Süperior (LPS — 3. CN):</strong> Üst göz kapağının ana açıcısıdır (~15 mm kaldırır).</li>
+            <li><strong>Müller Kası (Sempatik İnnervasyon):</strong> Tarsın üst kenarına yapışır (~2 mm kaldırır). <em>Horner sendromunda</em> felcine bağlı hafif pitozis gelişir!</li>
+            <li><strong>Bezler:</strong>
+              <br>• <em>Moll bezleri:</em> Modifiye apokrin ter bezleri (kirpik dibine açılır).
+              <br>• <em>Zeiss bezleri:</em> Modifiye sebase yağ bezleri (kirpik dibine açılır).
+              <br>• <em>Meibomius bezleri:</em> Tars içinde yer alır, gözyaşının lipid tabakasını üretir.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF ŞEMA: HORDEOLUM VS ŞALAZYON -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔎 İnteraktif Ayırıcı Tanı: Dış Arpacık, İç Arpacık ve Şalazyon</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setLidLesion('ext', this)">Hordeolum Eksterna (Dış Arpacık)</button>
+            <button class="sim-btn" onclick="setLidLesion('int', this)">Hordeolum İnterna (İç Arpacık)</button>
+            <button class="sim-btn" onclick="setLidLesion('chal', this)">Şalazyon (Kronik Granülom)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Sagital Kapak Kesiti -->
+          <g transform="translate(55,15)">
+            <!-- Ön lamel -->
+            <path d="M 35,10 L 35,155 Q 55,175 75,155 L 75,10 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="12" y="85" font-size="10.5" font-weight="bold" fill="#9a3412" transform="rotate(-90 22,85)">ÖN LAMEL (Cilt + Kas)</text>
+            <!-- Arka lamel (Tars) -->
+            <rect x="75" y="25" width="42" height="125" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <text x="126" y="95" font-size="10.5" font-weight="bold" fill="#334155">ARKA LAMEL (Tars)</text>
+            <!-- Kirpik -->
+            <path d="M 55,165 Q 35,180 20,175" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+
+            <!-- Lezyon Odakları -->
+            <circle id="lExt" cx="52" cy="145" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+            <circle id="lInt" cx="96" cy="105" r="16" fill="#ef4444" stroke="#991b1b" stroke-width="2" visibility="hidden"/>
+            <circle id="lChal" cx="96" cy="85" r="18" fill="#a855f7" stroke="#6b21a8" stroke-width="2" visibility="hidden"/>
+          </g>
+
+          <rect x="245" y="18" width="470" height="170" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+          <text id="lTitle" x="262" y="44" font-size="14" font-weight="bold" fill="#0f766e">Hordeolum Eksterna (Dış Arpacık)</text>
+          <text id="lL1" x="262" y="68" font-size="12" fill="#134e4a">• Tutulan Yapı: Ön lameldeki kirpik folikülü ve ZEİSS / MOLL bezlerinin</text>
+          <text id="lL2" x="262" y="85" font-size="12" fill="#134e4a">  akut stafilokoksik (S. aureus) süpüratif apsesidir.</text>
+          <text id="lL3" x="262" y="106" font-size="12" fill="#134e4a">• Klinik: Kirpik dibinde akut ağrılı, kızarık, hassas şişlik; cilde doğru</text>
+          <text id="lL4" x="262" y="123" font-size="12" fill="#134e4a">  baş verir ve drene olur.</text>
+          <text id="lL5" x="262" y="148" font-size="12" font-weight="bold" fill="#0f766e">• Tedavi: Sıcak pansuman + topikal antibiyotik pomad (gerekirse insizyon).</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. BLEFARİT, KAPAK POZİSYON VE KİRPİK BOZUKLUKLARI -->
+    <section>
+      <h2>2. Blefarit, Kapak Pozisyon Bozuklukları ve Kirpik Hastalıkları</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Tablo</th>
+            <th style="width:44%;">Alt Tipler ve Klinik Özellikler</th>
+            <th style="width:34%;">Tedavi Yaklaşımı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Blefarit</strong><br><em>(Kapak Kenarı İnflamasyonu)</em></td>
+            <td>• <strong>Anterior (Stafilokoksik &amp; Seboreik):</strong> Kirpik diplerinde kepeklenme/kabuklanma, hiperemi, telenjiektazi.<br>• <strong>Posterior (Meibomianit):</strong> Meibomius bezi disfonksiyonu, köpüklü gözyaşı ve buharlaşmaya bağlı kuru göz.</td>
+            <td>Sıcak kompres + kirpik dibi temizliği (bebek şampuanı/özel mendil) + kapak masajı + kısa süreli topikal AB + düşük doz steroid.</td>
+          </tr>
+          <tr>
+            <td><strong>Pitozis</strong><br><em>(Üst Kapak Düşüklüğü)</em></td>
+            <td>• <strong>Miyojenik:</strong> <strong>Konjenital pitozis</strong> (en sık — levator kas fibrozu; aşağı bakışta kapak yukarıda kalır = <em>lid lag</em>), Myastenia gravis, KPEO.<br>• <strong>Nörojenik:</strong> <strong>3. CN felci</strong> (ağır pitozis + dışa/aşağı kayma + midriyazis) ve <strong>Horner sendromu</strong> (hafif 2 mm pitozis + miyozis + anhidrozis).<br>• <strong>Aponevrotik:</strong> Senil (en sık edinsel tip — kapak kıvrımı yükselir), travma, kontakt lens.<br>• <strong>Mekanik:</strong> Tümör, ödem, nörofibrom.</td>
+            <td>• Pupil eksenini kapatıyorsa <strong>deprivasyon ambliyopisini</strong> önlemek için erken cerrahi.<br>• Levator fonksiyonu iyiyse <em>levator rezeksiyonu</em>; çok kötüyse <em>frontalis askı</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Ektropiyon</strong><br><em>(Kapağın Dışa Dönmesi)</em></td>
+            <td>• <strong>İnvolüsyonel (Senil):</strong> En sık; kantal tendon ve tars gevşekliği → epifora ve konjonktiva keratinizasyonu.<br>• <strong>Paralitik:</strong> <strong>7. CN (Fasiyal) felci</strong> (lagoftalmus + keratit riski!).<br>• <strong>Skatrisyel &amp; Konjenital.</strong></td>
+            <td>Lubrikan/sunî gözyaşı + Horizontal kapak sıkılaştırma (<em>lateral tarsal strip</em>), paralitikte tarsorafi / altın ağırlık.</td>
+          </tr>
+          <tr>
+            <td><strong>Entropiyon</strong><br><em>(Kapağın İçe Dönmesi)</em></td>
+            <td>• <strong>İnvolüsyonel (Senil):</strong> Preseptal orbiküler kasın yukarı kayması (<em>overriding</em>) ve retraktör zayıflığı.<br>• <strong>Skatrisyel:</strong> <strong>Trahom</strong>, kimyasal yanık, Stevens-Johnson sendromu, oküler sikatrisiyel pemfigoid.</td>
+            <td>Kirpikler korneayı çizdiği için kornea ülseri riski vardır → Retraktör tamiri / cerrahi düzeltme.</td>
+          </tr>
+          <tr>
+            <td><strong>Kirpik Bozuklukları</strong></td>
+            <td>• <strong>Trikiyazis:</strong> Normal yerinden çıkan kirpiklerin içe (korneaya) dönmesi.<br>• <strong>Distikiyazis:</strong> Arka lameldeki Meibomius orifislerinden ikinci sıra kirpik çıkması.<br>• <strong>Poliyozis:</strong> Kirpik beyazlaması (VKH, sempatik oftalmi, blefarit).<br>• <strong>Madarozis:</strong> Kirpik dökülmesi (<strong>malign kapak tümörü</strong> şüphesi uyandırır!).</td>
+            <td>Epilasyon, elektroliz, kriyoterapi veya cerrahi rezeksiyon.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. GÖZ KAPAĞI TÜMÖRLERİ -->
+    <section>
+      <h2>3. Göz Kapağının Benign ve Malign Tümörleri</h2>
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">🟡 Sık Görülen Benign Kapak Lezyonları</div>
+          <ul>
+            <li><strong>Skuamöz Papillom:</strong> En sık benign kapak lezyonudur (HPV ilişkili, karnabahar/saplı görünüm).</li>
+            <li><strong>Seboreik Keratoz (Bazal Hücreli Papillom):</strong> Yaşlılarda yapıştırılmış gibi duran kahverengi-siyah hiperkeratotik plak.</li>
+            <li><strong>Ksantelazma:</strong> Medial kantus çevresinde sarı, düz kolesterol plakları (olguların ~%50'sinde hiperlipidemi eşlik eder).</li>
+            <li><strong>Moll ve Zeiss Kistleri:</strong> Moll kisti (sudoriferöz) saydam/sıvı dolu; Zeiss kisti (sebase) sarımsı içeriklidir.</li>
+            <li><strong>Kapiller Hemanjiyom:</strong> Bebeklikte çilek görünümü; pupili kapatıp ambliyopi yaparsa <strong>oral propranolol</strong> verilir.</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <div class="card-title">🚨 Malign Kapak Tümörleri (Madarozis &amp; Ülserasyon!)</div>
+          <ul>
+            <li><strong>1. Bazal Hücreli Karsinom (BCC — %90):</strong> Kapakların <strong>en sık malign tümörüdür</strong>. En sık <strong>alt kapak ve medial kantusta</strong> yerleşir. İnci tanesi gibi kabarık kenarlı, ortası ülsere (<em>rodent ülser</em>) nodül; lokal invazivdir, <strong>uzak/lenfatik metastaz yapmaz</strong>.</li>
+            <li><strong>2. Skuamöz Hücreli Karsinom (SCC — %5):</strong> 2. en sık malign tümör; güneş maruziyeti/aktinik keratoz zemininde gelişir. BCC'den daha agresiftir, <strong>perinöral ve lenfatik metastaz yapar</strong>.</li>
+            <li><strong>3. Sebase Bez Karsinomu (Meibomian):</strong> Üst kapakta daha sıktır; <strong>tekrarlayan şalazyon veya tek taraflı kronik blefariti taklit eder</strong> ("masquerade sendromu") — prognozu en kötü, metastaz riski yüksek tümördür!</li>
+            <li><strong>4. Malign Melanom &amp; Kaposi Sarkomu (HHV-8 / AIDS).</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setLidLesion(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('lExt').setAttribute('visibility', type === 'ext' ? 'visible' : 'hidden');
+    document.getElementById('lInt').setAttribute('visibility', type === 'int' ? 'visible' : 'hidden');
+    document.getElementById('lChal').setAttribute('visibility', type === 'chal' ? 'visible' : 'hidden');
+
+    const t = document.getElementById('lTitle');
+    const l1 = document.getElementById('lL1');
+    const l2 = document.getElementById('lL2');
+    const l3 = document.getElementById('lL3');
+    const l4 = document.getElementById('lL4');
+    const l5 = document.getElementById('lL5');
+
+    if (type === 'ext') {
+      t.textContent = 'Hordeolum Eksterna (Dış Arpacık)';
+      l1.textContent = '• Tutulan Yapı: Ön lameldeki kirpik folikülü ve ZEİSS / MOLL bezlerinin';
+      l2.textContent = '  akut stafilokoksik (S. aureus) süpüratif apsesidir.';
+      l3.textContent = '• Klinik: Kirpik dibinde akut ağrılı, kızarık, hassas şişlik; cilde doğru';
+      l4.textContent = '  baş verir ve drene olur.';
+      l5.textContent = '• Tedavi: Sıcak pansuman + topikal antibiyotik pomad (gerekirse insizyon).';
+    } else if (type === 'int') {
+      t.textContent = 'Hordeolum İnterna (İç Arpacık)';
+      l1.textContent = '• Tutulan Yapı: Arka lameldeki MEİBOMİUS bezinin akut stafilokoksik';
+      l2.textContent = '  (S. aureus) apsesidir.';
+      l3.textContent = '• Klinik: Dış arpacıktan daha büyük ve daha ağrılıdır; tars içinde olduğu';
+      l4.textContent = '  için genellikle konjonktival yüze doğru açılır.';
+      l5.textContent = '• Tedavi: Sıcak pansuman + topikal antibiyotik (gerekirse vertikal insizyon).';
+    } else {
+      t.textContent = 'Şalazyon (Kronik Lipogranülomatöz İnflamasyon)';
+      l1.textContent = '• Tutulan Yapı: Meibomius bezi kanalının tıkanması sonucu lipid salgısının';
+      l2.textContent = '  tarsa sızmasıyla gelişen STERİL kronik lipogranülomdur (enfeksiyon değil!).';
+      l3.textContent = '• Klinik: Kapak içinde yavaş büyüyen, AĞRISIZ, sert, yuvarlak nodül.';
+      l4.textContent = '• Uyarı: İleri yaşta aynı yerde tekrarlıyorsa SEBASE BEZ KARSİNOMU dışla!';
+      l5.textContent = '• Tedavi: Lezyon içi triamsinolon enjeksiyonu veya konjonktival küretaj.';
+    }
+  }
+</script>
+</body>
+</html>

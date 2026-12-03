@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konjonktivitler | Prof. Dr. Ertuğrul Can</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.teal { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .teal .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 09 • OKÜLER YÜZEY HASTALIKLARI</span>
+      <h1>Konjonktivitler: Anatomi, Klinik Reaksiyonlar ve Alt Tipler</h1>
+      <p>Prof. Dr. Ertuğrul Can Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. ANATOMİ VE KLİNİK REAKSİYONLAR -->
+    <section>
+      <h2>1. Konjonktiva Anatomisi ve Temel Klinik Reaksiyonlar</h2>
+      <div class="grid-2">
+        <div class="card teal">
+          <div class="card-title">🔬 Anatomik Bölümler ve Görevleri</div>
+          <ul>
+            <li><strong>Yapısı:</strong> Göz kapaklarının iç yüzünü ve ön sklerayı örten ince, şeffaf, vaskülarize mukozal membrandır.</li>
+            <li><strong>3 Bölümü:</strong> (1) <em>Palpebral konjonktiva</em> (tarsa sıkı yapışık), (2) <em>Forniks</em> (gevşek katlantılı; <strong>Krause ve Wolfring</strong> yardımcı gözyaşı bezleri buradadır), (3) <em>Bulber konjonktiva</em> (limbusta radial <strong>Vogt palizatları</strong> ile sonlanır; nazalde <strong>plica semilunaris</strong> ve <strong>karünkül</strong> bulunur).</li>
+            <li><strong>Görevleri:</strong> Mekanik ve immünolojik bariyer, aköz gözyaşı (%10) ve goblet hücrelerinden <strong>müsin</strong> salgısı.</li>
+            <li><strong>Lenfatik Drenaj:</strong> Mediali submandibular, laterali <strong>preauriküler lenf nodlarına</strong> drene olur.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">👁️ Konjonktival Reaksiyon Tipleri</div>
+          <ul>
+            <li><strong>Konjonktival İnjeksiyon vs. Siliyer İnjeksiyon:</strong> Konjonktivitlerde hiperemi diffüzdür ve <strong>limbustan uzaklaştıkça (fornikste) artar</strong>; siliyer injeksiyon ise limbus çevresinde morumsu-kırmızıdır (keratit/üveit/akut glokom!).</li>
+            <li><strong>Kemozis:</strong> Konjonktiva ödemi (akut alerjide şiddetli, kronikte orbital bası).</li>
+            <li><strong>Psödomembran vs. Gerçek Membran:</strong> Psödomembran koagüle eksüdadır, kolayca soyulur; <strong>gerçek membran</strong> epiteli infiltre eder, soyulunca <strong>kanama yapar</strong> (şiddetli adenovirüs, gonokok, <em>Corynebacterium diphtheriae</em>, SJS).</li>
+            <li><strong>Preauriküler LAP (+) Yapanlar:</strong> <strong>Viral (adenovirüs), Klamidyal, Gonokoksik</strong> konjonktivit ve <strong>Parinaud okuloglandüler sendromu</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF ŞEMA: FOLİKÜLER VS PAPİLLER -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔎 İnteraktif Ayırıcı Tanı: Foliküler vs. Papiller Konjonktiva Reaksiyonu</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setConjReact('follicle', this)">Foliküler Reaksiyon (Viral / Klamidya)</button>
+            <button class="sim-btn" onclick="setConjReact('papilla', this)">Papiller Reaksiyon (Alerjik / Bakteriyel / KL)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Sol: Histolojik Kesit -->
+          <g id="layerFollicle">
+            <rect x="40" y="135" width="270" height="40" fill="#cbd5e1" stroke="#475569"/>
+            <text x="145" y="160" font-size="12" font-weight="bold" fill="#1e293b">Tars / Stroma</text>
+            <!-- Kubbe şeklinde lenfoid foliküller, damarlar çevresinde -->
+            <ellipse cx="105" cy="105" rx="34" ry="28" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <ellipse cx="180" cy="105" rx="36" ry="30" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <ellipse cx="255" cy="105" rx="32" ry="26" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <!-- Çevresel damarlar -->
+            <path d="M 70,135 Q 70,80 105,76 Q 140,80 142,135" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <path d="M 142,135 Q 145,75 180,74 Q 215,75 218,135" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <text x="72" y="55" font-size="11.5" font-weight="bold" fill="#854d0e">Damarlar Folikülün ÇEVRESİNDEDİR</text>
+
+            <rect x="340" y="20" width="375" height="165" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="358" y="45" font-size="14" font-weight="bold" fill="#b45309">Foliküler Reaksiyon (Lenfoid Hiperplazi)</text>
+            <text x="358" y="68" font-size="12" fill="#78350f">• Görünüm: Pirinç tanesi gibi yuvarlak, sarımsı-beyaz, yarı saydam</text>
+            <text x="358" y="85" font-size="12" fill="#78350f">  kabarık lezyonlar; kan damarları lezyonun tabanında/çevresindedir.</text>
+            <text x="358" y="106" font-size="12" fill="#78350f">• Yerleşim: En belirgin olarak ALT FORNİKSTE izlenir (Trahomda üst tars).</text>
+            <text x="358" y="128" font-size="12" font-weight="bold" fill="#92400e">• Başlıca Nedenleri (Vİ-KLA-TO):</text>
+            <text x="358" y="146" font-size="12" fill="#78350f">  1. Viral konjonktivitler (Adenovirüs, HSV, Molluscum)</text>
+            <text x="358" y="163" font-size="12" fill="#78350f">  2. Klamidyal konjonktivitler  3. Topikal ilaç toksisitesi (Brimonidin vb.)</text>
+          </g>
+
+          <g id="layerPapilla" visibility="hidden">
+            <rect x="40" y="135" width="270" height="40" fill="#cbd5e1" stroke="#475569"/>
+            <text x="145" y="160" font-size="12" font-weight="bold" fill="#1e293b">Tars / Stroma</text>
+            <!-- Mozaik / Kaldırım taşı papiller ve santral vasküler demet -->
+            <path d="M 65,135 L 65,78 L 135,78 L 135,135 Z" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+            <line x1="100" y1="135" x2="100" y2="85" stroke="#dc2626" stroke-width="3"/>
+            <path d="M 140,135 L 140,75 L 210,75 L 210,135 Z" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+            <line x1="175" y1="135" x2="175" y2="82" stroke="#dc2626" stroke-width="3"/>
+            <path d="M 215,135 L 215,80 L 285,80 L 285,135 Z" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+            <line x1="250" y1="135" x2="250" y2="87" stroke="#dc2626" stroke-width="3"/>
+            <text x="68" y="55" font-size="11.5" font-weight="bold" fill="#be123c">Santral Fibrovasküler Damar Çekirdeği</text>
+
+            <rect x="340" y="20" width="375" height="165" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+            <text x="358" y="45" font-size="14" font-weight="bold" fill="#0f766e">Papiller Reaksiyon (Vasküler-Epitel Hiperplazisi)</text>
+            <text x="358" y="68" font-size="12" fill="#134e4a">• Görünüm: Tepesi düz, kırmızı, poligonal mozaik görünümü; ortasında</text>
+            <text x="358" y="85" font-size="12" fill="#134e4a">  santral damar yumağı vardır. &gt;1 mm ise "Dev Papilla / Kaldırım Taşı".</text>
+            <text x="358" y="106" font-size="12" fill="#134e4a">• Yerleşim: En sık ÜST PALPEBRAL (TARSAL) konjonktivada görülür.</text>
+            <text x="358" y="128" font-size="12" font-weight="bold" fill="#0f766e">• Başlıca Nedenleri:</text>
+            <text x="358" y="146" font-size="12" fill="#134e4a">  1. Alerjik konjonktivitler (Vernal, Atopik, Mevsimsel)</text>
+            <text x="358" y="163" font-size="12" fill="#134e4a">  2. Kontakt lens / protez / sütür  3. Akut bakteriyel konjonktivit &amp; Blefarit</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. BAKTERİYEL VE KLAMİDYAL KONJONKTİVİTLER -->
+    <section>
+      <h2>2. Bakteriyel ve Klamidyal Konjonktivitler</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Klinik Tablo</th>
+            <th style="width:22%;">Etken</th>
+            <th style="width:32%;">Klinik Özellikler &amp; Bulgular</th>
+            <th style="width:26%;">Tanı &amp; Tedavi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Akut Bakteriyel Konjonktivit</strong></td>
+            <td><em>S. pneumoniae</em> (en sık), <em>S. aureus</em>, <em>H. influenzae</em></td>
+            <td>&lt;3 hafta; sabah kirpikleri yapıştıran <strong>pürülan akıntı</strong>, difüz konjonktival injeksiyon, kemozis. Genelde kendini sınırlar.</td>
+            <td>Rutinde kültür gerekmez (yenidoğan, immünsüprese, yanıtsız veya hiperakutta kültür alınır). Topikal ampirik AB (florokinolon, aminoglikozid, fusidik asit).</td>
+          </tr>
+          <tr>
+            <td><strong>Hiperakut Gonokoksik Konjonktivit</strong></td>
+            <td><em>Neisseria gonorrhoeae</em> (Gram - diplokok)</td>
+            <td><strong>Oftalmolojik acil!</strong> Çok hızlı ve şiddetli pürülan sekresyon, belirgin kapak ödemi, membran, preauriküler LAP. Sağlam kornea epitelini delip <strong>kornea erimesi ve perforasyon</strong> yapar!</td>
+            <td>Gram boyama + Çikolata / Thayer-Martin agar. Keratit varsa hospitalizasyon + <strong>IV/IM Seftriakson</strong> + topikal florokinolon + sık SF yıkama.</td>
+          </tr>
+          <tr>
+            <td><strong>Erişkin İnklüzyon (Klamidya) Konjonktiviti</strong></td>
+            <td><em>Chlamydia trachomatis</em> <strong>Serotip D–K</strong></td>
+            <td>Okülogenital enfeksiyon (genital sekresyondan otoinokülasyon). Subakut mukopürülan akıntı, <strong>alt fornikste geniş foliküller</strong>, preauriküler LAP, üst korneada periferik infiltrat/mikropannus.</td>
+            <td>Direkt immünofloresan / McCoy kültür (intrasitoplazmik inklüzyon). <strong>Sistemik Doksisiklin veya Azitromisin</strong> + topikal eritromisin/tetrasiklin.</td>
+          </tr>
+          <tr>
+            <td><strong>Trahom</strong></td>
+            <td><em>Chlamydia trachomatis</em> <strong>Serotip A, B, Ba, C</strong></td>
+            <td>Kötü hijyen, sinek/temasla bulaş. Üst tarsal konjonktivada foliküller → nekroz sonrası limbusta <strong>Herbert çukurları</strong>, üst korneada <strong>pannus</strong>, kronik dönemde tarsa paralel lineer <strong>Arlt çizgisi</strong>, trikiyazis ve skatrisyel entropiyon → körlük!</td>
+            <td>SAFE stratejisi: Cerrahi (entropiyon), Antibiyotik (oral <strong>Azitromisin</strong> / topikal tetrasiklin), Yüz temizliği, Çevre hijyeni.</td>
+          </tr>
+          <tr>
+            <td><strong>Yenidoğan Konjonktiviti (Ophthalmia Neonatorum)</strong></td>
+            <td>1. Kimyasal (ilk 24 sa)<br>2. <em>N. gonorrhoeae</em> (2–5. gün — en ağır)<br>3. <em>C. trachomatis</em> (5–14. gün — en sık)</td>
+            <td>Doğum kanalından bulaşır. Yenidoğan klamidyasında lenfoid doku gelişmediği için <strong>folikül YOKTUR</strong>, psödomembran görülebilir ve pnömoni/otit eşlik edebilir.</td>
+            <td>Profilaksi: <strong>%2.5 Povidon-iyot</strong> veya eritromisin pomad.<br>Gonokokta: IV Seftriakson.<br>Klamidyada: <strong>Sistemik (oral) Eritromisin</strong> (pnömoniyi önlemek için!).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. VİRAL VE ALERJİK KONJONKTİVİTLER -->
+    <section>
+      <h2>3. Viral ve Alerjik Konjonktivitler</h2>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">🦠 Viral Konjonktivitler (Adenovirüs — En Sık)</div>
+          <ul>
+            <li><strong>Bulaş:</strong> Zarfsız DNA virüsüdür; çok bulaşıcıdır (el-göz teması, havlu, damla şişeleri, havuz). Genelde bir gözde başlayıp günler içinde diğerine geçer.</li>
+            <li><strong>Klinik Formlar:</strong> (1) Basit foliküler konjonktivit, (2) <em>Faringokonjonktival ateş</em> (Serotip 3, 7 — ateş + farenjit + konjonktivit), (3) <strong>Epidemik Keratokonjonktivit (EKC — Serotip 8, 19, 37)</strong>.</li>
+            <li><strong>Bulgular:</strong> Sulu-seröz akıntı, <strong>periauriküler LAP</strong>, alt fornikste foliküller, subkonjonktival hemoraji, psödomembran. EKC'de 7–14. günde görmeyi azaltan <strong>subepitelyal korneal infiltratlar (SEİ)</strong> gelişir.</li>
+            <li><strong>Tedavi:</strong> Soğuk kompres, prezervansız suni gözyaşı, hijyen eğitimi. Görmeyi bozan SEİ gelişirse düşük doz <strong>topikal steroid</strong> (yavaş azaltılarak kesilir).</li>
+            <li><strong>Diğer Viral:</strong> <em>Molluscum contagiosum</em> (kapak kenarında göbekli nodül → kronik foliküler konjonktivit; tedavisi lezyon eksizyonu) ve <em>Akut hemorajik konjonktivit</em> (Enterovirüs 70 / Coxsackie A24).</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <div class="card-title">🌸 Alerjik Konjonktivitler (Primer Semptom: KAŞINTI!)</div>
+          <ul>
+            <li><strong>Akut Alerjik Rinokonjonktivit (Mevsimsel / Perennial):</strong> Tip I (IgE) aşırı duyarlılık. Şiddetli kaşıntı, sulanma, belirgin kemozis. Tedavi: Soğuk kompres, topikal antihistaminik + mast hücre stabilizatörü (olopatadin, ketotifen).</li>
+            <li><strong>Vernal Keratokonjonktivit (Bahar Nezlesi):</strong> Tip I + Tip IV; genç erkek çocuklarda bilateral, ilkbaharda alevlenir. Üst tarsta dev <strong>"kaldırım taşı" (cobblestone) papillalar</strong>, limbusta <strong>Horner-Trantas noktaları</strong> (dejenere eozinofil kümeleri) ve korneada <strong>kalkan (shield) ülseri</strong> görülür. Tedavi: Antihistaminik/mast hücre stab., alevlenmede kısa süreli topikal steroid ve <strong>siklosporin</strong>.</li>
+            <li><strong>Atopik Keratokonjonktivit:</strong> Tip IV; erişkin atopik dermatit hastalarında yıl boyu sürer, alt/üst tarsta papilla + konjonktival skarlaşma (semblefaron) yapar.</li>
+            <li><strong>Dev Papiller Konjonktivit (Kontakt Lens / Sütür):</strong> Mekanik + alerjik irritasyon; lens kullanımına ara verilir ve lens materyali değiştirilir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setConjReact(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('layerFollicle').setAttribute('visibility', type === 'follicle' ? 'visible' : 'hidden');
+    document.getElementById('layerPapilla').setAttribute('visibility', type === 'papilla' ? 'visible' : 'hidden');
+  }
+</script>
+</body>
+</html>

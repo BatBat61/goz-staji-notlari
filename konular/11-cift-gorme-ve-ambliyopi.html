@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çift Görme (Diplopi) ve Ambliyopi | Prof. Dr. Leyla Şahin</title>
+<style>
+  :root {
+    --primary: #7c3aed;
+    --primary-light: #f5f3ff;
+    --primary-border: #ddd6fe;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.purple { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .purple .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 11 • PEDİATRİK OFTALMOLOJİ &amp; NÖRO-OFTALMOLOJİ</span>
+      <h1>Çift Görme (Diplopi) ve Ambliyopi (Göz Tembelliği)</h1>
+      <p>Prof. Dr. Leyla Şahin (Niyaz) Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- BÖLÜM 1: DİPLOPİ -->
+    <section>
+      <h2>1. Çift Görme (Diplopi): Klinik Yaklaşım ve Ayırıcı Tanı</h2>
+      <p><strong>İlk ve En Kritik Soru:</strong> <em>"Bir gözünü kapattığında çift görme geçiyor mu?"</em><br>
+      • Tek göz kapatıldığında <strong>geçmiyorsa (sağlam göz kapatılıp hasta göz açıkken bile çift görüyorsa) → Monoküler Diplopi</strong> (Oküler optik/medya patolojisi).<br>
+      • Herhangi bir göz kapatıldığında <strong>kayboluyorsa → Binoküler Diplopi</strong> (İki göz aksının paralelliğinin bozulması — nörolojik/orbital/kas patolojisi!).</p>
+
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">👁️ Monoküler Diplopi Nedenleri (Oküler Kaynaklı)</div>
+          <ul>
+            <li><strong>Kırma Kusurları &amp; Kornea:</strong> Düzensiz astigmatizma, <strong>keratokonus</strong>, kornea opasiteleri/skarları, kuru göz.</li>
+            <li><strong>İris Patolojileri:</strong> <strong>Polikori</strong> (iridodiyaliz veya cerrahi/lazer iridektomi sonrası birden fazla pupilla açıklığı).</li>
+            <li><strong>Lens Patolojileri:</strong> Katarakt (özellikle nükleer/kortikal) ve <strong>lens subluksasyonu / dislokasyonu</strong> (travma, Marfan sendromu, homosistinüri, Ehlers-Danlos).</li>
+            <li><strong>Retina:</strong> Maküla distorsiyonu (epiretinal membran, maküler ödem).</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <div class="card-title">👀 Binoküler Diplopi Nedenleri (Sistemik / Nörolojik)</div>
+          <ul>
+            <li><strong>Kranial Sinir Felçleri (3., 4., 6. CN):</strong> Diyabet/HT (mikrovasküler iskemi — 3 ayda spontan düzelebilir), <strong>intrakraniyal anevrizma (PCom — 3. CN!)</strong>, kitle, KİBAS (6. CN), kafa travması (4. CN).</li>
+            <li><strong>Nöromüsküler Kavşak:</strong> <strong>Myastenia Gravis</strong> (gün içinde/yorgunlukla artan pitozis + değişken diplopi; buz testi ve edrofonyum/neostigmin pozitif).</li>
+            <li><strong>Orbital / Mekanik Kısıtlılık:</strong> <strong>Tiroid oftalmopati</strong> (en sık inferior ve medial rektus tutulumu), <strong>Blow-out kırığı</strong> (inferior rektus sıkışması — zorlu düksiyon testi +), orbital tümörler, yüksek anizometropi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF ŞEMA: 3., 4., 6. KRANİAL SİNİR FELÇLERİ -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🧭 İnteraktif Simülasyon: Sağ Göz Kranial Sinir Felçleri ve Kompansatuar Baş Pozisyonu</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setPalsy('cn3', this)">Sağ 3. CN (N. Oculomotorius)</button>
+            <button class="sim-btn" onclick="setPalsy('cn4', this)">Sağ 4. CN (N. Trochlearis)</button>
+            <button class="sim-btn" onclick="setPalsy('cn6', this)">Sağ 6. CN (N. Abducens)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Sağ Göz -->
+          <g transform="translate(145,102)">
+            <ellipse cx="0" cy="0" rx="72" ry="40" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <g id="pRightEye" transform="translate(-22,12)">
+              <circle cx="0" cy="0" r="26" fill="#60a5fa"/>
+              <circle id="pPupR" cx="0" cy="0" r="14" fill="#0f172a"/>
+            </g>
+            <!-- Pitozis Kapağı -->
+            <path id="pPtosis" d="M -72,0 A 72,40 0 0,1 72,0 L 72,14 L -72,14 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <text x="-55" y="-50" font-size="12" font-weight="bold" fill="#b91c1c">SAĞ GÖZ (Felçli)</text>
+          </g>
+
+          <!-- Sol Göz (Sağlam) -->
+          <g transform="translate(335,102)">
+            <ellipse cx="0" cy="0" rx="72" ry="40" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <circle cx="0" cy="0" r="26" fill="#60a5fa"/>
+            <circle cx="0" cy="0" r="9" fill="#0f172a"/>
+            <text x="-52" y="-50" font-size="12" font-weight="bold" fill="#0f766e">SOL GÖZ (Sağlam)</text>
+          </g>
+
+          <!-- Sağ Bilgi Kutusu -->
+          <rect x="435" y="18" width="285" height="170" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+          <text id="pTitle" x="450" y="44" font-size="13.5" font-weight="bold" fill="#5b21b6">Sağ 3. CN (N. Oculomotorius) Felci</text>
+          <text id="pL1" x="450" y="68" font-size="11.8" fill="#4c1d95">• Sadece LR (6. CN) ve SO (4. CN) sağlamdır →</text>
+          <text id="pL2" x="450" y="85" font-size="11.8" fill="#4c1d95">  Göz DIŞA ve AŞAĞI ("down and out") kayar.</text>
+          <text id="pL3" x="450" y="106" font-size="11.8" fill="#4c1d95">• Levator felci → Tam PİTOZİS (çift görmeyi örter).</text>
+          <text id="pL4" x="450" y="127" font-size="11.8" font-weight="bold" fill="#b91c1c">• Pupilla Dilate (Midriazis) ise: PCom</text>
+          <text id="pL5" x="450" y="144" font-size="11.8" font-weight="bold" fill="#b91c1c">  ANEVRİZMASI basısı acil dışlanmalıdır!</text>
+          <text id="pL6" x="450" y="168" font-size="11.5" fill="#6d28d9">• Tedavi: İlk 6 ay göz kapama / Fresnel prizma.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: AMBLİYOPİ -->
+    <section>
+      <h2>2. Ambliyopi (Göz Tembelliği): Patogenez, Nedenler ve Tedavi</h2>
+      <p><strong>Ambliyopi:</strong> Göz ve görme yollarında organik/anatomik bir patoloji olmamasına rağmen, erken çocukluk dönemindeki (özellikle <strong>ilk 2 yıl en kritik</strong>, ~8–10 yaşa kadar plastisite sürer) anormal görsel deneyime bağlı olarak beyin oksipital korteksinin bir gözden gelen görüntüyü baskılaması (<strong>kortikal supresyon</strong>) sonucu gelişen, gözlükle düzeltilemeyen görme keskinliği azalmasıdır (iki göz arası ≥2 Snellen sırası fark).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Ambliyopi Tipi</th>
+            <th style="width:42%;">Mekanizma ve Klinik Özellik</th>
+            <th style="width:36%;">Tedavi Prensibi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Şaşılık (Strabismik) Ambliyopisi</strong><br><em>(En sık tip)</em></td>
+            <td>Kayan gözün foveasına düşen farklı görüntü erişkinde diplopi yaparken, çocukta korteks tarafından <strong>aktif olarak suprese edilir</strong>. En sık sabit tek taraflı ezotropyada gelişir (alternan şaşılıkta gelişmez!).</td>
+            <td>Kırma kusuru düzeltmesi + <strong>Sağlam gözün kapatılması (Oklüzyon)</strong> + ardından şaşılık cerrahisi.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Anizometropik Ambliyopi</strong></td>
+            <td>İki göz arasındaki kırma kusuru farkı (özellikle <strong>hipermetropide &gt;1.5–2 D</strong>, astigmatizmada &gt;1.5 D) nedeniyle bir gözün retinasına sürekli bulanık görüntü düşer ve o göz baskılanır. Dışarıdan kayma olmadığı için <strong>en geç fark edilen</strong> tiptir!</td>
+            <td>Tam sikloplejik gözlük / <strong>kontakt lens</strong> reçetesi + Kapama (oklüzyon) tedavisi.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Ametropik (İzoametropik) Ambliyopi</strong></td>
+            <td>Her iki gözde de yüksek ve düzeltilmemiş kırma kusuru (ör. &gt;+5 D hipermetropi) bulunmasına bağlı bilateral görme azlığıdır.</td>
+            <td>Tam refraktif düzeltme (gözlük).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Deprivasyon (Yoksunluk) Ambliyopisi</strong><br><em>(En ağır ve acil tip!)</em></td>
+            <td>Görme aksını kapatan ortam bulanıklığına bağlı ışığın retinaya ulaşamamasıdır: <strong>Konjenital katarakt</strong>, pupil örten konjenital pitozis, kornea opasitesi, vitreus hemorajisi.</td>
+            <td><strong>Acil cerrahi!</strong> Konjenital kataraktta <strong>ilk 6–8 hafta</strong> içinde katarakt alınmalı + afakik düzeltme + yoğun kapama tedavisi başlanmalıdır.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card teal">
+        <div class="card-title">🩹 Ambliyopi Tedavisinde Altın Kurallar</div>
+        <ul>
+          <li><strong>1. Basamak:</strong> Varsa ortam bulanıklığını kaldır (katarakt/pitozis cerrahisi) ve <strong>tam sikloplejik kırma kusuru düzeltmesini</strong> ver.</li>
+          <li><strong>2. Basamak (Oklüzyon / Kapama Tedavisi):</strong> <strong>İyi gören (sağlam) göz</strong> günde belirli saatlerde (genelde 2–6 saat/gün) kapatılarak tembel gözün kortikal bağlantıları çalıştırılır. (Alternatif: Sağlam göze %1 atropin damlatarak <em>penalizasyon</em>).</li>
+          <li><strong>Kritik Yaş Sınırı:</strong> Tedaviye ne kadar erken başlanırsa başarı o kadar yüksektir; <strong>9–10 yaşından sonra</strong> görsel korteks plastisitesi kapandığı için kapama tedavisi genellikle etkili olmaz!</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setPalsy(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const eye = document.getElementById('pRightEye');
+    const pup = document.getElementById('pPupR');
+    const ptosis = document.getElementById('pPtosis');
+    const t = document.getElementById('pTitle');
+    const l1 = document.getElementById('pL1');
+    const l2 = document.getElementById('pL2');
+    const l3 = document.getElementById('pL3');
+    const l4 = document.getElementById('pL4');
+    const l5 = document.getElementById('pL5');
+    const l6 = document.getElementById('pL6');
+
+    if (type === 'cn3') {
+      eye.setAttribute('transform', 'translate(-22,12)');
+      pup.setAttribute('r', '15');
+      ptosis.setAttribute('visibility', 'visible');
+      t.textContent = 'Sağ 3. CN (N. Oculomotorius) Felci';
+      l1.textContent = '• Sadece LR (6. CN) ve SO (4. CN) sağlamdır →';
+      l2.textContent = '  Göz DIŞA ve AŞAĞI ("down and out") kayar.';
+      l3.textContent = '• Levator felci → Tam PİTOZİS (çift görmeyi örter).';
+      l4.textContent = '• Pupilla Dilate (Midriazis) ise: PCom';
+      l5.textContent = '  ANEVRİZMASI basısı acil dışlanmalıdır!';
+      l6.textContent = '• Tedavi: İlk 6 ay göz kapama / Fresnel prizma.';
+    } else if (type === 'cn4') {
+      eye.setAttribute('transform', 'translate(0,-11)');
+      pup.setAttribute('r', '9');
+      ptosis.setAttribute('visibility', 'hidden');
+      t.textContent = 'Sağ 4. CN (N. Trochlearis) Felci';
+      l1.textContent = '• Superior oblik felci → Sağ göz YUKARI (hipertropya)';
+      l2.textContent = '  kayar ve ekstorsiyona gider.';
+      l3.textContent = '• Özellikle AŞAĞI-İÇE bakışta (merdiven inme, kitap';
+      l4.textContent = '  okuma) vertikal/torsiyonel diplopi artar.';
+      l5.textContent = '• Baş Pozisyonu: Hasta başını SAĞLAM (sol) omzuna';
+      l6.textContent = '  eğer (Bielschowsky baş eğme testi +)!';
+    } else {
+      eye.setAttribute('transform', 'translate(22,0)');
+      pup.setAttribute('r', '9');
+      ptosis.setAttribute('visibility', 'hidden');
+      t.textContent = 'Sağ 6. CN (N. Abducens) Felci';
+      l1.textContent = '• Lateral rektus felci → Sağ göz dışa bakamaz,';
+      l2.textContent = '  İÇE kayar (Ezotropya) ve horizontal diplopi olur.';
+      l3.textContent = '• Uzağa bakışta ve sağa bakışta çift görme artar.';
+      l4.textContent = '• Baş Pozisyonu: Yüzünü FELÇLİ (sağ) tarafa çevirir.';
+      l5.textContent = '• KİBAS\'ta yalancı lokalizasyon bulgusu olarak';
+      l6.textContent = '  bilateral veya unilateral 6. CN felci görülebilir.';
+    }
+  }
+</script>
+</body>
+</html>

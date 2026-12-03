@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mekanik Göz Travmaları-2 | Prof. Dr. Özlem Eşki Yücel</title>
+<style>
+  :root {
+    --primary: #991b1b;
+    --primary-light: #fef2f2;
+    --primary-border: #fecaca;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.red { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .red .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 15 • OKÜLER TRAVMATOLOJİ II</span>
+      <h1>Mekanik Göz Travmaları-II: Yabancı Cisimler, Arka Segment ve Fiziksel Yanıklar</h1>
+      <p>Prof. Dr. Özlem Eşki Yücel Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. GÖZ İÇİ YABANCI CİSİMLER: SİDEROZİS VS ŞALKOZİS -->
+    <section>
+      <h2>1. Göz İçi Yabancı Cisimler (GİYC): Siderozis ve Şalkozis</h2>
+      <p>GİYC'lerin %71–90'ı metaliktir. <strong>İnert maddeler</strong> (altın, gümüş, platin, taş, cam, plastik, porselen, barut) doku reaksiyonu yapmazken; <strong>organik maddeler</strong> (bitki, tahta, toprak) yüksek endoftalmi (<em>Bacillus cereus</em>!) riski taşır; <strong>demir ve bakır</strong> ise ağır kimyasal toksisiteye yol açar.</p>
+
+      <!-- İNTERAKTİF KARŞILAŞTIRMA: SİDEROZİS VS ŞALKOZİS -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🧲 İnteraktif Toksisite Karşılaştırması: Siderozis Bulbi (Demir) vs. Şalkozis (Bakır)</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setMetalTox('siderozis', this)">Siderozis Bulbi (Demir / Fe)</button>
+            <button class="sim-btn" onclick="setMetalTox('salkozis', this)">Şalkozis (Bakır / Cu)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Göz Ön Görünümü -->
+          <g transform="translate(145,102)">
+            <ellipse cx="0" cy="0" rx="85" ry="48" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <circle id="mIris" cx="0" cy="0" r="38" fill="#92400e"/>
+            <circle id="mPup" cx="0" cy="0" r="18" fill="#451a03"/>
+            <!-- Pas/Ayçiçeği birikimleri -->
+            <g id="mDots" fill="#d97706">
+              <circle cx="-12" cy="-10" r="2.5"/><circle cx="12" cy="-10" r="2.5"/>
+              <circle cx="-14" cy="8" r="2.5"/><circle cx="14" cy="8" r="2.5"/>
+              <circle cx="0" cy="-15" r="2.5"/><circle cx="0" cy="15" r="2.5"/>
+            </g>
+            <text id="mCaption" x="-62" y="68" font-size="11" font-weight="bold" fill="#92400e">Pas Rengi İris + Subkapsüler Lekeler</text>
+          </g>
+
+          <rect x="275" y="18" width="440" height="170" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+          <text id="mTitle" x="292" y="44" font-size="14" font-weight="bold" fill="#92400e">Siderozis Bulbi (Demir ve Alaşımları: Fe²⁺ → Fe³⁺)</text>
+          <text id="mL1" x="292" y="68" font-size="12" fill="#78350f">• İris: Pas rengine dönüşüm (HETEROKROMİ) ve midriyazis (iron pupil).</text>
+          <text id="mL2" x="292" y="86" font-size="12" fill="#78350f">• Lens: Ön kapsül altında kahverengi-pas rengi depozitler + katarakt.</text>
+          <text id="mL3" x="292" y="104" font-size="12" fill="#78350f">• Trabeküler ağ: Skleroz → Sekonder açık açılı glokom.</text>
+          <text id="mL4" x="292" y="122" font-size="12" fill="#78350f">• Retina: Fotoreseptör/RPE toksisitesi → Gece körlüğü, tünel görme</text>
+          <text id="mL5" x="292" y="139" font-size="12" fill="#78350f">  ve ERG b-dalgasında belirgin düşüş (%50 kayıp cerrahi endikasyondur!).</text>
+          <text id="mL6" x="292" y="164" font-size="11.5" font-weight="bold" fill="#b91c1c">• Tedavi: Yabancı cisim mümkün olan en erken dönemde çıkarılmalıdır.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. ARKA SEGMENT YARALANMALARI VE SEMPATİK OFTALMİ -->
+    <section>
+      <h2>2. Arka Segment Yaralanmaları ve Sempatik Oftalmi</h2>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">👁️ Arka Segment Travmatik Tabloları</div>
+          <ul>
+            <li><strong>Kommosyo Retina (Berlin Ödemi):</strong> Künt travma sonrası fotoreseptör dış segment hasarına bağlı retinanın geçici süt beyazı görünmesidir (gerçek ödem yoktur; maküla tutulursa görme azalır).</li>
+            <li><strong>Koroid Rüptürü:</strong> Künt travmada optik diske konsantrik (yarım ay şeklinde) sarı-beyaz yırtıklar; geç dönemde <strong>koroidal neovaskülarizasyon (KNV)</strong> riski taşır.</li>
+            <li><strong>Korioretinitis Sklopetarya:</strong> Çok hızlı mermi/şarapnelin göz küresini delmeden yakından geçerken şok dalgasıyla koroid ve retinayı parçalamasıdır.</li>
+            <li><strong>Optik Sinir Avülsiyonu:</strong> Sinirin globdan tam kopmasıdır; ani tam körlük ve RAPD (+) gelişir, tedavisi yoktur.</li>
+            <li><strong>Sistemik Travma Sendromları:</strong> <em>Terson sendromu</em> (SAK/subdural kanama + vitreus hemorajisi), <em>Purtscher retinopatisi</em> (göğüs/kafa ezilmesi → pamuksu eksüdalar), <em>Valsalva retinopatisi</em> (öksürük/ıkınma → preretinal kanama), <em>Sarsılmış bebek sendromu</em>.</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <div class="card-title">⚠️ Sempatik Oftalmi (Korkulan Geç Komplikasyon!)</div>
+          <ul>
+            <li><strong>Tanım:</strong> Bir gözdeki penetran travma veya göz içi cerrahi sonrasında (<strong>%80 ilk 3 ayda, %90 ilk 1 yılda</strong>; 30 yıl sonra bile görülebilir!) hem yaralanan (<em>eksitan</em>) hem de <strong>sağlam diğer gözde (<em>sempatizan</em>)</strong> gelişen bilateral <strong>granülomatöz panüveittir</strong>.</li>
+            <li><strong>Patogenez:</strong> Normalde immün sistemden gizli olan koroid melanosit antijenlerinin travmayla T-lenfositlere maruz kalması sonucu gelişen otoimmün gecikmiş tip aşırı duyarlılık reaksiyonudur (VKH sendromuna çok benzer; <em>Dalen-Fuchs nodülleri</em> görülür).</li>
+            <li><strong>Korunma ve Tedavi:</strong> Işık hissi tamamen kaybolmuş, onarılamayacak ağır parçalanmış gözün <strong>ilk 10–14 gün içinde enükleasyonu</strong> sempatik oftalmiyi önler! Gelişmişse yüksek doz <strong>sistemik steroid + immünsüpresifler</strong> (siklosporin, azatiyoprin) verilir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TERMAL, RADYASYON VE ELEKTRİK YARALANMALARI -->
+    <section>
+      <h2>3. Termal, Radyasyon ve Elektrik Göz Yaralanmaları</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Travma Tipi</th>
+            <th style="width:42%;">Klinik Özellikler &amp; Kritik Eşikler</th>
+            <th style="width:34%;">Tedavi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>UV Yanığı (Fotokeratit)</strong></td>
+            <td>Kaynakçı, kayakçı (kar körlüğü), solaryum. UV kornea epitelince emilir; maruziyetten <strong>8–12 saat sonra</strong> başlayan şiddetli ağrı, batma, fotofobi, punktat keratit.</td>
+            <td>Topikal AB, sikloplejik, analjezik, göz kapama. <strong>24 saat içinde skarsız iyileşir!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>İnfrared (Lazer) &amp; Radyoterapi</strong></td>
+            <td>Lazer ışığı <strong>ağrısız ama kalıcı maküla yanığı</strong> yapar. Radyoterapide <strong>10 Gy</strong> tek doz katarakt, <strong>40–50 Gy</strong> radyasyon retinopatisi, <strong>&gt;60 Gy</strong> optik nöropati yapar.</td>
+            <td>Lazer hasarında kalıcı skotom; radyasyon retinopatisinde Anti-VEGF / lazer.</td>
+          </tr>
+          <tr>
+            <td><strong>Elektrik Yaralanmaları</strong></td>
+            <td><strong>&gt;200 Volt</strong> gözde hasar yapar; en sık ön/arka subkapsüler <strong>katarakt (kar tanesi / yıldız şeklinde)</strong>, iritis ve optik atrofi gelişir.</td>
+            <td>Ağrı/şok kontrolü, antiinflamatuar, olgunlaşınca katarakt cerrahisi.</td>
+          </tr>
+          <tr>
+            <td><strong>Termal &amp; Hipotermal</strong></td>
+            <td>Termal yanıkta en sık kapaklar etkilenir (skatrisyel ektropiyon riski); hipotermide kapak bülleri ve kornea epitel defekti görülür.</td>
+            <td>Termalde lubrikan, AB, debridman, tarsorafi/greft; hipotermide ılık kompres + AB.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setMetalTox(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const iris = document.getElementById('mIris');
+    const pup = document.getElementById('mPup');
+    const dots = document.getElementById('mDots');
+    const cap = document.getElementById('mCaption');
+    const t = document.getElementById('mTitle');
+    const l1 = document.getElementById('mL1');
+    const l2 = document.getElementById('mL2');
+    const l3 = document.getElementById('mL3');
+    const l4 = document.getElementById('mL4');
+    const l5 = document.getElementById('mL5');
+    const l6 = document.getElementById('mL6');
+
+    if (type === 'siderozis') {
+      iris.setAttribute('fill', '#92400e');
+      pup.setAttribute('r', '18');
+      dots.setAttribute('fill', '#d97706');
+      cap.textContent = 'Pas Rengi İris + Subkapsüler Lekeler';
+      t.textContent = 'Siderozis Bulbi (Demir ve Alaşımları: Fe²⁺ → Fe³⁺)';
+      l1.textContent = '• İris: Pas rengine dönüşüm (HETEROKROMİ) ve midriyazis (iron pupil).';
+      l2.textContent = '• Lens: Ön kapsül altında kahverengi-pas rengi depozitler + katarakt.';
+      l3.textContent = '• Trabeküler ağ: Skleroz → Sekonder açık açılı glokom.';
+      l4.textContent = '• Retina: Fotoreseptör/RPE toksisitesi → Gece körlüğü, tünel görme';
+      l5.textContent = '  ve ERG b-dalgasında belirgin düşüş (%50 kayıp cerrahi endikasyondur!).';
+      l6.textContent = '• Tedavi: Yabancı cisim mümkün olan en erken dönemde çıkarılmalıdır.';
+    } else {
+      iris.setAttribute('fill', '#047857');
+      pup.setAttribute('r', '14');
+      dots.setAttribute('fill', '#facc15');
+      cap.textContent = 'Kayser-Fleischer Halkası + Ayçiçeği Kataraktı';
+      t.textContent = 'Şalkozis (Bakır ve Bakır Alaşımları)';
+      l1.textContent = '• Pür Bakır (%100 Cu): Çok hızlı ve şiddetli steril süpüratif endoftalmi,';
+      l2.textContent = '  kornea/sklera erimesi ve fitizis bulbi yapar (Acil cerrahi!).';
+      l3.textContent = '• Bakır Alaşımları (<%85 Cu — Pirinç, Bronz): Kronik şalkozis gelişir;';
+      l4.textContent = '  Descemet membranında yeşil-kahve KAYSER-FLEISCHER halkası ve';
+      l5.textContent = '  lens ön kapsülünde AYÇİÇEĞİ (SUNFLOWER) KATARAKTI oluşur.';
+      l6.textContent = '• Steroid ve antibiyotiklere yanıt vermez; bakır cisim çıkarılmalıdır.';
+    }
+  }
+</script>
+</body>
+</html>

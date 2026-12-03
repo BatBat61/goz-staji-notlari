@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şaşılık (Strabismus) | Prof. Dr. Leyla Şahin</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.teal { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .teal .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 12 • OKÜLER MOTİLİTE VE ŞAŞILIK</span>
+      <h1>Şaşılık (Strabismus): Kas Fizyolojisi, Muayene ve Tipleri</h1>
+      <p>Prof. Dr. Leyla Şahin Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. EKSTRAOKÜLER KASLAR VE KANUNLAR -->
+    <section>
+      <h2>1. Ekstraoküler Kaslar, Tillaux Spirali ve İnnervasyon Kanunları</h2>
+      <p><strong>Ortofori vs. Heterotropya / Heteroforya:</strong> Normalde uzağa bakarken iki gözün görme aksları paraleldir (<em>ortofori</em>). Füzyon mekanizması bozulduğunda ortaya çıkan belirgin (manifest) kaymaya <strong>tropya</strong> (ezotropya = içe, ekzotropya = dışa), sadece bir göz kapatıldığında ortaya çıkan gizli kaymaya ise <strong>forya</strong> denir.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Kas</th>
+            <th style="width:16%;">İnnervasyon</th>
+            <th style="width:20%;">Limbus Mesafesi (Tillaux)</th>
+            <th style="width:22%;">Primer Görevi</th>
+            <th style="width:22%;">Sekonder / Tersiyer Görev</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Medial Rektus (MR)</strong></td>
+            <td><strong>3. CN</strong> (Alt dal)</td>
+            <td><strong>5.5 mm</strong> (En yakın)</td>
+            <td><strong>Addüksiyon</strong> (İçe)</td>
+            <td>Yok (Saf horizontal)</td>
+          </tr>
+          <tr>
+            <td><strong>İnferior Rektus (İR)</strong></td>
+            <td><strong>3. CN</strong> (Alt dal)</td>
+            <td><strong>6.5 mm</strong></td>
+            <td><strong>Depresyon</strong> (Aşağı)</td>
+            <td>Ekstorsiyon, Addüksiyon</td>
+          </tr>
+          <tr>
+            <td><strong>Lateral Rektus (LR)</strong></td>
+            <td><strong>6. CN</strong> (N. Abducens)</td>
+            <td><strong>6.9–7.0 mm</strong></td>
+            <td><strong>Abdüksiyon</strong> (Dışa)</td>
+            <td>Yok (Saf horizontal)</td>
+          </tr>
+          <tr>
+            <td><strong>Süperior Rektus (SR)</strong></td>
+            <td><strong>3. CN</strong> (Üst dal)</td>
+            <td><strong>7.7 mm</strong> (En uzak)</td>
+            <td><strong>Elevasyon</strong> (Yukarı)</td>
+            <td>İntorsiyon, Addüksiyon</td>
+          </tr>
+          <tr>
+            <td><strong>Süperior Oblik (SO)</strong></td>
+            <td><strong>4. CN</strong> (N. Trochlearis)</td>
+            <td>Ekvator arkası (Trokleadan geçer)</td>
+            <td><strong>İntorsiyon</strong> (İçe dönme)</td>
+            <td><strong>Depresyon</strong> (Addüksiyonda), Abdüksiyon</td>
+          </tr>
+          <tr>
+            <td><strong>İnferior Oblik (İO)</strong></td>
+            <td><strong>3. CN</strong> (Alt dal)</td>
+            <td>Ekvator arkası (Zinn'den başlamaz!)</td>
+            <td><strong>Ekstorsiyon</strong> (Dışa dönme)</td>
+            <td><strong>Elevasyon</strong> (Addüksiyonda), Abdüksiyon</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="card teal">
+          <div class="card-title">📐 Aks Açısı ve Hering / Sherrington Kanunları</div>
+          <ul>
+            <li><strong>23° Aks Farkı:</strong> Optik aks ile orbital aks arasındaki 23°'lik açı nedeniyle vertikal kaslar (SR, İR) ve oblik kaslar (SO, İO) birden fazla hareket yaptırır.</li>
+            <li><strong>Hering Kanunu (Eşit İnnervasyon):</strong> Bir bakış yönünde baktırılan iki gözdeki sinerjist (boyunduruk) kaslara <strong>eşit miktarda</strong> sinirsel uyarı gider (Örn: Sağa bakışta Sağ LR + Sol MR).</li>
+            <li><strong>Sherrington Kanunu (Resiprokal İnnervasyon):</strong> Bir gözdeki agonist kas kasıldığında, aynı gözdeki antagonist kas <strong>aynı oranda gevşer</strong> (Örn: Sağ LR kasılırken Sağ MR gevşer).</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">🎭 Psödostrabismus (Yalancı Şaşılık) Nedenleri</div>
+          <p>Gerçek şaşılık tedavisine başlamadan önce mutlaka dışlanmalıdır (Hirschberg kornea ışık reflesi simetriktir ve örtme testinde kayma yoktur):</p>
+          <ul>
+            <li><strong>Epikantus medialis</strong> ve geniş/basık burun kökü (bebeklerde yalancı iç şaşılık — ezotropya görünümü).</li>
+            <li><strong>İnterpupiller mesafe:</strong> Dar olması yalancı iç şaşılık, geniş olması yalancı dış şaşılık izlenimi verir.</li>
+            <li>Enoftalmus (yalancı iç), ekzoftalmus (yalancı dış), pitozis/kapak retraksiyonu ve yüz asimetrisi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ŞAŞILIK MUAYENESİ (İNTERAKTİF HIRSCHBERG VE ÖRTME TESTİ) -->
+    <section>
+      <h2>2. Şaşılık Muayene Testleri (Hirschberg, Örtme Testi ve Krimsky)</h2>
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔦 İnteraktif Muayene Simülasyonu: Hirschberg Kornea Işık Reflesi (50 cm'den)</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setHirsch('ortho', this)">Ortofori (Normal)</button>
+            <button class="sim-btn" onclick="setHirsch('eso', this)">Sağ Ezotropya (İç Şaşılık)</button>
+            <button class="sim-btn" onclick="setHirsch('exo', this)">Sağ Ekzotropya (Dış Şaşılık)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 190" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Sağ Göz -->
+          <g transform="translate(150,95)">
+            <ellipse cx="0" cy="0" rx="72" ry="40" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <g id="hEyeR" transform="translate(0,0)">
+              <circle cx="0" cy="0" r="27" fill="#60a5fa"/>
+              <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+            </g>
+            <!-- Işık Reflesi (Kornea merkezinde sabit) -->
+            <circle id="hRefR" cx="0" cy="0" r="3.5" fill="#fff" stroke="#0284c7" stroke-width="1"/>
+            <text x="-35" y="-50" font-size="12" font-weight="bold" fill="#334155">SAĞ GÖZ</text>
+          </g>
+          <!-- Sol Göz -->
+          <g transform="translate(345,95)">
+            <ellipse cx="0" cy="0" rx="72" ry="40" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <circle cx="0" cy="0" r="27" fill="#60a5fa"/>
+            <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+            <circle cx="0" cy="0" r="3.5" fill="#fff" stroke="#0284c7" stroke-width="1"/>
+            <text x="-35" y="-50" font-size="12" font-weight="bold" fill="#334155">SOL GÖZ</text>
+          </g>
+
+          <rect x="445" y="18" width="275" height="154" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+          <text id="hTitle" x="460" y="44" font-size="13.5" font-weight="bold" fill="#0f766e">Ortofori (Paralel Göz Aksları)</text>
+          <text id="hL1" x="460" y="68" font-size="11.8" fill="#134e4a">• Işık reflesi her iki gözde de</text>
+          <text id="hL2" x="460" y="85" font-size="11.8" fill="#134e4a">  pupillanın tam merkezindedir.</text>
+          <text id="hL3" x="460" y="108" font-size="11.8" fill="#134e4a">• Örtme-açma testinde gözlerde</text>
+          <text id="hL4" x="460" y="125" font-size="11.8" fill="#134e4a">  hiçbir fiksasyon hareketi olmaz.</text>
+          <text id="hL5" x="460" y="150" font-size="11.5" font-weight="bold" fill="#0f766e">• 1 mm kayma ≈ 7° (15 prizm D).</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. NON-PARALİTİK ŞAŞILIKLAR VE CERRAHİ -->
+    <section>
+      <h2>3. Non-Paralitik (Komitan) Şaşılıklar ve Cerrahi Prensipler</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Şaşılık Tipi</th>
+            <th style="width:44%;">Klinik Özellikler</th>
+            <th style="width:34%;">Tedavi Yaklaşımı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Konjenital (İnfantil) Ezotropya</strong></td>
+            <td><strong>İlk 6 ayda</strong> ortaya çıkar; büyük açılıdır (&gt;30 prizm D). <strong>Çapraz fiksasyon</strong> (sol gözle sağa, sağ gözle sola bakma), latent nistagmus ve sıklıkla ambliyopi vardır. Abdüksiyon kısıtlılığı varsa 6. CN felci dışlanmalıdır.</td>
+            <td>Varsa ambliyopi tedavisi + <strong>Erken cerrahi</strong> (genellikle &lt;1–2 yaşta bilateral medial rektus geriletmesi).</td>
+          </tr>
+          <tr>
+            <td><strong>Refraktif Akomodatif Ezotropya</strong></td>
+            <td><strong>6 ay – 7 yaş</strong> (ortalama 2.5 yaş) arası başlar. <strong>Yüksek hipermetropi (+4 ile +7 D)</strong> nedeniyle net görmek için yapılan aşırı akomodasyona aşırı akomodatif konverjans eşlik eder.</td>
+            <td>Sikloplejik (atropin/siklopentolat) muayene ile <strong>tam hipermetropik gözlük</strong> verilir; kayma gözlükle tamamen düzelir (cerrahi gerekmez!).</td>
+          </tr>
+          <tr>
+            <td><strong>İntermittan Ekzotropya</strong></td>
+            <td>Aralıklı dışa kaymadır; çocuklarda dalgınlık/yorgunlukta, erişkinlerde alkol veya parlak güneş ışığında (tek gözünü kısma) belirginleşir.</td>
+            <td>Ortoptik egzersiz, eksi cam/prizma, ilerlerse cerrahi.</td>
+          </tr>
+          <tr>
+            <td><strong>Devamlı (Konstant) Ekzotropya</strong></td>
+            <td>Hem yakın hem uzak bakışta manifest dışa kayma vardır; binoküler tek görme kaybolmuştur.</td>
+            <td>Cerrahi (Lateral rektus geriletme / Medial rektus kısaltma).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card purple">
+        <div class="card-title">✂️ Şaşılık Cerrahisinin 4 Temel Prensibi</div>
+        <ul>
+          <li><strong>1. Kasları Zayıflatma (Geriletme / Resesyon):</strong> Kasın skleradaki insersiyosu kesilir ve ekvatora doğru daha arkaya/geriye dikilir.</li>
+          <li><strong>2. Kasları Kuvvetlendirme (Rezeksiyon / Kısaltma):</strong> Kasın insersiyosu kesilir, kas boyu kısaltılarak aynı orijinal insersiyo yerine dikilir (veya plikasyon).</li>
+          <li><strong>3. Kasın Hareket Yönünü Değiştirme (Transpozisyon):</strong> Tam sinir paralizilerinde (ör. tam 6. CN felci) sağlam vertikal kasların (SR ve İR) bir kısmı lateral rektus insersiyosuna taşınır.</li>
+          <li><strong>4. Ayarlanabilir Sütürler:</strong> Kooperatif erişkinlerde ameliyat sonrası uyanıkken kayma açısına göre sütür gerginliğinin ince ayarının yapılmasıdır.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setHirsch(mode, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const eyeR = document.getElementById('hEyeR');
+    const t = document.getElementById('hTitle');
+    const l1 = document.getElementById('hL1');
+    const l2 = document.getElementById('hL2');
+    const l3 = document.getElementById('hL3');
+    const l4 = document.getElementById('hL4');
+    const l5 = document.getElementById('hL5');
+
+    if (mode === 'ortho') {
+      eyeR.setAttribute('transform', 'translate(0,0)');
+      t.textContent = 'Ortofori (Paralel Göz Aksları)';
+      l1.textContent = '• Işık reflesi her iki gözde de';
+      l2.textContent = '  pupillanın tam merkezindedir.';
+      l3.textContent = '• Örtme-açma testinde gözlerde';
+      l4.textContent = '  hiçbir fiksasyon hareketi olmaz.';
+      l5.textContent = '• 1 mm kayma ≈ 7° (15 prizm D).';
+    } else if (mode === 'eso') {
+      eyeR.setAttribute('transform', 'translate(16,0)');
+      t.textContent = 'Sağ Ezotropya (İçe Kayma)';
+      l1.textContent = '• Sağ göz içe kaydığı için kornea ışık';
+      l2.textContent = '  reflesi pupillanın TEMPORALİNE düşer!';
+      l3.textContent = '• Örtme Testi: Sol (sağlam) göz kapatılınca';
+      l4.textContent = '  sağ göz DIŞA doğru fiksasyon yapar.';
+      l5.textContent = '• Krimsky: Tabanı dışa prizma ile ölçülür.';
+    } else {
+      eyeR.setAttribute('transform', 'translate(-16,0)');
+      t.textContent = 'Sağ Ekzotropya (Dışa Kayma)';
+      l1.textContent = '• Sağ göz dışa kaydığı için kornea ışık';
+      l2.textContent = '  reflesi pupillanın NAZALİNE düşer!';
+      l3.textContent = '• Örtme Testi: Sol (sağlam) göz kapatılınca';
+      l4.textContent = '  sağ göz İÇE doğru fiksasyon yapar.';
+      l5.textContent = '• Krimsky: Tabanı içe prizma ile ölçülür.';
+    }
+  }
+</script>
+</body>
+</html>

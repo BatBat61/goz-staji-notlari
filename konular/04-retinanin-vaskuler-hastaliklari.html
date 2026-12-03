@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retinanın Vasküler Hastalıkları | Prof. Dr. Yüksel Süllü</title>
+<style>
+  :root {
+    --primary: #be123c;
+    --primary-light: #fff1f2;
+    --primary-border: #fecdd3;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #be123c 0%, #881337 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.rose { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .rose .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--blue); }
+  .teal .card-title { color: var(--teal); }
+  .amber .card-title { color: var(--amber); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 04 • RETİNA VASKÜLER HASTALIKLARI</span>
+      <h1>Retinanın Vasküler Hastalıkları</h1>
+      <p>Prof. Dr. Yüksel Süllü Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. RETİNA DAMAR ANATOMİSİ -->
+    <section>
+      <h2>1. Retina Damar Anatomisi ve Kan-Retina Bariyeri</h2>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">🩸 Çift Dolaşım Sistemi</div>
+          <ul>
+            <li><strong>İç Retina Tabakaları (İç Nükleer → Sinir Lifi):</strong> Oftalmik arterin dalı olan <strong>Santral Retinal Arter (SRA)</strong> tarafından beslenir (skleraya girmeden 1 cm önce optik sinire girer, 4 ana dala ayrılır).</li>
+            <li><strong>Dış Retina Tabakaları (Fotoreseptörler + RPE):</strong> Damarsızdır; <strong>Koryokapillaris</strong> tabakasından difüzyonla beslenir.</li>
+            <li><strong>Fovea (1 disk çapı = ~1.5 mm):</strong> Tamamen <strong>avaskülerdir</strong> (Foveal Avasküler Zon - FAZ); beslenmesi koroid pleksusundan sağlanır. Görmenin %90'ından ve renkli görmeden (koni) sorumludur.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">🛡️ Kan-Retina Bariyerleri</div>
+          <ul>
+            <li><strong>İç Kan-Retina Bariyeri:</strong> Retinal kapiller endotel hücreleri arasındaki <em>tight junction</em>'lar (sıkı bağlantılar) ve perisitler oluşturur (serebral damar analoğu).</li>
+            <li><strong>Dış Kan-Retina Bariyeri:</strong> Retina pigment epiteli (RPE) hücreleri arasındaki sıkı bağlantılar oluşturur.</li>
+            <li><strong>Venöz Drenaj:</strong> Santral retinal ven → Süperior/İnferior oftalmik ven → Kavernöz sinüs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HİPERTANSİF VE ARTERİOLOSKLEROTİK RETİNOPATİ -->
+    <section>
+      <h2>2. Hipertansif ve Arteriolosklerotik Retinopati Sınıflaması</h2>
+      <p>Sistemik arteriyel hipertansiyon (&gt;130/85 mmHg) akut vazospazm bulguları (<strong>Hipertansif Retinopati</strong>) ve kronik damar duvarı kalınlaşması bulguları (<strong>Arteriolosklerotik Retinopati</strong>) oluşturur:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%;">Evre</th>
+            <th style="width:44%;">Hipertansif Retinopati (Akut Basınç Etkisi)</th>
+            <th style="width:44%;">Arteriolosklerotik Retinopati (Kronik Duvar Değişikliği)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Evre 0</strong></td>
+            <td>Değişiklik yok (Normal)</td>
+            <td>Normal arteriyol reflesi</td>
+          </tr>
+          <tr>
+            <td><strong>Evre 1</strong></td>
+            <td><strong>Genel (jeneralize) arteriyel daralma</strong></td>
+            <td>Arteriyol ışık reflesinde hafif genişleme</td>
+          </tr>
+          <tr>
+            <td><strong>Evre 2</strong></td>
+            <td>Genel + <strong>fokal arteriyel daralma</strong></td>
+            <td><strong>Gunn ve Salus belirtileri</strong> (A/V çaprazlaşma yerinde arterin vene basısıyla vende çentiklenme/sapma)</td>
+          </tr>
+          <tr>
+            <td><strong>Evre 3</strong></td>
+            <td>Evre 2 + <strong>Retinal kanamalar</strong> (alev şeklinde) ve/veya <strong>eksüdalar</strong> (atılmış pamuk / yumuşak eksüda = sinir lifi enfarktı)</td>
+            <td><strong>"Bakır tel" (Copper-wire)</strong> görünümünde arteriyoller + belirgin A/V çaprazlaşma belirtileri</td>
+          </tr>
+          <tr>
+            <td><strong>Evre 4</strong></td>
+            <td>Evre 3 + <strong>Optik disk ödemi</strong> (malign HT acili!) ve eksüdatif retina dekolmanı</td>
+            <td><strong>"Gümüş tel" (Silver-wire)</strong> görünümünde beyaz/ince arteriyoller (lümen tamamen sklerotik)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. DİYABETİK RETİNOPATİ -->
+    <section>
+      <h2>3. Diyabetik Retinopati (DR): Patogenez, Evreler ve Tedavi</h2>
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">📅 Tarama Zamanı ve Epidemiyoloji</div>
+          <ul>
+            <li>20–64 yaş arası çalışan nüfusta <strong>en sık körlük nedeni</strong> ve en sık retinal vasküler hastalıktır.</li>
+            <li><strong>Tip 1 DM:</strong> Tanıdan <strong>5 yıl sonra</strong> ilk göz dibi taraması yapılır.</li>
+            <li><strong>Tip 2 DM:</strong> Tanı anında gecikmiş olabileceği için <strong>tanıdan hemen sonra</strong> taranır (15 yıl sonunda DR prevalansı %75'e ulaşır).</li>
+          </ul>
+        </div>
+        <div class="card rose">
+          <div class="card-title">🧬 Patogenez Zinciri</div>
+          <ul>
+            <li><strong>En Erken Histolojik Bulgu:</strong> Kapiller duvarındaki destek hücreleri olan <strong>perisit kaybı</strong> ve bazal membran kalınlaşması.</li>
+            <li>Endotel hasarı + trombosit agregasyonu → <strong>mikroanevrizmalar</strong> (ilk oftalmoskopik bulgu) ve kapiller sızıntı (ödem + sert lipid eksüdaları).</li>
+            <li>Kapiller tıkanıklık → <strong>retinal iskemi</strong> → yoğun <strong>VEGF</strong> salınımı → kırılgan yeni damar oluşumu (<strong>neovaskülarizasyon</strong>) → vitreus hemorajisi ve traksiyonel dekolman!</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Klinik Sınıf</th>
+            <th style="width:42%;">Fundus ve Görüntüleme (OCT / FFA) Bulguları</th>
+            <th style="width:34%;">Tedavi Yaklaşımı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Non-Proliferatif DR (NPDR)</strong></td>
+            <td>Mikroanevrizmalar, intraretinal kanamalar (nokta-leke), <strong>sert eksüdalar</strong> (lipid), <strong>yumuşak eksüdalar</strong> (iskemi), venöz boncuklanma ve <strong>IRMA</strong> (intraretinal mikrovasküler anormallik).</td>
+            <td>Kan şekeri (HbA1c), kan basıncı ve dislipidemi sıkı kontrolü + düzenli takip.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Proliferatif DR (PDR)</strong></td>
+            <td>Optik diskte (<strong>NVD</strong>) veya retinada (<strong>NVE</strong>) <strong>neovaskülarizasyon</strong>. Endoteli fenestralı olduğu için FFA'da yoğun boya sızdırır, kolayca yırtılıp preretinal/vitreus hemorajisi ve fibroglial bantlarla <strong>traksiyonel dekolman</strong> yapar.</td>
+            <td><strong>Panretinal Lazer Fotokoagülasyon (PRP)</strong> (periferik iskemik retinayı yakarak VEGF üretimini durdurur; santral görmeyi korur) + İntravitreal Anti-VEGF / Vitrektomi.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Diyabetik Maküler Ödem (DMÖ)</strong></td>
+            <td>Fokal, diffüz veya iskemik makülopati. <strong>OCT (Optik Koherens Tomografi)</strong> maküla kalınlığını ve kistoid boşlukları histolojik kesit gibi gösterir.</td>
+            <td><strong>İntravitreal Anti-VEGF enjeksiyonu</strong> (Ranibizumab, Aflibercept, Bevacizumab — ilk tercih), Fokal/Grid lazer, İntravitreal steroid (Triamsinolon / Deksametazon implant <em>Ozurdex</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. RETİNAL ARTER VE VEN OKLÜZYONLARI (İNTERAKTİF) -->
+    <section>
+      <h2>4. Retinal Arter ve Ven Oklüzyonları (Ayırıcı Tanı &amp; Acil Tedavi)</h2>
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">👁️ İnteraktif Fundus Simülasyonu: Santral Arter vs. Santral Ven Tıkanıklığı</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setFundusVasc('crao', this)">Santral Retinal Arter Tıkanıklığı (SRAO)</button>
+            <button class="sim-btn" onclick="setFundusVasc('crvo', this)">Santral Retinal Ven Tıkanıklığı (SRVO)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 245" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Fundus Zemin -->
+          <circle id="fundusBg" cx="170" cy="122" r="105" fill="#fde68a" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Optik Disk -->
+          <circle id="optDisc" cx="115" cy="122" r="18" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
+          
+          <!-- SRAO Katmanı (Soluk Retina + Japon Bayrağı / Kiraz Kırmızısı Maküla) -->
+          <g id="layerCRAO">
+            <!-- İnce arterler -->
+            <path d="M 115,112 Q 160,65 245,75" fill="none" stroke="#ef4444" stroke-width="1.2"/>
+            <path d="M 115,132 Q 160,180 245,170" fill="none" stroke="#ef4444" stroke-width="1.2"/>
+            <path d="M 115,115 Q 85,75 75,60" fill="none" stroke="#ef4444" stroke-width="1"/>
+            <path d="M 115,130 Q 85,170 75,185" fill="none" stroke="#ef4444" stroke-width="1"/>
+            <!-- Foveola Kiraz Kırmızısı Leke -->
+            <circle cx="195" cy="122" r="11" fill="#dc2626"/>
+            <text x="155" y="150" font-size="10.5" font-weight="bold" fill="#991b1b">Kiraz Kırmızısı Leke</text>
+            <text x="130" y="205" font-size="10.5" font-weight="bold" fill="#78350f">Soluk/Opak İskemik Retina</text>
+
+            <rect x="310" y="20" width="405" height="205" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+            <text x="325" y="45" font-size="14" font-weight="bold" fill="#be123c">Santral Retinal Arter Oklüzyonu (SRAO) — ACİL!</text>
+            <text x="325" y="68" font-size="12" fill="#881337">• Etyoloji: En sık emboli (Karotisten Kolesterol / Hollenhorst plağı,</text>
+            <text x="325" y="84" font-size="12" fill="#881337">  fibrin-platelet, kalsifik). Öncesinde Amorozis Fugaks olabilir.</text>
+            <text x="325" y="104" font-size="12" fill="#881337">• Fundus: Yaygın retinal ödem/solukluk + avasküler foveoladan</text>
+            <text x="325" y="120" font-size="12" fill="#881337">  alttaki koroidin yansımasıyla "Japon Bayrağı / Kiraz Kırmızısı Leke".</text>
+            <text x="325" y="142" font-size="12" font-weight="bold" fill="#b91c1c">• İlk 2 Saat Acil Tedavi (GİB'i düşürüp emboliyi distale itmek):</text>
+            <text x="325" y="160" font-size="12" fill="#881337">  Oküler masaj + Ön kamara parasentezi + Oral asetazolamid +</text>
+            <text x="325" y="176" font-size="12" fill="#881337">  %95 O₂ – %5 CO₂ (karbojen) inhalasyonu.</text>
+            <text x="325" y="198" font-size="11.5" font-weight="bold" fill="#9f1239">• Komplikasyon: Optik atrofi, iris neovaskülarizasyonu (100 gün glokomu).</text>
+          </g>
+
+          <!-- SRVO Katmanı (Kan ve Fırtına Manzarası) -->
+          <g id="layerCRVO" visibility="hidden">
+            <!-- Kıvrımlı geniş venler -->
+            <path d="M 115,110 Q 150,45 190,75 T 255,70" fill="none" stroke="#7f1d1d" stroke-width="4"/>
+            <path d="M 115,134 Q 150,195 190,165 T 255,175" fill="none" stroke="#7f1d1d" stroke-width="4"/>
+            <path d="M 115,112 Q 80,65 72,55" fill="none" stroke="#7f1d1d" stroke-width="3.5"/>
+            <path d="M 115,132 Q 80,180 72,190" fill="none" stroke="#7f1d1d" stroke-width="3.5"/>
+            <!-- Yaygın 4 kadranda kanamalar ve atılmış pamuk -->
+            <ellipse cx="165" cy="70" rx="12" ry="5" fill="#dc2626" opacity="0.8"/>
+            <ellipse cx="215" cy="95" rx="14" ry="6" fill="#dc2626" opacity="0.8"/>
+            <ellipse cx="155" cy="165" rx="13" ry="5" fill="#dc2626" opacity="0.8"/>
+            <ellipse cx="210" cy="150" rx="12" ry="6" fill="#dc2626" opacity="0.8"/>
+            <ellipse cx="90" cy="95" rx="10" ry="5" fill="#dc2626" opacity="0.8"/>
+            <ellipse cx="90" cy="150" rx="10" ry="5" fill="#dc2626" opacity="0.8"/>
+            <circle cx="180" cy="100" r="6" fill="#fff"/>
+            <circle cx="175" cy="145" r="6" fill="#fff"/>
+            <text x="120" y="208" font-size="10.5" font-weight="bold" fill="#fff">"Kan ve Fırtına" Fundusu</text>
+
+            <rect x="310" y="20" width="405" height="205" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="325" y="45" font-size="14" font-weight="bold" fill="#1e3a8a">Retinal Ven Oklüzyonu (Dal / Hemisantral / Santral)</text>
+            <text x="325" y="68" font-size="12" fill="#1e40af">• Risk Faktörleri: &gt;55 yaş, ateroskleroz, HT, DM, açık açılı glokom.</text>
+            <text x="325" y="86" font-size="12" fill="#1e40af">• Tipleri: Ven dal tıkanıklığı (en sık — A/V çaprazlaşma yerinde),</text>
+            <text x="325" y="102" font-size="12" fill="#1e40af">  Hemisantral ve Santral retinal ven tıkanıklığı (SRVO).</text>
+            <text x="325" y="122" font-size="12" fill="#1e40af">• Fundus: Venlerde belirgin dilatasyon ve kıvrımlanma artışı, 4 kadranda</text>
+            <text x="325" y="138" font-size="12" fill="#1e40af">  yaygın intraretinal hemorajiler ("Kan ve Fırtına"), optik disk ve maküla ödemi.</text>
+            <text x="325" y="160" font-size="12" font-weight="bold" fill="#1d4ed8">• Tedavi: Sistemik HT/lipid kontrolü + Maküla ödemi için İntravitreal</text>
+            <text x="325" y="176" font-size="12" fill="#1e40af">  Anti-VEGF / Steroid implant + İskemik tipte Lazer fotokoagülasyon.</text>
+            <text x="325" y="198" font-size="11.5" font-weight="bold" fill="#b91c1c">• İskemik SRVO'da 3. ayda Neovasküler Glokom ("100 Gün Glokomu") gelişebilir!</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setFundusVasc(type, btn) {
+    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const bg = document.getElementById('fundusBg');
+    const disc = document.getElementById('optDisc');
+    if (type === 'crao') {
+      bg.setAttribute('fill', '#fde68a');
+      disc.setAttribute('fill', '#fef08a');
+      document.getElementById('layerCRAO').setAttribute('visibility', 'visible');
+      document.getElementById('layerCRVO').setAttribute('visibility', 'hidden');
+    } else {
+      bg.setAttribute('fill', '#ea580c');
+      disc.setAttribute('fill', '#fca5a5');
+      document.getElementById('layerCRAO').setAttribute('visibility', 'hidden');
+      document.getElementById('layerCRVO').setAttribute('visibility', 'visible');
+    }
+  }
+</script>
+</body>
+</html>

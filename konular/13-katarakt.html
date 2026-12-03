@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katarakt ve Tedavisi | Prof. Dr. Özlem Eşki Yücel</title>
+<style>
+  :root {
+    --primary: #b45309;
+    --primary-light: #fffbeb;
+    --primary-border: #fde68a;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.amber { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .amber .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 13 • LENS HASTALIKLARI</span>
+      <h1>Katarakt: Lens Anatomisi, Sınıflama, Cerrahi ve Komplikasyonlar</h1>
+      <p>Prof. Dr. Özlem Eşki Yücel Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. LENS ANATOMİ VE FİZYOLOJİSİ -->
+    <section>
+      <h2>1. Kristalin Lens Anatomisi, Fizyolojisi ve Katarakt Semptomları</h2>
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">🔬 Lens Anatomisi ve Metabolizması</div>
+          <ul>
+            <li><strong>Boyut &amp; Yapı:</strong> Ekvator çapı doğumda 6 mm, yetişkinde <strong>9 mm</strong>; ön-arka uzunluk doğumda 3 mm, yetişkinde <strong>5 mm</strong>. Kırma gücü ~18–20 D (göz kırıcılığının 1/3'ü).</li>
+            <li><strong>Kapsül (Tip 4 Kollajen):</strong> En kalın preekvatorda (21–23 µm), ön kutupta 14 µm, <strong>en ince arka kutupta (4 µm)</strong>!</li>
+            <li><strong>Epitel &amp; Fibriller:</strong> Sadece ön kapsül altında tek sıra küboidal epitel bulunur (arka kapsül altında epitel yoktur!). Ekvatordaki germinatif hücreler mitozla liflere dönüşür; ön/arkada <strong>Y ve ters Y sütürlerini</strong> oluşturur.</li>
+            <li><strong>Metabolizma:</strong> Avaskülerdir; enerjisinin %70'ini <strong>anaerobik glikolizden</strong> sağlar (%5 sorbitol yolu — DM'de osmotik katarakt yapar).</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">👁️ Katarakt Klinik Semptomları</div>
+          <p><strong>Katarakt:</strong> Lensin saydamlığını kaybetmesidir; dünyada tedavi edilebilir körlüğün <strong>1. en sık nedenidir</strong> (%47.8).</p>
+          <ul>
+            <li><strong>Progresif, ağrısız görme azalması</strong> ve bulanık görme.</li>
+            <li><strong>Glare (Işık saçılması / kamaşma):</strong> Özellikle gece araç farlarından rahatsız olma (<em>posterior subkapsüler</em> tipte belirgin).</li>
+            <li><strong>İkinci Görüş (Second Sight / Miyopik Kayma):</strong> <em>Nükleer kataraktlarda</em> lens kırıcılığı arttığı için hasta yakın gözlüğünü çıkarıp yakını gözlüksüz okumaya başlar!</li>
+            <li><strong>Monoküler diplopi</strong>, kontrast duyarlılığında ve renk parlaklığında azalma.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF MATÜRİTE VE MORFOLOJİ ŞEMASI -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔎 İnteraktif Lens Kesiti: Katarakt Morfolojisi ve Matürite Evreleri</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setCatType('nuclear', this)">Nükleer &amp; Kortikal</button>
+            <button class="sim-btn" onclick="setCatType('psc', this)">Posterior Subkapsüler (PSC)</button>
+            <button class="sim-btn" onclick="setCatType('entumesan', this)">Entümesan (Şişmiş Lens)</button>
+            <button class="sim-btn" onclick="setCatType('morgagni', this)">Morgagnian Katarakt</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Kornea ve İris -->
+          <path d="M 85,35 Q 40,102 85,170" fill="none" stroke="#0284c7" stroke-width="3"/>
+          <line id="cIrisTop" x1="125" y1="25" x2="125" y2="70" stroke="#1d4ed8" stroke-width="6"/>
+          <line id="cIrisBot" x1="125" y1="135" x2="125" y2="180" stroke="#1d4ed8" stroke-width="6"/>
+
+          <!-- Lens Kapsülü -->
+          <ellipse id="cLens" cx="185" cy="102" rx="46" ry="65" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <!-- Nükleus -->
+          <ellipse id="cNuc" cx="185" cy="102" rx="24" ry="34" fill="#d97706" opacity="0.8"/>
+          <!-- PSC Plağı -->
+          <path id="cPSC" d="M 225,75 Q 234,102 225,130" fill="none" stroke="#475569" stroke-width="6" visibility="hidden"/>
+
+          <rect x="275" y="18" width="440" height="170" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+          <text id="cTitle" x="292" y="44" font-size="14" font-weight="bold" fill="#92400e">Nükleer ve Kortikal Senil Katarakt</text>
+          <text id="cL1" x="292" y="68" font-size="12" fill="#78350f">• Nükleer Katarakt: Yaşla lens merkezinin sertleşip sarı-kahverengiye</text>
+          <text id="cL2" x="292" y="85" font-size="12" fill="#78350f">  dönmesidir (çok ilerlerse siyah = Katarakta Nigra). Miyopik kayma yapar.</text>
+          <text id="cL3" x="292" y="106" font-size="12" fill="#78350f">• Kortikal Katarakt: Periferden merkeze uzanan kama şeklinde</text>
+          <text id="cL4" x="292" y="123" font-size="12" fill="#78350f">  opasiteler (araba farı kamaşması / glare yapar; DM'de sıktır).</text>
+          <text id="cL5" x="292" y="148" font-size="12" font-weight="bold" fill="#b45309">• Risk Faktörleri: Yaş, UV, sigara, DM, steroid, amiodaron, klorpromazin.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. KONJENİTAL KATARAKT VE LÖKOKORİ -->
+    <section>
+      <h2>2. Konjenital Katarakt, Lökokori ve Cerrahi Zamanlaması</h2>
+      <div class="grid-2">
+        <div class="card red">
+          <div class="card-title">👶 Konjenital Katarakt &amp; Kritik Cerrahi Takvimi</div>
+          <ul>
+            <li><strong>Epidemiyoloji:</strong> Doğumda veya ilk 1 ayda görülür; %34 ailesel, bilateral ise mutlaka sistemik araştırma (TORCH — özellikle <strong>Rubella</strong>, galaktozemi, hipokalsemi, Lowe sendromu, Trizomi 21) yapılmalıdır.</li>
+            <li><strong>Kırmızı Refle Testi (Bruckner):</strong> 3 aylık rutin taramada bakılır; beyaz pupilla reflesine <strong>Lökokori</strong> denir (en önemli ayırıcı tanı: <strong>Retinoblastom!</strong> Diğerleri: PHPV, ROP, Coats hastalığı).</li>
+            <li><strong>Cerrahi Zamanlaması:</strong> İlk 4 haftada yapılırsa sekonder glokom riski artar; <strong>6–8 haftadan sonraya</strong> bırakılırsa kalıcı <strong>deprivasyon ambliyopisi</strong> gelişir → En ideal zaman <strong>1–2 ay (4–6 hafta)</strong> arasıdır!</li>
+            <li><strong>Lens İmplantasyonu:</strong> Bebeklikte GİL konmaz (afak gözlük/KL); sekonder GİL <strong>&gt;2–3 yaşta</strong> yerleştirilir.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">🏥 Ameliyat Öncesi Ölçümler ve Cerrahi Teknikler</div>
+          <ul>
+            <li><strong>Preop Ölçümler:</strong> <strong>Biyometri</strong> (göz içi lens numarasını hesaplamak için aksiyel uzunluk + keratometri), korneal topografi, pakimetri ve endotel sayımı için <strong>speküler mikroskopi</strong>.</li>
+            <li><strong>FAKO (Fakoemülsifikasyon — Altın Standart):</strong> 1.8–2.8 mm küçük korneal kesiden kapsüloreksis (CCC) yapılır, ultrasonik enerjiyle nükleus parçalanıp aspire edilir ve <strong>katlanabilir yumuşak GİL</strong> kapsül içine konur (sütür gerekmez, astigmat az, iyileşme hızlıdır).</li>
+            <li><strong>EKKE &amp; İKKE:</strong> Geniş (10–12 mm) kesi ve 10-0 naylon sütür gerektirir; sert lens takılır.</li>
+            <li><strong>Sekonder Katarakt (Arka Kapsül Kesafeti — PCO):</strong> Katarakt ameliyatı sonrası en sık geç komplikasyondur (<em>Elschnig incileri, Soemmering halkası</em>). Tedavisi: <strong>Nd:YAG Lazer Kapsülotomi</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KATARAKT CERRAHİSİ KOMPLİKASYONLARI -->
+    <section>
+      <h2>3. Katarakt Cerrahisi Komplikasyonları ve Akut Bakteriyel Endoftalmi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Dönem</th>
+            <th style="width:42%;">Başlıca Komplikasyonlar</th>
+            <th style="width:36%;">Klinik Yönetim &amp; Profilaksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>İntraoperatif</strong></td>
+            <td><strong>Arka kapsül rüptürü</strong> ve vitreus kaybı, zonül ayrılması, Descemet dekolmanı, lens parçalarının vitreusa düşmesi (&gt;%25 ise PPV), <strong>suprakoroidal kanama</strong>.</td>
+            <td>Ön vitrektomi yapılması, GİL'in siliyer sulkusa veya skleral fiksasyonla yerleştirilmesi.</td>
+          </tr>
+          <tr>
+            <td><strong>Erken Postoperatif &amp; Akut Endoftalmi</strong></td>
+            <td>GİB artışı (viskoelastik artığı), sığ ön kamara (kesi kaçağı), striat keratopati ve <strong>Akut Bakteriyel Endoftalmi</strong> (1/1000; ilk 1–3 gün <em>S. aureus</em>, 4–10 gün <em>S. epidermidis</em>).</td>
+            <td><strong>Profilaksi:</strong> Preop blefarit/dakriosistit tedavisi + ameliyatta <strong>%5 Povidon-iyot</strong>.<br><strong>Endoftalmi Tedavisi:</strong> Acil vitreus örneği + <strong>İntravitreal Vankomisin + Seftazidim</strong> (+ gerekirse PPV).</td>
+          </tr>
+          <tr>
+            <td><strong>Geç Postoperatif</strong></td>
+            <td>Arka kapsül kesafeti (PCO), <strong>Kistoid Maküler Ödem (Irvine-Gass sendromu — 4–12. hafta)</strong>, büllöz keratopati (endotel yetmezliği), GİL dislokasyonu, retina dekolmanı, kronik endoftalmi (<em>P. acnes</em>).</td>
+            <td>KMÖ'de topikal NSAİİ + steroid; büllöz keratopatide keratoplasti; PCO'da Nd:YAG lazer.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setCatType(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const lens = document.getElementById('cLens');
+    const nuc = document.getElementById('cNuc');
+    const psc = document.getElementById('cPSC');
+    const iTop = document.getElementById('cIrisTop');
+    const iBot = document.getElementById('cIrisBot');
+    const t = document.getElementById('cTitle');
+    const l1 = document.getElementById('cL1');
+    const l2 = document.getElementById('cL2');
+    const l3 = document.getElementById('cL3');
+    const l4 = document.getElementById('cL4');
+    const l5 = document.getElementById('cL5');
+
+    lens.setAttribute('rx', '46'); lens.setAttribute('fill', '#e0f2fe');
+    nuc.setAttribute('cy', '102'); nuc.setAttribute('opacity', '0.8');
+    psc.setAttribute('visibility', 'hidden');
+    iTop.setAttribute('x1', '125'); iTop.setAttribute('x2', '125');
+    iBot.setAttribute('x1', '125'); iBot.setAttribute('x2', '125');
+
+    if (type === 'nuclear') {
+      t.textContent = 'Nükleer ve Kortikal Senil Katarakt';
+      l1.textContent = '• Nükleer Katarakt: Yaşla lens merkezinin sertleşip sarı-kahverengiye';
+      l2.textContent = '  dönmesidir (çok ilerlerse siyah = Katarakta Nigra). Miyopik kayma yapar.';
+      l3.textContent = '• Kortikal Katarakt: Periferden merkeze uzanan kama şeklinde';
+      l4.textContent = '  opasiteler (araba farı kamaşması / glare yapar; DM\'de sıktır).';
+      l5.textContent = '• Risk Faktörleri: Yaş, UV, sigara, DM, steroid, amiodaron, klorpromazin.';
+    } else if (type === 'psc') {
+      nuc.setAttribute('opacity', '0.2');
+      psc.setAttribute('visibility', 'visible');
+      t.textContent = 'Posterior Subkapsüler Katarakt (PSC)';
+      l1.textContent = '• Arka kapsülün hemen önünde, nodal noktaya (görme aksına) çok';
+      l2.textContent = '  yakın yerleştiği için erken evrede bile şiddetli görme kaybı yapar!';
+      l3.textContent = '• Parlak ışıkta/güneşte ve okumada (miyozis nedeniyle) görme çok bozulur.';
+      l4.textContent = '• Tipik Nedenleri: Uzun süreli STEROİD kullanımı, DM, üveit, radyasyon.';
+      l5.textContent = '• Genellikle daha genç yaşlarda (presenil) görülür.';
+    } else if (type === 'entumesan') {
+      lens.setAttribute('rx', '62'); lens.setAttribute('fill', '#cbd5e1');
+      iTop.setAttribute('x1', '105'); iTop.setAttribute('x2', '115');
+      iBot.setAttribute('x1', '105'); iBot.setAttribute('x2', '115');
+      t.textContent = 'Entümesan Katarakt (Şişmiş Lens → Fakomorfik Glokom)';
+      l1.textContent = '• Lens korteksinin osmotik olarak su alıp aşırı şişmesidir.';
+      l2.textContent = '• Öne doğru kabaran lens irisi iterek ön kamarayı daraltır ve';
+      l3.textContent = '  sekonder pupil bloklu AÇI KAPANMASI GLOKOMU yapar!';
+      l4.textContent = '• Tedavi: GİB medikal olarak düşürüldükten sonra acil katarakt cerrahisi.';
+      l5.textContent = '• Cerrahide kapsül gergin olduğu için Trypan blue boya kullanılır.';
+    } else {
+      lens.setAttribute('fill', '#f8fafc');
+      nuc.setAttribute('cy', '128'); nuc.setAttribute('fill', '#92400e');
+      t.textContent = 'Hipermatür / Morgagnian Katarakt';
+      l1.textContent = '• Korteks lifleri tamamen likefiye (sıvılaşmış) olup süt beyazı hal alır;';
+      l2.textContent = '  sert kahverengi nükleus yerçekimiyle kapsül içinde aşağı çöker.';
+      l3.textContent = '• Kapsülden sızan lens proteinlerini makrofajlar fagosite eder ve';
+      l4.textContent = '  trabeküler ağı tıkayarak FAKOLİTİK GLOKOM (açık açılı) oluşturur!';
+      l5.textContent = '• Medikal endikasyonla katarakt cerrahisi gerektirir.';
+    }
+  }
+</script>
+</body>
+</html>

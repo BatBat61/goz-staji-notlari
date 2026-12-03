@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mekanik Göz Travmaları-1 | Prof. Dr. Özlem Eşki Yücel</title>
+<style>
+  :root {
+    --primary: #be123c;
+    --primary-light: #fff1f2;
+    --primary-border: #fecdd3;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.rose { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .rose .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 14 • OKÜLER TRAVMATOLOJİ I</span>
+      <h1>Mekanik Göz Travmaları-I: Terminoloji, Muayene ve Ön Segment</h1>
+      <p>Prof. Dr. Özlem Eşki Yücel Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. TERMİNOLOJİ VE GENEL YAKLAŞIM -->
+    <section>
+      <h2>1. Birmingham Göz Travma Terminolojisi (BETT) ve İlk Yaklaşım</h2>
+      <div class="grid-2">
+        <div class="card rose">
+          <div class="card-title">📋 Standart Travma Terminolojisi</div>
+          <ul>
+            <li><strong>Kapalı Glob Yaralanması:</strong> Göz duvarında (kornea/sklera) tam kat kesi/yırtık yoktur:
+              <br>• <em>Kontüzyon:</em> Künt enerji transferine bağlı doku hasarı.
+              <br>• <em>Lameller laserasyon:</em> Keskin obje ile kısmi kalınlıkta (tam kat olmayan) kesi.</li>
+            <li><strong>Açık Glob Yaralanması:</strong> Göz duvarında tam kat yaralanma vardır:
+              <br>• <em>Rüptür:</em> Künt objenin göz içi basıncını aniden yükseltmesiyle göz duvarının en zayıf yerinden (limbus veya rektus yapışma yeri arkası) içeriden dışarıya patlaması.
+              <br>• <em>Penetran Yaralanma:</em> Keskin obje ile <strong>tek giriş deliğinin</strong> olduğu tam kat kesi.
+              <br>• <em>Perforan Yaralanma:</em> Keskin obje ile hem <strong>giriş hem çıkış deliğinin</strong> bulunduğu tam kat yaralanma (en kötü prognoz!).</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">🛡️ Acil Yaklaşım ve Görüntüleme Kuralları</div>
+          <ul>
+            <li><strong>Altın Kural:</strong> Açık göz yaralanması şüphesi varsa göze kesinlikle bası yapılmaz (ovuşturma, tonometri ve B-mod USG <strong>KONTRENDİKE!</strong>), sert <strong>göz koruyucu kalkan (eye shield)</strong> kapatılır, tetanoz profilaksisi ve sistemik antibiyotik başlanır.</li>
+            <li><strong>Görüntüleme:</strong>
+              <br>• <strong>Orbita BT (Altın Standart):</strong> Kemik kırıkları, metalik/cam yabancı cisimler ve kas sıkışmasını en iyi gösterir.
+              <br>• <strong>MR:</strong> Metalik yabancı cisim şüphesi varsa <strong>KESİNLİKLE KONTRENDİKE</strong> (mıknatıs etkisiyle gözü parçalar!).</li>
+            <li><strong>Oküler Travma Skoru (OTS):</strong> Başlangıç görme keskinliği, glob rüptürü, endoftalmi, perforan yaralanma, retina dekolmanı ve RAPD (+) varlığına göre 6 aylık görme prognozunu hesaplar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ORBİTA BLOW-OUT KIRIĞI (İNTERAKTİF) -->
+    <section>
+      <h2>2. Orbita Blow-Out (Patlama) Kırığı ve Cerrahi Kriterleri</h2>
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🦴 İnteraktif Şema: Orbita Taban (Blow-Out) Kırığı Mekanizması ve Bulguları</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setBlowout('mech', this)">1. Travma &amp; Taban Kırığı</button>
+            <button class="sim-btn" onclick="setBlowout('clinic', this)">2. Klinik Bulgular &amp; Cerrahi Endikasyon</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Sagital Orbita Kesiti -->
+          <g id="bMech">
+            <!-- Orbita Tavanı -->
+            <path d="M 55,35 L 285,78" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <!-- Orbita Tabanı (Kırık ve Maksiller Sinüse Prolapsus) -->
+            <path d="M 65,155 L 135,155 Q 165,185 195,155 L 285,125" fill="none" stroke="#475569" stroke-width="5"/>
+            <text x="115" y="192" font-size="11" font-weight="bold" fill="#b91c1c">Maksiller Sinüse Herniasyon (Gözyaşı Damlası Bulgusu)</text>
+            <!-- Göz Küresi ve İnferior Rektus Sıkışması -->
+            <circle cx="145" cy="98" r="38" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <path d="M 145,136 Q 165,172 260,118" fill="none" stroke="#dc2626" stroke-width="4"/>
+            <text x="80" y="25" font-size="11.5" font-weight="bold" fill="#1e293b">Orbital Rim Sağlam, Taban (Maksilla) Kırık!</text>
+          </g>
+
+          <rect x="330" y="18" width="385" height="170" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <text id="bTitle" x="346" y="43" font-size="13.5" font-weight="bold" fill="#be123c">Blow-Out (Patlama) Kırığı Mekanizması</text>
+          <text id="bL1" x="346" y="66" font-size="12" fill="#881337">• Orbita açıklığından büyük künt cisim (yumruk, tenis topu)</text>
+          <text id="bL2" x="346" y="83" font-size="12" fill="#881337">  çarpmasıyla orbita içi basınç ani yükselir ve en zayıf duvarlar</text>
+          <text id="bL3" x="346" y="100" font-size="12" fill="#881337">  olan TABAN (maksilla) veya MEDİAL DUVAR (etmoid) kırılır.</text>
+          <text id="bL4" x="346" y="122" font-size="12" fill="#881337">• İnferior rektus ve yağ dokusu maksiller sinüse sıkışır;</text>
+          <text id="bL5" x="346" y="139" font-size="12" fill="#881337">  yukarı bakış kısıtlanır ve Zorlu Düksiyon Testi (+) olur.</text>
+          <text id="bL6" x="346" y="164" font-size="11.5" font-weight="bold" fill="#9f1239">• Koronal BT'de maksiller sinüste "gözyaşı damlası" ve hava-sıvı seviyesi!</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. KAPAK, LAKRİMAL, KORNEA, SKLERA, LENS VE İRİS YARALANMALARI -->
+    <section>
+      <h2>3. Adneks ve Ön Segment Yaralanmaları Özeti</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Yapı</th>
+            <th style="width:42%;">Klinik Bulgular &amp; Kritik Detaylar</th>
+            <th style="width:36%;">Tedavi &amp; Cerrahi Kurallar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Göz Kapağı &amp; Lakrimal Sistem</strong></td>
+            <td>Kirpikli serbest kenar kesileri düzensiz dikilirse çentiklenme, entropiyon ve trikiyazis gelişir. İç kantal kesilerde en sık <strong>kanaliküller</strong> yaralanır.</td>
+            <td>• Doku kaybı &lt;%50: Primer kapama / kantolizis / Tenzel flebi; &gt;%50: Greft/fleb.<br>• Sütür alımı: Cilt 1 hafta, kapak kenarı 2 hafta.<br>• Kanalikül kesisi: <strong>İlk 12–24 saatte</strong> tamir + <strong>6 ay silikon tüp</strong> entübasyonu.</td>
+          </tr>
+          <tr>
+            <td><strong>Kornea &amp; Sklera Yaralanmaları</strong></td>
+            <td>• Yüzeyel abrazyon: Floresein (+) boyanır.<br>• Tam kat kesi: <strong>Seidel testi (+)</strong> (floresein boyalı gözyaşını aköz sızıntısı yeşil nehir gibi seyreltir), sığ ÖK, hipotoni, gözyaşı damlası pupilla.</td>
+            <td>• Abrazyon: AB + sikloplejik + sıkı kapama.<br>• Korneaskleral kesi dikim sırası: Önce <strong>Limbus (8-0)</strong> → sonra <strong>Kornea (10-0 naylon)</strong> → en son <strong>Sklera (7-0)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>İris Yaralanmaları &amp; Hifema</strong></td>
+            <td>Sfinkter rüptürü (travmatik midriyazis), <strong>iridodiyaliz</strong> (irisin kökünden ayrılıp D-şekilli pupilla yapması), açı resesyonu (geç glokom riski!) ve <strong>Hifema</strong> (ÖK'da kan seviyesi).</td>
+            <td>• <strong>Hifema Tedavisi:</strong> Baş 30–45° yukarıda yatak istirahati, topikal steroid + sikloplejik, GİB yüksekse antiglokomatöz (<strong>orak hücreli anemide asetazolamid kontrendike!</strong>). Kontrolsüz GİB veya korneal kan boyanması (disk hematik) varsa ÖK yıkaması.</td>
+          </tr>
+          <tr>
+            <td><strong>Lens Yaralanmaları</strong></td>
+            <td>Künt travmada zonül kopmasına bağlı subluksasyon/dislokasyon (iridodonezis/fakodonezis) ve ön kapsülde <strong>Vossius halkası</strong>; penetran travmada travmatik katarakt.</td>
+            <td><strong>Acil Lens Çıkarma Endikasyonları:</strong> Ön kamarada parçalanmış lens materyali, şişmiş lense bağlı pupil bloğu glokomu, lense bağlı şiddetli üveit.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setBlowout(mode, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = document.getElementById('bTitle');
+    const l1 = document.getElementById('bL1');
+    const l2 = document.getElementById('bL2');
+    const l3 = document.getElementById('bL3');
+    const l4 = document.getElementById('bL4');
+    const l5 = document.getElementById('bL5');
+    const l6 = document.getElementById('bL6');
+
+    if (mode === 'mech') {
+      t.textContent = 'Blow-Out (Patlama) Kırığı Mekanizması';
+      l1.textContent = '• Orbita açıklığından büyük künt cisim (yumruk, tenis topu)';
+      l2.textContent = '  çarpmasıyla orbita içi basınç ani yükselir ve en zayıf duvarlar';
+      l3.textContent = '  olan TABAN (maksilla) veya MEDİAL DUVAR (etmoid) kırılır.';
+      l4.textContent = '• İnferior rektus ve yağ dokusu maksiller sinüse sıkışır;';
+      l5.textContent = '  yukarı bakış kısıtlanır ve Zorlu Düksiyon Testi (+) olur.';
+      l6.textContent = '• Koronal BT\'de maksiller sinüste "gözyaşı damlası" ve hava-sıvı seviyesi!';
+    } else {
+      t.textContent = 'Klinik Bulgular ve 3 Cerrahi Onarım Kriteri';
+      l1.textContent = '• Bulgular: Vertikal diplopi (özellikle yukarı bakışta), Enoftalmus,';
+      l2.textContent = '  İnfraorbital sinir hasarına bağlı alt kapak/yanak/üst dişlerde hipoestezi,';
+      l3.textContent = '  sümkürme ile artan subkutan amfizem (hava krepitasyonu).';
+      l4.textContent = '• Cerrahi Kriterleri (1–2 hafta içinde): (1) >2 mm enoftalmus,';
+      l5.textContent = '  (2) Primer pozisyonda/30° içinde düzelmeyen diplopi + (+) traksiyon,';
+      l6.textContent = '  (3) Orbita tabanının >%50\'sini tutan geniş kırık.';
+    }
+  }
+</script>
+</body>
+</html>

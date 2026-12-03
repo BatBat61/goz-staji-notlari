@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratisyen Hekimler İçin Göz Sağlığı ve Hastalıkları | Dr. Öğr. Üyesi Bilge Eraydın</title>
+<style>
+  :root {
+    --primary: #047857;
+    --primary-light: #ecfdf5;
+    --primary-border: #a7f3d0;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.emerald { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .emerald .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 24 • BİRİNCİ BASAMAK OFTALMOLOJİ PRATİĞİ</span>
+      <h1>Pratisyen Hekimler İçin Göz Sağlığı ve Hastalıkları</h1>
+      <p>Dr. Öğr. Üyesi Bilge Eraydın Ders Sunumu &amp; Ulusal Görme Taraması Rehberi</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. ULUSAL GÖRME TARAMASI PROGRAMI -->
+    <section>
+      <h2>1. Ulusal Görme Taraması Programı (ASM Tarama Akışları)</h2>
+      <p><strong>Amaç:</strong> Çocukluk çağında ambliyopi (göz tembelliği) ve kalıcı görme kaybına yol açan <strong>şaşılık, kırma kusurları (izometropi/anizometropi) ve konjenital katarakt/retinoblastom</strong> gibi patolojilerin erken tanınmasıdır.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Tarama Dönemi</th>
+            <th style="width:42%;">Uygulanan Testler &amp; Normal Bulgular</th>
+            <th style="width:38%;">Göz Hastalıkları Uzmanına Sevk Kriterleri</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0–3 Ay Bebekler</strong></td>
+            <td>• Direkt oftalmoskop ışığı ile dış yapı kontrolü.<br>• Direkt/indirekt <strong>ışık reaksiyonları</strong> (simetrik olmalı).<br>• <strong>Kırmızı Refle Testi (Bruckner):</strong> Her iki gözde parlak kırmızı-turuncu refle var ve simetrik olmalı.</td>
+            <td>• Yapısal anomali, pitozis, nistagmus veya sabit şaşılık.<br>• Işık reaksiyonu asimetrik/yok.<br>• Kırmızı reflenin <strong>tek/çift taraflı alınamaması (lökokori)</strong> veya asimetrik olması.<br>• <strong>≤32 hafta veya ≤1500 g prematüreler</strong> 4. haftada <strong>ROP</strong> açısından sevk edilmeli!</td>
+          </tr>
+          <tr>
+            <td><strong>36–48 Ay Çocuklar</strong><br><em>(Okul Öncesi)</em></td>
+            <td>• İnspeksiyon + Işık reaksiyonu + Kırmızı refle testi.<br>• <strong>Lea Sembol Testi (3 metreden):</strong> Tek göz kapatılarak bakılır; her iki gözde ayrı ayrı <strong>≥ 0.5 (5/10)</strong> olmalı.</td>
+            <td>• Kırmızı refle patolojisi veya şaşılık/pitozis.<br>• Görme keskinliğinin herhangi bir gözde <strong>&lt; 0.5</strong> olması veya iki göz arasında <strong>≥ 2 sıra fark</strong> bulunması.</td>
+          </tr>
+          <tr>
+            <td><strong>İlköğretim 1. Sınıf</strong><br><em>(6–7 Yaş)</em></td>
+            <td>• İnspeksiyon + Işık reaksiyonu + Kırmızı refle testi.<br>• <strong>Lea Sembol / Snellen Testi:</strong> Her iki gözde ayrı ayrı <strong>≥ 0.8 (8/10)</strong> olmalı.</td>
+            <td>• Herhangi bir gözde görme keskinliğinin <strong>≤ 0.7</strong> olması veya iki göz arasında <strong>≥ 2 sıra fark</strong> bulunması.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. GÖRME KAYBI AYIRICI TANISI VE SİSTEMİK HASTALIKLAR -->
+    <section>
+      <h2>2. Görme Kaybı Ayırıcı Tanısı ve Sistemik Hastalık/İlaç Takibi</h2>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">⏱️ Süre ve Ağrıya Göre Görme Kaybı</div>
+          <ul>
+            <li><strong>Geçici Görme Kaybı (&lt;24 saat, genelde saniyeler–dakikalar):</strong> <em>Amorozis fugax</em> (karotis embolisi / GİA), papilödem geçici görme kararmaları, retinal migren.</li>
+            <li><strong>Ani Ağrısız Kalıcı Kayıp:</strong> Santral retinal arter/ven tıkanıklığı, retina dekolmanı, vitreus hemorajisi, iskemik optik nöropati (NAİON).</li>
+            <li><strong>Ani Ağrılı Kayıp:</strong> Akut açı kapanması glokomu, üveit, optik nörit (göz hareketleriyle ağrı), temporal arterit (AİON — baş ağrısı).</li>
+            <li><strong>Yavaş Gelişen Ağrısız Kayıp:</strong> Kırma kusurları, katarakt, PAAG, kuru YBMD.</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <div class="card-title">💊 Sistemik Hastalıklar ve İlaçlarda Göz Takibi</div>
+          <ul>
+            <li><strong>Diabetes Mellitus:</strong> Tip 2 DM'de <strong>tanı konduğu anda</strong>, Tip 1 DM'de tanıdan 5 yıl sonra göz dibi muayenesi; retinopati yoksa yılda 1 kez takip.</li>
+            <li><strong>Hidroksiklorokin / Klorokin:</strong> <em>Bull's eye (öküz gözü) makülopati</em> riski → Bazal muayene + 5. yıldan sonra yıllık (yüksek riskte 6 ayda bir) OCT/görme alanı takibi.</li>
+            <li><strong>Etambutol (Tbc):</strong> Doza bağımlı retrobulber optik nörit (kırmızı-yeşil diskromatopsi ve santral skotom).</li>
+            <li><strong>Kortikosteroidler:</strong> Posterior subkapsüler katarakt (PSC) ve steroid glokomu.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BİRİNCİ BASAMAKTA PRATİK UYGULAMALAR -->
+    <section>
+      <h2>3. Birinci Basamakta Temel Göz Uygulamaları ve Yasaklar</h2>
+      <div class="grid-2">
+        <div class="card emerald">
+          <div class="card-title">✅ Yapılması Gereken Hayat Kurtarıcı Müdahaleler</div>
+          <ul>
+            <li><strong>Kimyasal Yanıkta Acil İrrigasyon:</strong> Sevk beklenmeden lokal anestezik damla sonrası <strong>en az 30 dakika (1–2 litre SF)</strong> ile tazyikli yıkama yapılmalı, ardından antibiyotikli pomad ile sevk edilmelidir.</li>
+            <li><strong>Ön Kamara Derinliği (Oblik Işık Testi):</strong> Lateralden tutulan fener ışığı nazal irisi tamamen aydınlatıyorsa ön kamara derindir; nazal iriste gölge kalıyorsa <strong>sığ ön kamara (açı kapanması riski — midriyatik damlatma!)</strong> vardır.</li>
+            <li><strong>Konjonktival Yabancı Cisim:</strong> Üst kapak mutlaka çevrilmeli (<em>eversiyon</em>), nemli pamuklu çubuk veya yıkama ile alınmalıdır.</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <div class="card-title">🚫 Birinci Basamakta Kesin Yasaklar</div>
+          <ul>
+            <li><strong>Topikal Anestezik (Proparakain / Alcaine) Reçete Etme!</strong> Sadece muayene/yıkama sırasında 1–2 damla uygulanır; hastaya verilirse kornea epitel iyileşmesini durdurup <strong>kornea erimesi ve perforasyona</strong> yol açar!</li>
+            <li><strong>Kırmızı Gözde Topikal Steroid Başlama!</strong> Dendritik HSV keratitini coğrafik ülsere çevirir, fungal keratiti alevlendirir ve glokom/katarakt yapar.</li>
+            <li><strong>Açık Glob Yaralanması Şüphesinde Göze Bası Yapma!</strong> Tonometri ve göz masajı yapma; sert koruyucu kapak (shield) ile sevk et.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

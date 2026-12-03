@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gözyaşı Sistemi ve Hastalıkları | Doç. Dr. Nurullah Koçak</title>
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-light: #f0f9ff;
+    --primary-border: #bae6fd;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.sky { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .sky .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 21 • LAKRİMAL SİSTEM HASTALIKLARI</span>
+      <h1>Gözyaşı Sistemi: Film Tabakaları, Kuru Göz ve Dakriyosistitler</h1>
+      <p>Doç. Dr. Nurullah Koçak Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. GÖZYAŞI FİLM TABAKASI VE DRENAJ -->
+    <section>
+      <h2>1. Kornea Önü Gözyaşı Film Tabakaları ve Drenaj Yolu</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Tabaka (Dıştan İçe)</th>
+            <th style="width:28%;">Üreten Yapılar</th>
+            <th style="width:52%;">Görevi ve Patolojisi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Lipid Tabaka</strong><br><em>(En dış — 0.1–0.3 µm)</em></td>
+            <td><strong>Meibomius bezleri</strong> (tars içi) ve <strong>Zeiss bezleri</strong></td>
+            <td>Aköz tabakanın <strong>buharlaşmasını önler</strong>, yüzey gerilimini azaltır ve gözyaşının kapak kenarından taşmasını engeller. Eksikliğinde <em>buharlaşmaya bağlı kuru göz</em> gelişir.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Aköz Tabaka</strong><br><em>(Orta — ~8 µm)</em></td>
+            <td><strong>Glandula lacrimalis (%90)</strong> + <strong>Krause ve Wolfring (%10)</strong> yardımcı bezleri</td>
+            <td>Avasküler korneaya O₂ ve besin taşır, optik düzgünlük sağlar, lizozim/laktoferrin/IgA ile antimikrobiyal koruma sunar. Eksikliğinde <em>aköz yetmezliğe bağlı kuru göz (Sjögren)</em> oluşur.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Müsin Tabaka</strong><br><em>(En iç — 0.8 µm)</em></td>
+            <td>Konjonktiva <strong>Goblet hücreleri</strong> (ve Manz bezleri)</td>
+            <td>Hidrofobik kornea epitelini <strong>hidrofilik</strong> hale getirerek aköz tabakanın göz yüzeyine tutunmasını sağlar. Eksikliğinde (Vit A eksikliği, kimyasal yanık, SJS) gözyaşı kırılma zamanı (BUT) kısalır.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card sky">
+        <div class="card-title">💧 Gözyaşı Drenaj Anatomisi (Lakrimal Pompa)</div>
+        <p><strong>Yolak:</strong> Üst ve alt <strong>Punktumlar</strong> → <strong>Kanaliküller</strong> (2 mm vertikal + 8 mm horizontal) → <strong>Ortak kanalikül</strong> (Rosenmüller valvi) → <strong>Lakrimal kese</strong> (10 mm) → <strong>Nazolakrimal kanal</strong> (12 mm) → Burunda <strong>Meatus nasi inferior</strong> (<strong>Hasner valvi</strong>).</p>
+      </div>
+    </section>
+
+    <!-- 2. KONJENİTAL, AKUT VE KRONİK DAKRİYOSİSTİT -->
+    <section>
+      <h2>2. Nazolakrimal Kanal Tıkanıklıkları ve Dakriyosistitler</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Tablo</th>
+            <th style="width:38%;">Etyoloji ve Klinik Bulgular</th>
+            <th style="width:40%;">Basamaklı Tedavi Yaklaşımı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Konjenital Dakriyosistit</strong><br><em>(Konjenital NLDO)</em></td>
+            <td>Nazolakrimal kanal alt ucundaki <strong>Hasner valvinin</strong> doğumda açılmamasıdır (bebeklerin %90'ında ilk 1 yılda kendiliğinden açılır).<br>• Sürekli <strong>epifora (sulanma)</strong>, ara ara sarı çapaklanma, keseye basınca punktumdan mukopürülan reflü. (<em>Ayırıcı tanı:</em> Konjenital glokom — kornea büyüktür ve fotofobi vardır!).</td>
+            <td>• <strong>0–12 Ay:</strong> Lakrimal kese üzerine yukarıdan aşağıya <strong>Crigler masajı</strong> (günde 4×10 kez hidrostatik basınçla valvi açmak için) + pürülan dönemde topikal AB damla.<br>• <strong>&gt;12 Ay (veya 8–12 ay) açılmazsa:</strong> Genel anestezi altında <strong>Probing (sondalama)</strong> → başarısızsa 2. probing / <strong>Silikon tüp entübasyonu</strong> (3 ay kalır) → son çare <strong>DCR</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Akut Dakriyosistit</strong></td>
+            <td>Nazolakrimal kanal tıkanıklığı sonrası lakrimal kesede biriken gözyaşının sekonder bakteriyel enfeksiyonu (<em>S. aureus, S. pneumoniae</em>).<br>• İç kantus altında/medialinde <strong>akut ağrılı, kızarık, sıcak, gergin şişlik</strong>; preseptal/orbital selülite ilerleyebilir.</td>
+            <td>• <strong>Akut dönemde probing ve irrigasyon KONTRENDİKEDİR!</strong><br>• Hospitalizasyon + <strong>Sistemik (IV/Oral) antibiyotik</strong> (Ampisilin-sulbaktam / Amoksisilin-klavulanat) + sıcak pansuman + fluktuasyon varsa cilt insizyonu/drenaj.<br>• Enfeksiyon yatıştıktan sonra nüksü önlemek için <strong>DCR</strong> yapılır.</td>
+          </tr>
+          <tr>
+            <td><strong>Kronik Dakriyosistit</strong></td>
+            <td>İleri yaşta (kadınlarda daha sık) involüsyonel nazolakrimal kanal daralması. Uzun süreli sulanma, sık çapaklanma ve <strong>keseye bastırınca punktumdan püy/mukus gelmesi</strong>.</td>
+            <td>Kesin tedavi cerrahidir: <strong>Dakriyosistorinostomi (DCR)</strong> — lakrimal kese ile orta meatus burun mukozası arasında kemik pencere açılarak bypass oluşturulur (<strong>Eksternal DCR</strong> başarı %85–90; <strong>Endoskopik İnternal DCR</strong> cilt izi bırakmaz).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

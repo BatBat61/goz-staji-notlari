@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Görme Fizyolojisi | Doç. Dr. Nurullah Koçak</title>
+<style>
+  :root {
+    --primary: #4338ca;
+    --primary-light: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.indigo { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .indigo .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 20 • TEMEL GÖRME FİZYOLOJİSİ</span>
+      <h1>Görme Fizyolojisi: Fototransdüksiyon, Fotoreseptörler ve Görme Yolları</h1>
+      <p>Doç. Dr. Nurullah Koçak Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. IŞIĞIN KIRILMASI VE AKOMODASYON -->
+    <section>
+      <h2>1. Optik Kırılma Ortamları ve Akomodasyon Mekanizması</h2>
+      <div class="grid-2">
+        <div class="card indigo">
+          <div class="card-title">🔍 Gözün 4 Kırıcı Ara Yüzü (Toplam ~59–63 D)</div>
+          <ul>
+            <li><strong>1. Hava – Kornea (1.00 → 1.38):</strong> Kırıcılık farkı en büyük olduğu için <strong>ışığın en çok kırıldığı yerdir (~40–43 D)</strong>.</li>
+            <li><strong>2. Kornea – Hümör Aköz (1.38 → 1.33):</strong> Hafif dağıtıcı etki (-5 D).</li>
+            <li><strong>3. Hümör Aköz – Lens (1.33 → 1.40):</strong> ~18–20 D kırıcılık sağlar.</li>
+            <li><strong>4. Lens – Vitreus (1.40 → 1.34):</strong> Son kırılma arayüzü; görüntü retinaya <strong>gerçek ve ters</strong> olarak düşer.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">🔄 Akomodasyon (Uyum) ve Presbiyopi</div>
+          <ul>
+            <li><strong>Uzağa Bakış (&gt;6 m):</strong> Siliyer kas gevşektir, zonül lifleri gergindir, lens yassıdır.</li>
+            <li><strong>Yakına Bakış (&lt;6 m — Parasempatik 3. CN):</strong>
+              <br>1. <em>M. ciliaris</em> kasılır → zonüller gevşer → lens bombeleşir (kırıcılık artar).
+              <br>2. <em>Miyozis</em> (sfinkter pupilla — 3. CN).
+              <br>3. <em>Konverjans</em> (medial rektuslar — 3. CN).</li>
+            <li><strong>Presbiyopi:</strong> &gt;40 yaşta lens esnekliğinin azalmasıyla akomodasyon gücünün düşmesidir; yakın (+) mercekle düzeltilir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FOTOTRANSDÜKSİYON KASKADI (İNTERAKTİF) -->
+    <section>
+      <h2>2. Görmenin Fotokimyası ve Fototransdüksiyon (HİPERPOLARİZASYON!)</h2>
+      <p><strong>Kritik Fizyoloji Kuralı:</strong> Vücuttaki diğer duyu reseptörlerinin aksine, retina fotoreseptörleri ışık uyarısıyla depolarize değil <strong>HİPERPOLARİZE</strong> olur!</p>
+
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">⚡ İnteraktif Fototransdüksiyon Simülasyonu: Karanlıkta vs. Işıkta Fotoreseptör</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setPhoto('dark', this)">1. Karanlık Ortam (-40 mV Depolarize)</button>
+            <button class="sim-btn" onclick="setPhoto('light', this)">2. Işık Uyarısı (-70/-80 mV Hiperpolarize)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <g transform="translate(45,18)">
+            <rect x="0" y="0" width="235" height="168" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+            <text x="18" y="26" font-size="12.5" font-weight="bold" fill="#312e81">Rod Dış Segment Membranı</text>
+            <!-- cGMP Na+ Kanalı -->
+            <rect id="pChan" x="92" y="148" width="52" height="24" rx="4" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+            <text id="pChanTxt" x="98" y="164" font-size="10.5" font-weight="bold" fill="#fff">Na⁺ AÇIK</text>
+            <!-- Na giriş oku -->
+            <path id="pNaArr" d="M 118,185 L 118,125" stroke="#16a34a" stroke-width="3.5"/>
+            <text id="pVolt" x="45" y="75" font-size="22" font-weight="bold" fill="#15803d">Vm = -40 mV</text>
+            <text id="pGlut" x="38" y="105" font-size="12" font-weight="bold" fill="#1e3a8a">Glutamat Salınımı: YÜKSEK ↑</text>
+          </g>
+
+          <rect x="305" y="18" width="410" height="168" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text id="pTitle" x="322" y="44" font-size="14" font-weight="bold" fill="#3730a3">1. Karanlıkta Durum ("Karanlık Akımı")</text>
+          <text id="pL1" x="322" y="68" font-size="12" fill="#334155">• Hücre içi cGMP düzeyi YÜKSEKTİR ve dış segmentteki cGMP-kapılı</text>
+          <text id="pL2" x="322" y="85" font-size="12" fill="#334155">  Na⁺ (ve Ca²⁺) kanallarını açık tutar; içeri sürekli Na⁺ sızar.</text>
+          <text id="pL3" x="322" y="106" font-size="12" fill="#334155">• İstirahat membran potansiyeli -40 mV civarında (kısmen depolarize)</text>
+          <text id="pL4" x="322" y="123" font-size="12" fill="#334155">  kalır ve sinaptik uçtan sürekli GLUTAMAT salgılanır.</text>
+          <text id="pL5" x="322" y="150" font-size="12" font-weight="bold" fill="#4338ca">• Rodopsin = Skotopsin (protein) + 11-cis Retinal (Vit A türevi).</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. ROD VS KONİ VE GÖRME YOLLARI -->
+    <section>
+      <h2>3. Rod (Basil) vs. Koni Karşılaştırması ve Görme Yolları</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Özellik</th>
+            <th style="width:39%;">Rod (Basil) — ~120 Milyon</th>
+            <th style="width:39%;">Koni — ~6 Milyon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Görev &amp; Görüş Tipi</strong></td>
+            <td><strong>Skotopik (Gece / loş ışık)</strong> görüş ve hareket algısı (akromatik — siyah-beyaz).</td>
+            <td><strong>Fotopik (Gündüz)</strong> görüş, <strong>renkli görme</strong> ve en yüksek görme keskinliği.</td>
+          </tr>
+          <tr>
+            <td><strong>Retinal Dağılım</strong></td>
+            <td>Periferik retinada yoğun; <strong>foveada HİÇ BULUNMAZ</strong>.</td>
+            <td><strong>Foveada yoğun</strong> (foveolada sadece koni vardır); periferde azalır.</td>
+          </tr>
+          <tr>
+            <td><strong>Işık Duyarlılığı &amp; Hız</strong></td>
+            <td>Işığa duyarlılığı çok yüksek (tek fotonu algılar), yüksek amplifikasyon, <strong>yavaş yanıt</strong>.</td>
+            <td>Işığa duyarlılığı düşük, amplifikasyonu düşük, <strong>hızlı yanıt</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Görsel Pigment</strong></td>
+            <td>Tek tip pigment: <strong>Rodopsin</strong> (maks. 500 nm).</td>
+            <td>3 tip <strong>Fotopsin</strong>: Mavi (S — 445 nm), Yeşil (M — 535 nm), Kırmızı (L — 570 nm).</td>
+          </tr>
+          <tr>
+            <td><strong>Gangliyon Sinapsı</strong></td>
+            <td>Çok sayıda rod tek bipolar/gangliyona bağlanır (yüksek konverjans → düşük keskinlik).</td>
+            <td>Foveada <strong>1 koni → 1 bipolar → 1 gangliyon</strong> (1:1 iletim → en keskin görme!).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">🧠 Retinal Hücreler ve Lateral İnhibisyon</div>
+          <ul>
+            <li><strong>Dikey İletim:</strong> Fotoreseptör (1. nöron) → Bipolar hücre (2. nöron) → Gangliyon hücresi (3. nöron — aksiyon potansiyeli üreten ilk hücre!).</li>
+            <li><strong>Yatay İletim (Kontrast Artışı):</strong> <strong>Horizontal hücreler</strong> (dış pleksiform) ve <strong>Amakrin hücreler</strong> (iç pleksiform) <em>lateral inhibisyon</em> yaparak sınır kontrastını ve keskinliği artırır.</li>
+            <li><strong>Müller Hücreleri:</strong> Retinanın ana glial destek hücreleridir (iç–dış limitan membran arası uzanır).</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">🛤️ Santral Görme Yolları ve Refleks Merkezleri</div>
+          <ul>
+            <li><strong>Kiazma Çaprazlaşması:</strong> Her iki gözün <strong>nazal retina lifleri</strong> optik kiazmada çaprazlaşır; temporal lifler çaprazlaşmadan aynı tarafta kalır.</li>
+            <li><strong>Yolak:</strong> Optik sinir → Optik kiazma → Optik traktus → <strong>Lateral Genikülat Nükleus (LGN — Talamus)</strong> → Optik radyasyon → Primer görme korteksi (<strong>Brodmann 17 / Kalkarin sulkus</strong>).</li>
+            <li><strong>Kollateral Merkezler:</strong> <em>Suprakiazmatik nükleus</em> (sirkadiyen ritim), <em>Pretektal nükleus</em> (pupilla ışık refleksi — Edinger-Westphal / 3. CN), <em>Süperior kollikulus</em> (sakkadik göz hareketleri).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setPhoto(mode, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const chan = document.getElementById('pChan');
+    const cTxt = document.getElementById('pChanTxt');
+    const arr = document.getElementById('pNaArr');
+    const volt = document.getElementById('pVolt');
+    const glut = document.getElementById('pGlut');
+    const t = document.getElementById('pTitle');
+    const l1 = document.getElementById('pL1');
+    const l2 = document.getElementById('pL2');
+    const l3 = document.getElementById('pL3');
+    const l4 = document.getElementById('pL4');
+    const l5 = document.getElementById('pL5');
+
+    if (mode === 'dark') {
+      chan.setAttribute('fill', '#22c55e'); chan.setAttribute('stroke', '#15803d');
+      cTxt.textContent = 'Na⁺ AÇIK';
+      arr.setAttribute('visibility', 'visible');
+      volt.textContent = 'Vm = -40 mV'; volt.setAttribute('fill', '#15803d');
+      glut.textContent = 'Glutamat Salınımı: YÜKSEK ↑';
+      t.textContent = '1. Karanlıkta Durum ("Karanlık Akımı")';
+      l1.textContent = '• Hücre içi cGMP düzeyi YÜKSEKTİR ve dış segmentteki cGMP-kapılı';
+      l2.textContent = '  Na⁺ (ve Ca²⁺) kanallarını açık tutar; içeri sürekli Na⁺ sızar.';
+      l3.textContent = '• İstirahat membran potansiyeli -40 mV civarında (kısmen depolarize)';
+      l4.textContent = '  kalır ve sinaptik uçtan sürekli GLUTAMAT salgılanır.';
+      l5.textContent = '• Rodopsin = Skotopsin (protein) + 11-cis Retinal (Vit A türevi).';
+    } else {
+      chan.setAttribute('fill', '#ef4444'); chan.setAttribute('stroke', '#991b1b');
+      cTxt.textContent = 'KAPALI';
+      arr.setAttribute('visibility', 'hidden');
+      volt.textContent = 'Vm = -75 mV'; volt.setAttribute('fill', '#dc2626');
+      glut.textContent = 'Glutamat Salınımı: AZALIR ↓';
+      t.textContent = '2. Işık Uyarısı → Hiperpolarizasyon Kaskadı';
+      l1.textContent = '• Foton 11-cis retinali ALL-TRANS RETİNALE izomerize eder → Metarodopsin II';
+      l2.textContent = '  oluşur ve G-proteini olan TRANSDUSİN aktive olur.';
+      l3.textContent = '• Transdusin → cGMP Fosfodiesterazı (PDE) uyarır → cGMP hidrolize olup';
+      l4.textContent = '  5\'-GMP\'ye yıkılır → cGMP azalınca Na⁺ kanalları KAPANIR!';
+      l5.textContent = '• İç segment Na⁺ pompalamaya devam ettiği için hücre -70/-80 mV\'a HİPERPOLARİZE olur!';
+    }
+  }
+</script>
+</body>
+</html>

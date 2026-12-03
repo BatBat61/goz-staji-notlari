@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Üveitler | Doç. Dr. Hilal Eser-Öztürk</title>
+<style>
+  :root {
+    --primary: #6d28d9;
+    --primary-light: #f5f3ff;
+    --primary-border: #ddd6fe;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.purple { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .purple .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 18 • OKÜLER İNFLAMASYON VE İMMÜNOLOJİ</span>
+      <h1>Üveitler: Anatomik Sınıflama, Klinik Bulgular ve Tedavi</h1>
+      <p>Doç. Dr. Hilal Eser-Öztürk Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. ANATOMİK VE HİSTOLOJİK SINIFLAMA -->
+    <section>
+      <h2>1. Üveitlerin Anatomik ve Histolojik Sınıflaması</h2>
+      <p><strong>Üveit:</strong> Gözün orta vasküler-pigmente tabakası olan <strong>uveal dokunun (iris, siliyer cisim, koroid)</strong> inflamasyonudur. Çoğunlukla sistemik otoimmün veya enfeksiyöz hastalıklarla ilişkilidir. Klinik seyre göre: <em>Akut</em> (&lt;3 ay), <em>Rekürren</em> (&gt;3 ay inaktif dönem sonrası atak) ve <em>Kronik</em> (tedavi kesilince &lt;3 ayda nükseden).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Anatomik Tip</th>
+            <th style="width:22%;">Primer Tutulum</th>
+            <th style="width:32%;">Klinik Semptom ve Bulgular</th>
+            <th style="width:28%;">Başlıca Etyolojiler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Anterior Üveit</strong><br><em>(En sık tip!)</em></td>
+            <td>Ön kamara (İritis, iridosiklit, anterior siklit)</td>
+            <td>Akutta <strong>ağrı (siliyer spazm), fotofobi, siliyer hiperemi, miyozis</strong>, kornea endotelinde <strong>keratik presipitatlar (KP)</strong>, ÖK'da hücre ve <em>flare</em>, <strong>hipopyon</strong>, <strong>posterior sineşi</strong> (iris-lens yapışıklığı).</td>
+            <td><strong>HLA-B27</strong> (Ankilozan spondilit, reaktif artrit, İBH, psoriatik artrit), <strong>JİA</strong> (çocukta kronik, beyaz gözlü sessiz seyir!), <em>Fuchs heterokromik iridosikliti</em>, HSV/VZV, idiyopatik.</td>
+          </tr>
+          <tr>
+            <td><strong>İntermediyer Üveit</strong></td>
+            <td>Vitreus ve pars plana (Pars planit, vitrit)</td>
+            <td><strong>Ağrısız uçuşmalar</strong> ve bulanık görme (vitreus kondansasyonu / KMÖ). Vitreusta <strong>"snowball" (kartopu)</strong> hücre kümeleri ve pars planada <strong>"snowbank" (kar yığını)</strong> eksüdalar.</td>
+            <td><strong>Pars planit</strong> (idiopatik — en sık), <strong>Multipl Skleroz (MS)</strong>, Sarkoidoz, Tbc, Sifiliz, Lyme.</td>
+          </tr>
+          <tr>
+            <td><strong>Posterior Üveit</strong></td>
+            <td>Retina ve/veya Koroid (Koryoretinit, retinit, vaskülit)</td>
+            <td><strong>Ağrısız görme azlığı</strong>, uçuşma, fotopsi, metamorfopsi, skotom. Fundusta sarı-beyaz koryoretinal infiltratlar, damar kılıflanması (<em>periflebit</em>), eksüdatif dekolman.</td>
+            <td><strong>Toksoplazmozis</strong> (en sık enfeksiyöz — eski skar yanında kabarık beyaz odak = <em>"sisteki far / headlight in the fog"</em>!), ARN (HSV/VZV), CMV retiniti, SLE, Birdshot.</td>
+          </tr>
+          <tr>
+            <td><strong>Panüveit</strong></td>
+            <td>Tüm uveal yapılar (Ön + Orta + Arka)</td>
+            <td>Tek predominant bölge yoktur; tüm segmentlerde ağır inflamasyon bulguları bir aradadır.</td>
+            <td><strong>Behçet hastalığı</strong>, <strong>Sarkoidoz</strong>, <strong>Vogt-Koyanagi-Harada (VKH)</strong>, <strong>Sempatik oftalmi</strong>, Tbc, Sifiliz.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- İNTERAKTİF ŞEMA: GRANÜLOMATÖZ VS NON-GRANÜLOMATÖZ -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔬 İnteraktif Biyomikroskopi: Granülomatöz vs. Non-Granülomatöz Üveit Ayrımı</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setUveitHist('nongran', this)">Non-Granülomatöz Üveit</button>
+            <button class="sim-btn" onclick="setUveitHist('gran', this)">Granülomatöz Üveit</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 205" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Kornea ve İris Ön Görünümü -->
+          <g transform="translate(145,102)">
+            <circle cx="0" cy="0" r="85" fill="#e0f2fe" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="64" fill="#92400e"/>
+            <circle cx="0" cy="0" r="24" fill="#0f172a"/>
+
+            <!-- Non-granülomatöz ince toz KP'ler (Arlt üçgeni) -->
+            <g id="uNonGran" fill="#fff">
+              <circle cx="0" cy="30" r="1.5"/><circle cx="-8" cy="38" r="1.5"/><circle cx="8" cy="38" r="1.5"/>
+              <circle cx="-16" cy="48" r="1.5"/><circle cx="0" cy="48" r="1.5"/><circle cx="16" cy="48" r="1.5"/>
+              <circle cx="-22" cy="58" r="1.5"/><circle cx="-7" cy="58" r="1.5"/><circle cx="7" cy="58" r="1.5"/><circle cx="22" cy="58" r="1.5"/>
+              <text x="-52" y="76" font-size="10" font-weight="bold" fill="#fff">İnce Toz KP'ler (Arlt Üçgeni)</text>
+            </g>
+
+            <!-- Granülomatöz Mutton-fat KP + Koeppe/Busacca nodülleri -->
+            <g id="uGran" visibility="hidden">
+              <!-- Mutton-fat büyük sarımsı KP'ler -->
+              <ellipse cx="-14" cy="42" rx="5" ry="4" fill="#fef08a" stroke="#ca8a04"/>
+              <ellipse cx="10" cy="48" rx="6" ry="4.5" fill="#fef08a" stroke="#ca8a04"/>
+              <ellipse cx="-4" cy="58" rx="5.5" ry="4" fill="#fef08a" stroke="#ca8a04"/>
+              <ellipse cx="22" cy="38" rx="4.5" ry="3.5" fill="#fef08a" stroke="#ca8a04"/>
+              <!-- Koeppe nodülleri (Pupil kenarı) -->
+              <circle cx="-24" cy="0" r="4" fill="#fde047" stroke="#854d0e"/>
+              <circle cx="17" cy="-17" r="4" fill="#fde047" stroke="#854d0e"/>
+              <!-- Busacca nodülleri (İris stroması) -->
+              <circle cx="-42" cy="-22" r="4.5" fill="#facc15" stroke="#854d0e"/>
+              <circle cx="44" cy="18" r="4.5" fill="#facc15" stroke="#854d0e"/>
+              <text x="-60" y="76" font-size="10" font-weight="bold" fill="#fef08a">Mutton-Fat KP + İris Nodülleri</text>
+            </g>
+          </g>
+
+          <rect x="275" y="18" width="440" height="170" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+          <text id="uTitle" x="292" y="44" font-size="14" font-weight="bold" fill="#5b21b6">Non-Granülomatöz Üveit (Lenfosit + Plazma Hücresi)</text>
+          <text id="uL1" x="292" y="68" font-size="12" fill="#4c1d95">• Genellikle AKUT başlangıçlıdır; şiddetli ağrı, fotofobi ve kızarıklık vardır.</text>
+          <text id="uL2" x="292" y="86" font-size="12" fill="#4c1d95">• Kornea endotelinde ince, küçük, beyaz toz şeklinde KP'ler görülür.</text>
+          <text id="uL3" x="292" y="104" font-size="12" fill="#4c1d95">• İris nodülleri YOKTUR; ön kamarada yoğun hücre/flare ve hipopyon</text>
+          <text id="uL4" x="292" y="121" font-size="12" fill="#4c1d95">  gelişebilir (HLA-B27 ve Behçet'te soğuk/gezici hipopyon tipiktir!).</text>
+          <text id="uL5" x="292" y="148" font-size="12" font-weight="bold" fill="#6d28d9">• Örnekler: HLA-B27 spondiloartropatileri, Behçet hastalığı, JİA, travma.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. BEHÇET ÜVEİTİ, TEDAVİ VE KOMPLİKASYONLAR -->
+    <section>
+      <h2>2. Behçet Üveiti, Tedavi Prensipleri ve Komplikasyonlar</h2>
+      <div class="grid-2">
+        <div class="card red">
+          <div class="card-title">🇹🇷 Behçet Hastalığı ve Göz Tutulumu</div>
+          <ul>
+            <li><strong>Tanı Kriterleri:</strong> Tekrarlayan <strong>oral aft</strong> + aşağıdakilerden en az 2'si: (1) Genital ülser, (2) <strong>Üveit</strong>, (3) Cilt lezyonları (eritema nodozum, psödofolikülit), (4) <strong>Paterji testi pozitifliği</strong>.</li>
+            <li><strong>Oküler Özellikler:</strong> Genç erkeklerde daha ağır seyreder; bilateral, tekrarlayan <strong>non-granülomatöz panüveit</strong> ve tıkayıcı <strong>retinal vaskülit</strong> yapar. Başını hareket ettirince yer değiştiren <em>soğuk hipopyon</em> görülebilir.</li>
+            <li><strong>Tedavi:</strong> Görmeyi tehdit eden posterior/panüveitte kortikosteroidlere ek olarak erken dönemde <strong>Azatioprin, Siklosporin</strong> ve dirençli olgularda <strong>Anti-TNF (İnfliksimab / Adalimumab)</strong> başlanır!</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">💊 Üveit Tedavisi ve Komplikasyonları</div>
+          <ul>
+            <li><strong>1. Kortikosteroidler (Ana Tedavi):</strong> Anterior üveitte <strong>topikal steroid</strong> (saat başı başlanıp yavaş azaltılır); intermediyer/posterior/KMÖ'de <em>perioküler/intravitreal enjeksiyon</em>; bilateral ciddi/sistemik olgularda <em>sistemik steroid</em>.</li>
+            <li><strong>2. Sikloplejik / Midriyatikler (Siklopentolat, Tropikamid, Atropin):</strong> Siliyer kas spazmını çözerek ağrıyı keser ve <strong>posterior sineşileri</strong> koparır/önler.</li>
+            <li><strong>3. İmmünmodülatörler:</strong> Azatioprin, Metotreksat, Mikofenolat, Siklosporin, Biyolojikler (İnfliksimab, Adalimumab).</li>
+            <li><strong>Komplikasyonlar:</strong> <strong>Kistoid maküler ödem (en sık görme kaybı nedeni!)</strong>, katarakt, sekonder glokom, <strong>Band keratopati</strong> (Bowman tabakasında Ca birikimi — özellikle JİA'da; tedavisi <em>EDTA şelasyonu</em>), hipotoni/fitizis bulbi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setUveitHist(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('uNonGran').setAttribute('visibility', type === 'nongran' ? 'visible' : 'hidden');
+    document.getElementById('uGran').setAttribute('visibility', type === 'gran' ? 'visible' : 'hidden');
+
+    const t = document.getElementById('uTitle');
+    const l1 = document.getElementById('uL1');
+    const l2 = document.getElementById('uL2');
+    const l3 = document.getElementById('uL3');
+    const l4 = document.getElementById('uL4');
+    const l5 = document.getElementById('uL5');
+
+    if (type === 'nongran') {
+      t.textContent = 'Non-Granülomatöz Üveit (Lenfosit + Plazma Hücresi)';
+      l1.textContent = '• Genellikle AKUT başlangıçlıdır; şiddetli ağrı, fotofobi ve kızarıklık vardır.';
+      l2.textContent = '• Kornea endotelinde ince, küçük, beyaz toz şeklinde KP\'ler görülür.';
+      l3.textContent = '• İris nodülleri YOKTUR; ön kamarada yoğun hücre/flare ve hipopyon';
+      l4.textContent = '  gelişebilir (HLA-B27 ve Behçet\'te soğuk/gezici hipopyon tipiktir!).';
+      l5.textContent = '• Örnekler: HLA-B27 spondiloartropatileri, Behçet hastalığı, JİA, travma.';
+    } else {
+      t.textContent = 'Granülomatöz Üveit (Epiteloid + Dev Hücreler)';
+      l1.textContent = '• Genellikle sinsi ve kronik seyirlidir; biyopsiye gerek olmadan klinikten tanınır.';
+      l2.textContent = '• Kornea endotelinde büyük, yağlı, sarımsı "KOYUN YAĞI (Mutton-Fat)" KP\'ler!';
+      l3.textContent = '• İris Nodülleri: Pupilla kenarındaysa KOEPPE, iris stromasındaysa';
+      l4.textContent = '  BUSACCA nodülleri olarak adlandırılır.';
+      l5.textContent = '• Örnekler: Sarkoidoz, Tüberküloz, Sifiliz, VKH, Sempatik oftalmi, HSV/VZV.';
+    }
+  }
+</script>
+</body>
+</html>

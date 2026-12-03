@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ders 07 | Prof. Dr. İnci Güngör</title>
+<style>
+  :root {
+    --primary: #047857; --primary-light: #ecfdf5; --primary-border: #a7f3d0;
+    --blue: #1d4ed8; --blue-light: #eff6ff; --amber: #b45309; --amber-light: #fffbeb;
+    --danger: #b91c1c; --danger-light: #fef2f2; --purple: #6d28d9; --purple-light: #f5f3ff;
+    --teal: #0f766e; --teal-light: #f0fdfa; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px; }
+  .container { max-width: 1020px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); border: 1px solid var(--border); overflow: hidden; }
+  header { background: linear-gradient(135deg, #047857 0%, #065f46 100%); color: #fff; padding: 28px 32px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn { background: #fff; color: var(--primary); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 { font-size: 19px; color: var(--primary); border-bottom: 2px solid var(--primary-border); padding-bottom: 8px; margin-bottom: 16px; }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.8px; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px; margin: 16px 0; }
+  .diagram-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; color: #334155; }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  @media print { body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } .print-btn, .btn-group { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header style="background: linear-gradient(135deg, #047857 0%, #065f46 100%);">
+  <div>
+    <span class="badge">DERS 07 • REFRAKSİYON VE OPTİK</span>
+    <h1>Kırma Kusurları (Ametropiler), Akomodasyon ve Tedavi</h1>
+    <p>Prof. Dr. İnci Güngör Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+</header>
+<main>
+  <section>
+    <h2>1. Gözün Optiği, Şematik Göz ve Temel Kavramlar</h2>
+    <p><strong>Şematik Göz (Gullstrand — 1911 Nobel Ödülü):</strong> İnsan gözündeki saydam kırıcı ortamların (hava, kornea, hümör aköz, lens, vitreus) karmaşık kırıcılıklarını klinik olarak hesaplayabilmek için tüm mercek sistemlerinin tek bir bileşik mercek gibi kabul edilmesidir.</p>
+    <div class="grid-2">
+      <div class="card teal">
+        <div class="card-title">📐 Kırıcılık İndisleri ve Kırma Güçleri</div>
+        <ul>
+          <li><strong>Hava:</strong> Kırma indisi = <strong>1,00</strong></li>
+          <li><strong>Kornea:</strong> Kırma indisi = <strong>1,37</strong> | Kırma gücü = <strong>~43 Diyoptri</strong> (Işığın en çok kırıldığı yer hava–kornea ara yüzüdür; ince kenarlı mercek gibi davranır).</li>
+          <li><strong>Hümör Aköz &amp; Vitreus:</strong> Kırma indisi = <strong>1,33</strong></li>
+          <li><strong>Kristalin Lens:</strong> Kırma indisi = <strong>1,41</strong> | Kırma gücü = <strong>~20–21 Diyoptri</strong> (akomodasyonla artar).</li>
+          <li><strong>Toplam Göz Kırma Gücü:</strong> Yaklaşık <strong>63 Diyoptri</strong>. Normal aksiyel uzunluk: <strong>22–24 mm</strong>.</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <div class="card-title">🎯 Emetropi, Ametropi ve Temel Kurallar</div>
+        <ul>
+          <li><strong>Emetropi:</strong> Uzaktan (<strong>6 metre ve ötesi</strong> sonsuz kabul edilir; ışınlar asal eksene paralel gelir) gelen ışınların, akomodasyon yapmayan bir gözde tam retina (fovea) üzerinde odaklanmasına denir.</li>
+          <li><strong>Ametropi:</strong> Paralel ışınların fovea üzerine odaklanamamasıdır (Miyopi, Hipermetropi, Astigmatizma).</li>
+          <li><strong>3 Diyoptri Kuralı:</strong> Göz küresinin ön-arka (aksiyel) uzunluğundaki <strong>her 1 mm'lik değişim ~3 diyoptri</strong> kırma kusuru oluşturur.</li>
+          <li><strong>Pupilla Etkisi:</strong> Aydınlıkta miyozis sferik aberasyonu (periferik ışınların santralden daha fazla kırılmasını) engeller ve netliği artırır (pinhole/iğne deliği etkisi).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-header">
+        <span class="diagram-title">👓 İnteraktif Simülasyon: Emetropi, Miyopi, Hipermetropi ve Merceklerle Düzeltme</span>
+        <div class="btn-group">
+          <button class="sim-btn active" onclick="setOptic('emetrop', this)">Emetropi</button>
+          <button class="sim-btn" onclick="setOptic('miyop_raw', this)">Miyopi (Düzeltmesiz)</button>
+          <button class="sim-btn" onclick="setOptic('miyop_fix', this)">Miyopi (- Kalın Kenarlı)</button>
+          <button class="sim-btn" onclick="setOptic('hiper_raw', this)">Hipermetropi (Düzeltmesiz)</button>
+          <button class="sim-btn" onclick="setOptic('hiper_fix', this)">Hipermetropi (+ İnce Kenarlı)</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 760 220" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+        <!-- Düzeltme Merceği -->
+        <g id="lensMinus" visibility="hidden">
+          <path d="M 155,45 L 175,45 Q 168,110 175,175 L 155,175 Q 162,110 155,45 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="128" y="36" font-size="11" font-weight="bold" fill="#0369a1">Kalın Kenarlı (-)</text>
+        </g>
+        <g id="lensPlus" visibility="hidden">
+          <path d="M 165,45 Q 182,110 165,175 Q 148,110 165,45 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+          <text x="128" y="36" font-size="11" font-weight="bold" fill="#b45309">İnce Kenarlı (+)</text>
+        </g>
+
+        <!-- Göz Küresi -->
+        <ellipse id="eye" cx="350" cy="110" rx="100" ry="78" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+        <!-- Kornea -->
+        <path d="M 250,76 Q 235,110 250,144" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+        <!-- Kristalin Lens -->
+        <ellipse cx="282" cy="110" rx="11" ry="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+        <!-- Fovea işareti -->
+        <circle id="fovea" cx="450" cy="110" r="4" fill="#0f172a"/>
+        <text id="foveaTxt" x="458" y="114" font-size="11" font-weight="bold" fill="#334155">Fovea</text>
+
+        <!-- Gelen Paralel Işınlar -->
+        <line x1="40" y1="84" x2="165" y2="84" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="40" y1="136" x2="165" y2="136" stroke="#f59e0b" stroke-width="2"/>
+        <!-- Mercek-Kornea arası ışınlar -->
+        <line id="midTop" x1="165" y1="84" x2="250" y2="84" stroke="#f59e0b" stroke-width="2"/>
+        <line id="midBot" x1="165" y1="136" x2="250" y2="136" stroke="#f59e0b" stroke-width="2"/>
+        <!-- Göz içi kırılan ışınlar -->
+        <line id="inTop" x1="250" y1="84" x2="450" y2="110" stroke="#f59e0b" stroke-width="2.2"/>
+        <line id="inBot" x1="250" y1="136" x2="450" y2="110" stroke="#f59e0b" stroke-width="2.2"/>
+        <!-- Odak Noktası -->
+        <circle id="focus" cx="450" cy="110" r="5.5" fill="#16a34a"/>
+
+        <!-- Açıklama Kutusu -->
+        <rect x="515" y="25" width="225" height="170" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text id="boxTitle" x="528" y="50" font-size="13.5" font-weight="bold" fill="#166534">Emetropi (Normal Göz)</text>
+        <text id="boxL1" x="528" y="74" font-size="11.8" fill="#14532d">• Aksiyel uzunluk: 22–24 mm.</text>
+        <text id="boxL2" x="528" y="94" font-size="11.8" fill="#14532d">• 6 m ötesinden gelen paralel</text>
+        <text id="boxL3" x="528" y="111" font-size="11.8" fill="#14532d">  ışınlar akomodasyonsuz tam</text>
+        <text id="boxL4" x="528" y="128" font-size="11.8" fill="#14532d">  fovea üzerinde odaklanır.</text>
+        <text id="boxL5" x="528" y="155" font-size="11.8" font-weight="bold" fill="#15803d">• Uzak ve yakın görüş nettir.</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Başlıca Kırma Kusurları (Ametropiler) ve Geçici Nedenler</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Kusur Tipi</th>
+          <th style="width:24%;">Optik Mekanizma</th>
+          <th style="width:32%;">Alt Tipler ve Etyoloji</th>
+          <th style="width:26%;">Klinik &amp; Düzeltme</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hipermetropi</strong><br><em>(Sferik)</em></td>
+          <td>Paralel ışınlar retinanın <strong>arkasına</strong> odaklanır.</td>
+          <td>• <strong>Aksiyel (En sık):</strong> Gözün ön-arka çapı kısadır (çocuk büyüdükçe azalabilir).<br>• <strong>Kırıcılık / İndeks:</strong> Kornea plana, afaki.<br>• <em>Total Hipermetropi = Latent (akomodasyonla gizlenen) + Manifest (ölçülen).</em></td>
+          <td>Öncelikle yakını görememe, okumada yorgunluk (<strong>astenopi</strong>). Çocuklarda konverjansla <strong>akomodatif ezotropya</strong> yapabilir. <strong>İnce kenarlı (yakınsak / +)</strong> camla düzelir.</td>
+        </tr>
+        <tr>
+          <td><strong>Miyopi</strong><br><em>(Sferik)</em></td>
+          <td>Paralel ışınlar retinanın <strong>önüne</strong> odaklanır.</td>
+          <td>• <strong>Basit Miyopi:</strong> 6–18 yaşta başlar, 20'lerde durur, <strong>&lt;6 D</strong>.<br>• <strong>Patolojik (Dejeneratif) Miyopi:</strong> <strong>&gt;6 D</strong>, ömür boyu ilerler; <em>posterior stafilom, tilte disk, tigroid fundus, Foster-Fuchs lekesi, retina yırtığı/dekolmanı</em> riski!</td>
+          <td>Uzağı bulanık görür, yakın akomodasyonsuz nettir (gözlerini kısarak pinhole etkisi yapar). <strong>Kalın kenarlı (ıraksak / -)</strong> camla düzelir.</td>
+        </tr>
+        <tr>
+          <td><strong>Astigmatizma</strong><br><em>(Silindirik)</em></td>
+          <td>Meridyenlerin tümü aynı derecede kırıcı değildir (Sturm konoidi — noktasızlık).</td>
+          <td>• <strong>Fizyolojik:</strong> Dikey eksen yataydan ~0.5 D daha kırıcıdır (kurala uygun).<br>• <strong>Düzenli:</strong> Eksenler arası 90° açı vardır.<br>• <strong>Düzensiz:</strong> Keratokonus, kornea skarı/lökom/ödem (90° açı yoktur).</td>
+          <td>Uzak ve/veya yakında gölgeli/bulanık görme ve astenopi. Düzenli tip <strong>silindirik camla</strong> düzelir; düzensiz tip gözlükle düzelmez (<strong>sert gaz geçirgen kontakt lens</strong> gerekir).</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card amber">
+      <div class="card-title">💊 Geçici (İntermittan) Kırma Kusuru Nedenleri — Sınav Sorusu!</div>
+      <p><strong>Geçici Miyopi Yapanlar:</strong> <strong>Hiperglisemi</strong> (lens içine sorbitol/su girişiyle lens şişer ve kırıcılığı artar — diyabetik hastada gözlük numarası sık değişir!), sülfonamidler (asetazolamid, topiramat), kortikosteroidler, ACTH ve parasempatomimetikler (pilokarpin).<br>
+      <strong>Geçici Hipermetropi Yapanlar:</strong> <strong>Hipoglisemi</strong> (veya yeni tedavi başlanan diyabetikte kan şekerinin hızla düşmesi).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Uyum (Akomodasyon), Presbiyopi, Anizometropi ve Tedavi</h2>
+    <div class="grid-2">
+      <div class="box teal">
+        <div class="card-title">🔄 Akomodasyon Refleksi ve Presbiyopi</div>
+        <ul>
+          <li><strong>Akomodasyon Triadı (Yakına &lt;6 m Bakış):</strong><br>
+          1. <strong>Lensin kalınlaşması / bombeleşmesi:</strong> Parasempatik (3. CN) uyarı ile <em>m. ciliaris</em> kasılır → zonül lifleri gevşer → lens ön-arka çapı ve kırıcılığı artar.<br>
+          2. <strong>Konverjans:</strong> İki gözün içe dönmesi (<em>m. rectus medialis</em> — 3. CN).<br>
+          3. <strong>Miyozis:</strong> Pupilla sfinkterinin kasılması (3. CN) ile alan derinliği artar.</li>
+          <li><strong>Presbiyopi:</strong> <strong>40–45 yaşlarında</strong> lens proteinlerinin sertleşip esnekliğini kaybetmesiyle başlayan fizyolojik yakın görme kaybıdır. Uyum genişliği 10 yaşında 14 D iken, 40 yaşında 4.5 D'ye, 60 yaşında 1 D'ye düşer. Yakın (+) gözlükle düzeltilir.</li>
+          <li><strong>Diğer Uyum Bozuklukları:</strong> <em>Akomodasyon felci</em> (hipermetrop gibi bulgu verir) ve <em>Akomodasyon spazmı</em> (genç kadınlarda sık, yalancı miyopi yapar; siklopleji ile tanı konur).</li>
+        </ul>
+      </div>
+      <div class="box purple">
+        <div class="card-title">⚖️ Anizometropi, Kontakt Lens ve Refraktif Cerrahi</div>
+        <ul>
+          <li><strong>Anizometropi:</strong> İki göz arasındaki kırma kusuru farkıdır. Fark <strong>&gt;2 diyoptri</strong> ise gözlük camları retinanın üzerinde farklı büyüklükte görüntüler (<strong>anizeikoni</strong>) oluşturur ve beyin iki görüntüyü birleştiremez.</li>
+          <li><strong>Çocuklarda Anizometropi:</strong> Bulanık gören göz kortekste baskılanır ve <strong>ambliyopi (göz tembelliği)</strong> gelişir!</li>
+          <li><strong>Kontakt Lens Tıbbi Endikasyonları:</strong> En önemli medikal endikasyonu <strong>anizometropi</strong>dir (görüntü boyut farkını %1'in altına indirir); ayrıca keratokonus ve afakide kullanılır. Komplikasyonları: Enfeksiyöz keratit (<em>Pseudomonas, Acanthamoeba</em>), dev papiller konjonktivit, kornea hipoksisi/neovaskülarizasyonu, kuru göz.</li>
+          <li><strong>Refraktif Cerrahi:</strong> Kornea şekillendirme (<em>PRK, LASIK, SMILE</em> — 18–20 yaş üstü, son 1 yılda numarası sabit hastalara) ve yüksek numaralarda <em>Fakik GİL / Şeffaf Lens Ekstraksiyonu</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+function setOptic(mode, btn) {
+  document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const eye = document.getElementById('eye');
+  const fov = document.getElementById('fovea');
+  const fovT = document.getElementById('foveaTxt');
+  const mTop = document.getElementById('midTop');
+  const mBot = document.getElementById('midBot');
+  const iTop = document.getElementById('inTop');
+  const iBot = document.getElementById('inBot');
+  const foc = document.getElementById('focus');
+  const lMin = document.getElementById('lensMinus');
+  const lPls = document.getElementById('lensPlus');
+  const t = document.getElementById('boxTitle');
+  const l1 = document.getElementById('boxL1');
+  const l2 = document.getElementById('boxL2');
+  const l3 = document.getElementById('boxL3');
+  const l4 = document.getElementById('boxL4');
+  const l5 = document.getElementById('boxL5');
+
+  lMin.setAttribute('visibility', 'hidden');
+  lPls.setAttribute('visibility', 'hidden');
+  mTop.setAttribute('y2', '84'); mBot.setAttribute('y2', '136');
+  iTop.setAttribute('y1', '84'); iBot.setAttribute('y1', '136');
+
+  if (mode === 'emetrop') {
+    eye.setAttribute('rx', '100'); fov.setAttribute('cx', '450'); fovT.setAttribute('x', '458');
+    iTop.setAttribute('x2', '450'); iBot.setAttribute('x2', '450');
+    foc.setAttribute('cx', '450'); foc.setAttribute('fill', '#16a34a');
+    t.textContent = 'Emetropi (Normal Göz)';
+    l1.textContent = '• Aksiyel uzunluk: 22–24 mm.';
+    l2.textContent = '• 6 m ötesinden gelen paralel';
+    l3.textContent = '  ışınlar akomodasyonsuz tam';
+    l4.textContent = '  fovea üzerinde odaklanır.';
+    l5.textContent = '• Uzak ve yakın görüş nettir.';
+  } else if (mode === 'miyop_raw') {
+    eye.setAttribute('rx', '122'); fov.setAttribute('cx', '472'); fovT.setAttribute('x', '480');
+    iTop.setAttribute('x2', '422'); iBot.setAttribute('x2', '422');
+    foc.setAttribute('cx', '422'); foc.setAttribute('fill', '#dc2626');
+    t.textContent = 'Miyopi (Düzeltmesiz)';
+    l1.textContent = '• Ön-arka çap uzundur (>24 mm).';
+    l2.textContent = '• Paralel ışınlar retinanın';
+    l3.textContent = '  ÖNÜNDE (vitreus içinde)';
+    l4.textContent = '  odaklanır, retinaya bulanık düşer.';
+    l5.textContent = '• Uzağı göremez, yakın nettir.';
+  } else if (mode === 'miyop_fix') {
+    lMin.setAttribute('visibility', 'visible');
+    eye.setAttribute('rx', '122'); fov.setAttribute('cx', '472'); fovT.setAttribute('x', '480');
+    mTop.setAttribute('y2', '76'); mBot.setAttribute('y2', '144');
+    iTop.setAttribute('y1', '76'); iBot.setAttribute('y1', '144');
+    iTop.setAttribute('x2', '472'); iBot.setAttribute('x2', '472');
+    foc.setAttribute('cx', '472'); foc.setAttribute('fill', '#16a34a');
+    t.textContent = 'Miyopi + Kalın Kenarlı (-)';
+    l1.textContent = '• Iraksak (-) mercek ışınları';
+    l2.textContent = '  korneaya girmeden önce hafifçe';
+    l3.textContent = '  dağıtarak odak noktasını geriye';
+    l4.textContent = '  (tam fovea üzerine) taşır.';
+    l5.textContent = '• Uzak görüş netleşir.';
+  } else if (mode === 'hiper_raw') {
+    eye.setAttribute('rx', '82'); fov.setAttribute('cx', '432'); fovT.setAttribute('x', '440');
+    iTop.setAttribute('x2', '475'); iBot.setAttribute('x2', '475');
+    foc.setAttribute('cx', '475'); foc.setAttribute('fill', '#2563eb');
+    t.textContent = 'Hipermetropi (Düzeltmesiz)';
+    l1.textContent = '• Ön-arka çap kısadır (<22 mm).';
+    l2.textContent = '• Paralel ışınlar retinanın';
+    l3.textContent = '  ARKASINDA odaklanır.';
+    l4.textContent = '• Hasta akomodasyon yaparak';
+    l5.textContent = '  görüntüyü öne çekmeye çalışır.';
+  } else {
+    lPls.setAttribute('visibility', 'visible');
+    eye.setAttribute('rx', '82'); fov.setAttribute('cx', '432'); fovT.setAttribute('x', '440');
+    mTop.setAttribute('y2', '92'); mBot.setAttribute('y2', '128');
+    iTop.setAttribute('y1', '92'); iBot.setAttribute('y1', '128');
+    iTop.setAttribute('x2', '432'); iBot.setAttribute('x2', '432');
+    foc.setAttribute('cx', '432'); foc.setAttribute('fill', '#16a34a');
+    t.textContent = 'Hipermetropi + İnce Kenarlı (+)';
+    l1.textContent = '• Yakınsak (+) mercek ışınları';
+    l2.textContent = '  önceden toplayarak gözün';
+    l3.textContent = '  kırıcılığını destekler ve odağı';
+    l4.textContent = '  tam fovea üzerine getirir.';
+    l5.textContent = '• Astenopi ve şaşılık önlenir.';
+  }
+}
+
+</script>
+</body>
+</html>

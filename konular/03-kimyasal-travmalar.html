@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimyasal Göz Travmaları | Prof. Dr. Nurşen Arıtürk</title>
+<style>
+  :root {
+    --primary: #b91c1c;
+    --primary-light: #fef2f2;
+    --primary-border: #fecaca;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .alert-banner {
+    background: #fef2f2;
+    border-left: 5px solid #dc2626;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14.5px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.red { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .red .card-title { color: var(--primary); }
+  .amber .card-title { color: var(--amber); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 03 • GERÇEK OFTALMOLOJİK ACİL</span>
+      <h1>Kimyasal Göz Travmaları ve Yanıkları</h1>
+      <p>Prof. Dr. Nurşen Arıtürk Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <div class="alert-banner">
+      <strong>⚠️ ALTIN KURAL:</strong> Kimyasal göz yanığı, görme keskinliği ölçümü veya anamnez beklenmeden <strong>olay yerinde saniyeler içinde bol su/SF ile yıkanması gereken</strong> tek gerçek oftalmolojik acildir! Şiddetli yanıklarda erken dönemde %15.6, geç dönemde %22.2 oranında sekonder glokom gelişir.
+    </div>
+
+    <!-- 1. EPİDEMİYOLOJİ VE AJANLAR -->
+    <section>
+      <h2>1. Epidemiyoloji ve Sık Karşılaşılan Kimyasal Ajanlar</h2>
+      <p>Olguların <strong>%75.6'sı erkek</strong>, 16–45 yaş grubundadır. %63 işyerinde, %33 evde (temizlik/lavabo açıcı/kireç), %3 okulda görülür; %89.4'ü kaza, %10.6'sı saldırı kaynaklıdır. <strong>Alkali yanıklar asit yanıklarından 2 kat daha sık ve prognozu çok daha kötüdür.</strong></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Sınıf</th>
+            <th style="width:28%;">Kimyasal Adı &amp; Formül</th>
+            <th style="width:30%;">Bulunduğu Yerler</th>
+            <th style="width:24%;">Klinik Özellik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="5"><strong>Alkali Ajanlar</strong><br><em>(pH &gt; 11 şiddetli)</em></td>
+            <td><strong>Amonyak (NH₃)</strong></td>
+            <td>Gübre sanayi, soğutucular, temizlik maddeleri</td>
+            <td><strong>En hızlı penetre olan (3–5 sn'de ÖK) ve en ağır</strong> hasar veren ajandır.</td>
+          </tr>
+          <tr>
+            <td><strong>Sodyum hidroksit (NaOH)</strong></td>
+            <td>Kostik soda, sabun, lavabo açıcılar</td>
+            <td>Temastan 3–5 dk sonra ön kamaraya geçer, ağır nekroz yapar.</td>
+          </tr>
+          <tr>
+            <td><strong>Potasyum hidroksit (KOH)</strong></td>
+            <td>Kostik potas, temizlik ürünleri</td>
+            <td>Hızlı likefaksiyon nekrozu oluşturur.</td>
+          </tr>
+          <tr>
+            <td><strong>Kalsiyum hidroksit / oksit</strong><br>(Ca(OH)₂ / CaO)</td>
+            <td>Sönmüş/sönmemiş kireç, çimento, alçı, badana</td>
+            <td><strong>En sık görülen</strong> alkali yanıktır. Partiküller fornikste kalıp salınımı sürdürür.</td>
+          </tr>
+          <tr>
+            <td><strong>Magnezyum hidroksit</strong></td>
+            <td>Patlayıcılar, işaret fişeği</td>
+            <td>Termal + kimyasal kombine yanık yapar.</td>
+          </tr>
+          <tr>
+            <td rowspan="4"><strong>Asit Ajanlar</strong><br><em>(pH &lt; 2.5 şiddetli)</em></td>
+            <td><strong>Sülfürik asit (H₂SO₄)</strong></td>
+            <td>Akü patlaması, sanayi, laboratuvar</td>
+            <td><strong>En sık görülen</strong> asit yanıktır (termal + mekanik etki de eşlik edebilir).</td>
+          </tr>
+          <tr>
+            <td><strong>Hidroflorik asit (HF)</strong></td>
+            <td>Cam parlatıcı, silikon ve pas sökücüler</td>
+            <td><strong>En ciddi asit yanıktır!</strong> Zayıf asit olmasına rağmen lipofilik olup alkali gibi derin dokulara geçer.</td>
+          </tr>
+          <tr>
+            <td><strong>Hidroklorik asit (HCl)</strong></td>
+            <td>Tuz ruhu (%31–38), temizlik</td>
+            <td>Yüksek konsantrasyonda ciddi kornea/konjonktiva hasarı yapar.</td>
+          </tr>
+          <tr>
+            <td><strong>Sülfüroz / Asetik asit</strong></td>
+            <td>Meyve-sebze koruyucu, beyazlatıcı, sirke esansı</td>
+            <td>Genellikle yüzeyel epitel hasarı ile sınırlı kalır.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. PATOGENEZ KARŞILAŞTIRMASI (İNTERAKTİF) -->
+    <section>
+      <h2>2. Alkali vs. Asit Yanık Patogenezi</h2>
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🧪 İnteraktif Karşılaştırma: Dokuya Penetrasyon Mekanizması</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setChemMode('alkali', this)">Alkali Yanık (Likefaksiyon Nekrozu)</button>
+            <button class="sim-btn" onclick="setChemMode('acid', this)">Asit Yanık (Koagülasyon Nekrozu)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 220" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Kornea Katmanları -->
+          <rect x="40" y="30" width="330" height="28" fill="#fef08a" stroke="#ca8a04"/>
+          <text x="55" y="48" font-size="12" font-weight="bold" fill="#854d0e">1. Kornea Epiteli &amp; Limbal Kök Hücreler</text>
+
+          <rect x="40" y="58" width="330" height="65" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="55" y="85" font-size="12" font-weight="bold" fill="#0369a1">2. Kornea Stroması (Kollajen + GAG)</text>
+          <text x="55" y="105" font-size="11" fill="#0369a1">Keratositler ve kornea sinir uçları</text>
+
+          <rect x="40" y="123" width="330" height="22" fill="#cbd5e1" stroke="#475569"/>
+          <text x="55" y="138" font-size="11.5" font-weight="bold" fill="#1e293b">3. Descemet Membranı &amp; Endotel</text>
+
+          <rect x="40" y="145" width="330" height="45" fill="#ffe4e6" stroke="#e11d48"/>
+          <text x="55" y="172" font-size="12" font-weight="bold" fill="#9f1239">4. Ön Kamara, İris, Siliyer Cisim &amp; Lens</text>
+
+          <!-- Alkali Penetrasyon Okları -->
+          <g id="chemAlkali">
+            <line x1="290" y1="12" x2="290" y2="180" stroke="#dc2626" stroke-width="4" marker-end="url(#arrRed)"/>
+            <line x1="330" y1="12" x2="330" y2="180" stroke="#dc2626" stroke-width="4" marker-end="url(#arrRed)"/>
+            <rect x="400" y="25" width="315" height="168" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+            <text x="415" y="48" font-size="13.5" font-weight="bold" fill="#b91c1c">Alkali: Sabunlaşma (Likefaksiyon)</text>
+            <text x="415" y="70" font-size="12" fill="#7f1d1d">• OH⁻ iyonları hücre membranındaki yağ asitlerini</text>
+            <text x="415" y="87" font-size="12" fill="#7f1d1d">  sabunlaştırır → bariyer yıkılır, derine iner.</text>
+            <text x="415" y="107" font-size="12" fill="#7f1d1d">• Kollajen hidrasyonu → şişme, kısalma ve</text>
+            <text x="415" y="124" font-size="12" fill="#7f1d1d">  stromal opasifikasyon (porselen beyazı).</text>
+            <text x="415" y="144" font-size="12" fill="#7f1d1d">• Siliyer cisim hasarı → hümör aközde glikoz ve</text>
+            <text x="415" y="161" font-size="12" fill="#7f1d1d">  askorbat düşer → hipotoni ve fitizis bulbi!</text>
+          </g>
+
+          <!-- Asit Penetrasyon Okları -->
+          <g id="chemAcid" visibility="hidden">
+            <line x1="305" y1="12" x2="305" y2="56" stroke="#d97706" stroke-width="4" marker-end="url(#arrAmber)"/>
+            <rect x="265" y="55" width="85" height="10" rx="4" fill="#92400e"/>
+            <text x="260" y="78" font-size="10.5" font-weight="bold" fill="#92400e">Protein Koagülasyon Bariyeri</text>
+            <rect x="400" y="25" width="315" height="168" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="415" y="48" font-size="13.5" font-weight="bold" fill="#b45309">Asit: Protein Koagülasyonu</text>
+            <text x="415" y="72" font-size="12" fill="#78350f">• H⁺ iyonları yüzeyel epitel proteinlerini anında</text>
+            <text x="415" y="90" font-size="12" fill="#78350f">  koagüle ve denatüre eder.</text>
+            <text x="415" y="112" font-size="12" fill="#78350f">• Çöken proteinler geçirgen olmayan bir</text>
+            <text x="415" y="130" font-size="12" fill="#78350f">  bariyer oluşturarak derin penetrasyonu önler.</text>
+            <text x="415" y="152" font-size="12" font-weight="bold" fill="#92400e">• İstisna: Hidroflorik asit (HF) bariyer</text>
+            <text x="415" y="169" font-size="12" fill="#78350f">  oluşturmaz, alkali gibi derin hasar verir!</text>
+          </g>
+
+          <defs>
+            <marker id="arrRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/>
+            </marker>
+            <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#d97706"/>
+            </marker>
+          </defs>
+        </svg>
+        <p class="caption"><strong>Yanık Şiddetini Belirleyen 3 Temel Klinik Kriter:</strong> (1) Kapak ve adnekslerde hasar, (2) <strong>Limbal iskemik nekroz</strong> (perilimbal solukluk = kötü prognoz!), (3) Korneal stromal opasifikasyon.</p>
+      </div>
+    </section>
+
+    <!-- 3. ROPER-HALL SINIFLAMASI -->
+    <section>
+      <h2>3. Roper-Hall Prognoz Sınıflaması ve Klinik Evreler</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Evre</th>
+            <th>Kornea Bulgusu</th>
+            <th>Limbal İskemi (Solukluk)</th>
+            <th>Prognoz</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Evre I</strong></td>
+            <td>Sadece kornea epitel defekti (stroma berrak)</td>
+            <td><strong>Yok</strong> (0)</td>
+            <td>Çok iyi (skarsız iyileşir)</td>
+          </tr>
+          <tr>
+            <td><strong>Evre II</strong></td>
+            <td>Kornea hafif bulanık, iris detayları net seçiliyor</td>
+            <td><strong>&lt; 1/3</strong> (&lt; 4 saat kadranı)</td>
+            <td>İyi</td>
+          </tr>
+          <tr>
+            <td><strong>Evre III</strong></td>
+            <td>Total epitel kaybı, stroma bulanık, iris detayları silik</td>
+            <td><strong>1/3 – 1/2</strong> (4–6 saat kadranı)</td>
+            <td>Şüpheli / Orta-Kötü</td>
+          </tr>
+          <tr>
+            <td><strong>Evre IV</strong></td>
+            <td>Kornea tamamen opak (porselen beyazı), iris/pupil seçilemiyor</td>
+            <td><strong>&gt; 1/2</strong> (&gt; 6 saat kadranı)</td>
+            <td><strong>Kötü</strong> (fitizis/perforasyon riski)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>McCulley Klinik Evreleri:</strong> (1) <em>Acil dönem</em>: İlk 3 saat, (2) <em>Akut evre</em>: 0–7 gün (olgunun kaderi belirlenir), (3) <em>Erken iyileşme (Subakut)</em>: 7–21 gün (kollajenaz aktivitesi en yüksek, stromal erime/perforasyon riski!), (4) <em>Geç iyileşme</em>: &gt;21 gün (limbal kök hücre yetmezliği, konjonktivalizasyon, semblefaron).</p>
+    </section>
+
+    <!-- 4. DÖNEMLERE GÖRE TEDAVİ -->
+    <section>
+      <h2>4. Dönemlere Göre Tedavi Protokolü</h2>
+      <div class="grid-2">
+        <div class="card red">
+          <div class="card-title">1. Acil ve Akut Dönem (İlk 3 Saat – 7 Gün)</div>
+          <ul>
+            <li><strong>Bol İrrigasyon (En Kritik Adım):</strong> En az <strong>30 dk – 1 saat</strong> (2–3 litre SF, Ringer laktat veya musluk suyu) ile forniksler pH nötralize olana dek (pH 7.0–7.4) yıkanır.</li>
+            <li><strong>Debridman:</strong> Üst/alt kapak çevrilerek kireç/çimento partikülleri ve nekrotik dokular temizlenir.</li>
+            <li><strong>Topikal Antibiyotik + Sikloplejik:</strong> Enfeksiyon profilaksisi ve siliyer spazm/posterior sineşi önlenmesi.</li>
+            <li><strong>Topikal Zayıf Steroid (İlk 7–10 gün):</strong> İnflamasyonu baskılar (10. günden sonra kollajen sentezini bozup kornea erimesini tetikleyebileceği için kesilir!).</li>
+            <li><strong>Oküler Hipotansifler:</strong> GİB artışı varsa <strong>Asetazolamid</strong> / Beta blokör.</li>
+            <li><strong>Semblefaron Önleme:</strong> Skleral konformer veya cam bagetle forniks yapışıklıkları açılır.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">2. Subakut (7–21 Gün) ve Geç Dönem (&gt;21 Gün)</div>
+          <ul>
+            <li><strong>Epitelizasyon Desteği:</strong> Prezervansız suni gözyaşı, otolog serum, terapötik kontakt lens, amniyon membran transplantasyonu.</li>
+            <li><strong>Kollajenaz İnhibitörleri (Erimeyi Önleme):</strong> <strong>%10–20 N-asetilsistein</strong>, oral doksisiklin, kireç yanıklarında <strong>EDTA</strong>.</li>
+            <li><strong>Askorbik Asit (C Vitamini) &amp; Sitrat:</strong> Alkali yanıkta azalan aköz askorbatını yerine koyup kollajen sentezini desteklemek için <strong>topikal + sistemik (2 g/gün)</strong> verilir.</li>
+            <li><strong>Geç Dönem Cerrahileri:</strong> Entropiyum/trikiyazis düzeltilmesi; tek taraflı limbal kök hücre yetmezliğinde 4–6 ay sonra sağlam gözden <strong>Limbal Otogreft</strong>; kornea kesifliği için <strong>Keratoplasti</strong> (gözyaşı yoksa yapılmaz → <em>Keratoprotez</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setChemMode(mode, btn) {
+    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('chemAlkali').setAttribute('visibility', mode === 'alkali' ? 'visible' : 'hidden');
+    document.getElementById('chemAcid').setAttribute('visibility', mode === 'acid' ? 'visible' : 'hidden');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbita Hastalıkları | Dr. Öğr. Üyesi Bilge Eraydın</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.teal { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .teal .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 22 • ORBİTA HASTALIKLARI</span>
+      <h1>Orbita Hastalıkları: Proptozis, Graves Oftalmopati ve Selülitler</h1>
+      <p>Dr. Öğr. Üyesi Bilge Eraydın Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. EKZOFTALMİ (PROPTOZİS) VE ENOFTALMİ -->
+    <section>
+      <h2>1. Ekzoftalmi (Proptozis) ve Enoftalmi Tanımı</h2>
+      <div class="grid-2">
+        <div class="card teal">
+          <div class="card-title">📏 Ekzoftalmi (Proptozis) Ölçüm Kriterleri</div>
+          <ul>
+            <li><strong>Tanım:</strong> Göz küresinin orbita içinde normalden öne doğru yer değiştirmesidir (<em>Hertel ekzoftalmometresi</em> veya BT ile ölçülür).</li>
+            <li><strong>Patolojik Sınırlar:</strong> Lateral orbital rim – kornea apeksi mesafesinin <strong>&gt;20 mm</strong> olması veya iki göz arasında <strong>&gt;2 mm asimetri</strong> bulunması.</li>
+            <li><strong>Lokalizasyon İpucu:</strong> <em>Aksiyel proptozis</em> → İntrakonal lezyon (optik sinir gliomu, kavernöz hemanjiyom, Graves); <em>Ekzantrik proptozis</em> → Ekstrakonal lezyon (lakrimal bez tümörü, mukosel).</li>
+            <li><strong>Yalancı Ekzoftalmi:</strong> Yüksek aksiyel miyopi, buftalmus, kapak retraksiyonu, karşı gözde enoftalmi/pitozis.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">↩️ Enoftalmi ve Özel Proptozis Tipleri</div>
+          <ul>
+            <li><strong>Enoftalmi Nedenleri:</strong> Orbita <strong>Blow-out kırığı</strong> (en sık), skleroderma, sklerozan orbital tümörler, radyoterapi sonrası yağ atrofisi, psödoenoftalmi (<em>Horner sendromu</em>).</li>
+            <li><strong>Pulsatil Proptozis:</strong> <strong>Karotid-kavernöz fistül (KKF)</strong> (stetoskopla üfürüm duyulur, tirbuşon episkleral damarlar!) veya sfenoid kanat defekti (NF-1).</li>
+            <li><strong>İntermittan Proptozis:</strong> <strong>Orbital varis</strong> (Valsalva manevrası, eğilme veya ağlama ile belirginleşir).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRESEPTAL VS ORBİTAL SELÜLİT -->
+    <section>
+      <h2>2. Preseptal Selülit vs. Orbital Selülit (Hayati Ayırıcı Tanı!)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Özellik</th>
+            <th style="width:39%;">Preseptal Selülit (Periorbital)</th>
+            <th style="width:39%;">Orbital Selülit (Postseptal — ACİL!)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Anatomik Yerleşim</strong></td>
+            <td>Orbital septumun <strong>önündeki</strong> cilt ve subkutan dokuların enfeksiyonu.</td>
+            <td>Orbital septumun <strong>arkasındaki</strong> intraorbital yumuşak dokuların enfeksiyonu.</td>
+          </tr>
+          <tr>
+            <td><strong>En Sık Kaynak</strong></td>
+            <td>Cilt travması, böcek ısırığı, hordeolum, kronik dakriyosistit.</td>
+            <td><strong>Paranazal sinüzit (%90 — özellikle etmoidal sinüzit!)</strong>; immünsüpresyon/DM'de <em>Mukormikozis</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Görme Keskinliği &amp; Pupilla</strong></td>
+            <td><strong>NORMAL</strong> (RAPD yoktur).</td>
+            <td><strong>GÖRME AZALMASI ve RAPD (+)</strong> (optik sinir basısı/iskemisi!).</td>
+          </tr>
+          <tr>
+            <td><strong>Göz Hareketleri &amp; Proptozis</strong></td>
+            <td>Göz hareketleri <strong>serbest ve ağrısız</strong>; proptozis ve kemozis <strong>YOKTUR</strong>.</td>
+            <td><strong>Göz hareketleri kısıtlı ve ağrılı (oftalmopleji)</strong>, belirgin <strong>proptozis</strong> ve şiddetli <strong>kemozis</strong> vardır.</td>
+          </tr>
+          <tr>
+            <td><strong>Tedavi &amp; Komplikasyon</strong></td>
+            <td>Oral antibiyotik (Amoksisilin-klavulanat) + yakın takip (küçük çocukta IV).</td>
+            <td><strong>Acil hospitalizasyon + Orbita BT + IV geniş spektrumlu AB</strong> (Seftriakson + Metronidazol/Vankomisin) + subperiosteal apse varsa cerrahi drenaj. <em>Komplikasyon:</em> <strong>Kavernöz sinüs trombozu</strong>, menenjit, beyin apsesi!</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. GRAVES OFTALMOPATİ VE ORBİTA TÜMÖRLERİ -->
+    <section>
+      <h2>3. Tiroid (Graves) Oftalmopati ve Orbita Tümörleri</h2>
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">🦋 Graves Oftalmopati (Erişkinde En Sık Proptozis Nedeni)</div>
+          <ul>
+            <li><strong>Patogenez:</strong> TSH reseptör otoantikorlarının orbital fibroblastları uyararak glikozaminoglikan (hyaluronik asit) birikimi ve ekstraoküler kaslarda ödem/fibrozis yapmasıdır. <strong>Sigara</strong> en önemli ağırlaştırıcı faktördür!</li>
+            <li><strong>Kas Tutulum Sırası (I'M SLOw):</strong> En sık <strong>İnferior rektus</strong> (yukarı bakış kısıtlılığı) → <strong>Medial rektus</strong> → Süperior rektus → Lateral rektus (tendonlar korunur, kas gövdesi şişer!).</li>
+            <li><strong>Klinik Bulgular:</strong> <strong>Üst kapak retraksiyonu</strong> (<em>Dalrymple</em> — en sık bulgu!), aşağı bakışta üst kapağın geride kalması (<em>von Graefe / lid lag</em>), ekzoftalmi, ekspojur keratopati ve <strong>kompresif optik nöropati</strong>.</li>
+            <li><strong>Tedavi:</strong> Ötiroidi + sigaranın bırakılması + suni gözyaşı; aktif evrede <strong>IV pulse metilprednizolon</strong> / teprotumumab; optik sinir basısında acil <em>orbital dekompresyon</em>.</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <div class="card-title">🎗️ Başlıca Orbita Tümörleri</div>
+          <ul>
+            <li><strong>Çocukluk Çağı:</strong>
+              <br>• <em>Kapiller hemanjiyom:</em> En sık benign vasküler tümör.
+              <br>• <em>Dermoid kist:</em> En sık benign kistik kitle (süperotemporal).
+              <br>• <em>Optik sinir gliomu:</em> Nörofibromatozis Tip 1 (NF-1) ile ilişkili.
+              <br>• <strong>Rabdomiyosarkom:</strong> Çocukluk çağının <strong>en sık primer malign orbita tümörüdür</strong>! Günler/haftalar içinde hızla ilerleyen tek taraflı proptozis yapar (orbital selülitle karışır → acil biyopsi + KT/RT!).</li>
+            <li><strong>Erişkin Çağı:</strong>
+              <br>• <em>Kavernöz hemanjiyom:</em> Erişkinde en sık benign primer tümör.
+              <br>• <em>Lenfoma:</em> En sık primer malign orbita tümörü (somon pembesi konjonktiva kitlesi).
+              <br>• <em>Lakrimal bez adenoid kistik karsinomu:</em> Perinöral invazyon ve ağrı yapar.
+              <br>• <em>Metastazlar:</em> Erişkinde en sık meme ve akciğer; çocukta nöroblastom.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

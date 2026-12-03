@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kırmızı Göze Yaklaşım | Dr. Öğr. Üyesi Bilge Eraydın</title>
+<style>
+  :root {
+    --primary: #dc2626;
+    --primary-light: #fef2f2;
+    --primary-border: #fecaca;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.red { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .red .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .blue .card-title { color: var(--blue); }
+  .amber .card-title { color: var(--amber); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 23 • KLİNİK AYIRICI TANI ALGORİTMASI</span>
+      <h1>Kırmızı Göze Yaklaşım: Tehlike Bulguları ve Ayırıcı Tanı</h1>
+      <p>Dr. Öğr. Üyesi Bilge Eraydın Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. KIRMIZI BAYRAK BULGULARI VE HİPEREMİ TİPLERİ -->
+    <section>
+      <h2>1. Kırmızı Gözde "Kırmızı Bayrak" (Acil Sevk) Bulguları</h2>
+      <div class="grid-2">
+        <div class="card red">
+          <div class="card-title">🚨 Acil Oftalmoloji Konsültasyonu Gerektiren 7 Bulgular</div>
+          <ul>
+            <li><strong>1. Görme keskinliğinde azalma</strong> (en önemli alarm bulgusu!)</li>
+            <li><strong>2. Orta veya şiddetli oküler ağrı</strong> (batma/kaşıntı değil, derin ağrı)</li>
+            <li><strong>3. Gerçek fotofobi</strong> (ışığa bakamama — kornea/üvea tutulumu)</li>
+            <li><strong>4. Korneal opasite / ödem</strong> veya <strong>floresein ile boyanan epitel defekti</strong></li>
+            <li><strong>5. Pupilla anizokorisi / şekil bozukluğu</strong> (miyozis = üveit; mid-dilate = akut glokom)</li>
+            <li><strong>6. Ön kamarada hipopiyon / hifema</strong> veya sığ ön kamara</li>
+            <li><strong>7. Kontakt lens kullanımı, kimyasal yanık veya penetran travma öyküsü</strong></li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">🩸 Yüzeyel (Konjonktival) vs. Derin (Siliyer) Hiperemi</div>
+          <ul>
+            <li><strong>Yüzeyel Hiperemi (Konjonktivit):</strong> Parlak kırmızıdır, <strong>fornikslere doğru artar, limbus çevresinde azalır</strong>. Pamuklu çubukla konjonktiva hareket ettirildiğinde damarlar hareket eder ve <strong>%2.5 Fenilefrin damlasıyla solar</strong>.</li>
+            <li><strong>Derin / Siliyer Hiperemi (Keratit, Üveit, Akut Glokom, Sklerit):</strong> Morumsu-kırmızıdır, <strong>limbus çevresinde (perilimbal) en yoğundur</strong>, hareket etmez ve <strong>fenilefrinle SOLMAZ</strong>!</li>
+            <li><strong>Episklerit vs. Sklerit:</strong> Episklerit hafif rahatsızlık verir ve fenilefrinle solar; <strong>Sklerit</strong> gece uyandıran şiddetli delici ağrı yapar, fenilefrinle solmaz (Romatoid artrit / Wegener ile ilişkili!).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF AYIRICI TANI SİMÜLASYONU -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">👁️ İnteraktif Klinik Karar Aracı: Kırmızı Göz Ön Tanı Simülatörü</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setRedEye('conj', this)">Konjonktivit</button>
+            <button class="sim-btn" onclick="setRedEye('kerat', this)">Keratit / Kornea Ülseri</button>
+            <button class="sim-btn" onclick="setRedEye('uveit', this)">Akut Anterior Üveit</button>
+            <button class="sim-btn" onclick="setRedEye('aakg', this)">Akut Açı Kapanması Glokomu</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 195" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <g transform="translate(145,98)">
+            <ellipse cx="0" cy="0" rx="85" ry="48" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <!-- Hiperemi Halkası -->
+            <ellipse id="rHyp" cx="0" cy="0" rx="80" ry="44" fill="none" stroke="#f87171" stroke-width="12" opacity="0.5"/>
+            <circle cx="0" cy="0" r="36" fill="#60a5fa"/>
+            <!-- Kornea Ödem/Ülser Katmanı -->
+            <circle id="rCorn" cx="0" cy="0" r="36" fill="#cbd5e1" opacity="0"/>
+            <!-- Pupilla -->
+            <circle id="rPup" cx="0" cy="0" r="14" fill="#0f172a"/>
+          </g>
+
+          <rect x="275" y="16" width="440" height="164" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <text id="rTitle" x="292" y="42" font-size="14" font-weight="bold" fill="#991b1b">Konjonktivit (Birinci Basamakta Yönetilebilir)</text>
+          <text id="rL1" x="292" y="66" font-size="12" fill="#7f1d1d">• Hiperemi: Fornikste yoğun, limbus çevresi temiz (Yüzeyel injeksiyon).</text>
+          <text id="rL2" x="292" y="84" font-size="12" fill="#7f1d1d">• Ağrı: YOK (sadece yanma, batma, yabancı cisim hissi veya kaşıntı).</text>
+          <text id="rL3" x="292" y="102" font-size="12" fill="#7f1d1d">• Görme &amp; Pupilla: Görme keskinliği NORMAL, pupilla izokorik ve reaktif.</text>
+          <text id="rL4" x="292" y="120" font-size="12" fill="#7f1d1d">• Akıntı: Bakteriyelde pürülan, viralde sulu/seröz, alerjikte kaşıntı + mukoid.</text>
+          <text id="rL5" x="292" y="148" font-size="12" font-weight="bold" fill="#0f766e">• Yönetim: Gonokok ve keratit bulgusu yoksa 1. basamakta tedavi edilebilir.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. 4 TEMEL KIRMIZI GÖZ TABLOSU KARŞILAŞTIRMASI -->
+    <section>
+      <h2>2. Kırmızı Göz Ayırıcı Tanı Tablosu (Sınavların Vazgeçilmezi)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Özellik</th>
+            <th>Konjonktivit</th>
+            <th>Keratit / Kornea Ülseri</th>
+            <th>Akut Anterior Üveit</th>
+            <th>Akut Açı Kapanması Glokomu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hiperemi</strong></td>
+            <td>Diffüz / Fornikste yoğun</td>
+            <td>Siliyer (Perilimbal)</td>
+            <td>Siliyer (Perilimbal)</td>
+            <td>Siliyer (Perilimbal)</td>
+          </tr>
+          <tr>
+            <td><strong>Ağrı</strong></td>
+            <td>Yok (batma / kaşıntı)</td>
+            <td><strong>Şiddetli</strong> (yüzeyel batıcı)</td>
+            <td><strong>Orta–Şiddetli</strong> (künt, sızlayıcı)</td>
+            <td><strong>Çok Şiddetli</strong> (+ baş ağrısı, bulantı-kusma)</td>
+          </tr>
+          <tr>
+            <td><strong>Görme</strong></td>
+            <td>Normal</td>
+            <td>Azalmış</td>
+            <td>Hafif–Orta azalmış</td>
+            <td><strong>Belirgin azalmış</strong> (renkli haleler)</td>
+          </tr>
+          <tr>
+            <td><strong>Akıntı</strong></td>
+            <td>Var (pürülan / sulu)</td>
+            <td>Sulanma / mukopürülan</td>
+            <td>Sulanma (pürülan yok)</td>
+            <td>Sulanma (akıntı yok)</td>
+          </tr>
+          <tr>
+            <td><strong>Kornea</strong></td>
+            <td>Şeffaf</td>
+            <td><strong>İnfiltrat / Ülser (Floresein +)</strong></td>
+            <td>Şeffaf (endotelde <strong>KP</strong>)</td>
+            <td><strong>Ödemli (Buzlu cam)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Pupilla</strong></td>
+            <td>Normal</td>
+            <td>Normal veya hafif miyotik</td>
+            <td><strong>MİYOTİK</strong> (sineşi olabilir)</td>
+            <td><strong>MİD-DİLATE ve FİKSE</strong></td>
+          </tr>
+          <tr>
+            <td><strong>GİB</strong></td>
+            <td>Normal</td>
+            <td>Normal</td>
+            <td>Normal veya düşük</td>
+            <td><strong>Çok Yüksek (60–80 mmHg)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setRedEye(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const hyp = document.getElementById('rHyp');
+    const corn = document.getElementById('rCorn');
+    const pup = document.getElementById('rPup');
+    const t = document.getElementById('rTitle');
+    const l1 = document.getElementById('rL1');
+    const l2 = document.getElementById('rL2');
+    const l3 = document.getElementById('rL3');
+    const l4 = document.getElementById('rL4');
+    const l5 = document.getElementById('rL5');
+
+    if (type === 'conj') {
+      hyp.setAttribute('rx', '80'); hyp.setAttribute('ry', '44'); hyp.setAttribute('stroke', '#f87171');
+      corn.setAttribute('opacity', '0');
+      pup.setAttribute('r', '14');
+      t.textContent = 'Konjonktivit (Birinci Basamakta Yönetilebilir)';
+      l1.textContent = '• Hiperemi: Fornikste yoğun, limbus çevresi temiz (Yüzeyel injeksiyon).';
+      l2.textContent = '• Ağrı: YOK (sadece yanma, batma, yabancı cisim hissi veya kaşıntı).';
+      l3.textContent = '• Görme & Pupilla: Görme keskinliği NORMAL, pupilla izokorik ve reaktif.';
+      l4.textContent = '• Akıntı: Bakteriyelde pürülan, viralde sulu/seröz, alerjikte kaşıntı + mukoid.';
+      l5.textContent = '• Yönetim: Gonokok ve keratit bulgusu yoksa 1. basamakta tedavi edilebilir.';
+    } else if (type === 'kerat') {
+      hyp.setAttribute('rx', '46'); hyp.setAttribute('ry', '42'); hyp.setAttribute('stroke', '#dc2626');
+      corn.setAttribute('opacity', '0.55'); corn.setAttribute('fill', '#fef08a');
+      pup.setAttribute('r', '11');
+      t.textContent = 'Keratit / Kornea Ülseri (12–24 Saat İçinde Sevk!)';
+      l1.textContent = '• Hiperemi: Limbus çevresinde yoğun SİLİYER HİPEREMİ.';
+      l2.textContent = '• Ağrı & Fotofobi: Şiddetli ağrı, fotofobi ve görme keskinliğinde azalma.';
+      l3.textContent = '• Kornea: Epitel defekti (Floresein +), beyaz stromal infiltrat, hipopiyon.';
+      l4.textContent = '• Risk: Kontakt lens ile uyuma/havuz, bitkisel travma, HSV.';
+      l5.textContent = '• Uyarı: Topikal anestezik reçete ETME ve steroid VERME!';
+    } else if (type === 'uveit') {
+      hyp.setAttribute('rx', '46'); hyp.setAttribute('ry', '42'); hyp.setAttribute('stroke', '#991b1b');
+      corn.setAttribute('opacity', '0');
+      pup.setAttribute('r', '7');
+      t.textContent = 'Akut Anterior Üveit / İridosiklit (Acil Sevk)';
+      l1.textContent = '• Hiperemi: Siliyer hiperemi + pürülan akıntı YOK.';
+      l2.textContent = '• Pupilla: Siliyer spazm nedeniyle MİYOTİK ve düzensiz (posterior sineşi).';
+      l3.textContent = '• Biyomikroskopi: Kornea endotelinde KP, ÖK\'da hücre ve flare.';
+      l4.textContent = '• İlişki: HLA-B27 (Ankilozan spondilit), Behçet hastalığı, JİA.';
+      l5.textContent = '• Tedavi: Sık topikal steroid + sikloplejik damla (uzman takibinde).';
+    } else {
+      hyp.setAttribute('rx', '48'); hyp.setAttribute('ry', '44'); hyp.setAttribute('stroke', '#7f1d1d');
+      corn.setAttribute('opacity', '0.7'); corn.setAttribute('fill', '#cbd5e1');
+      pup.setAttribute('r', '23');
+      t.textContent = 'Akut Açı Kapanması Glokomu (GERÇEK ACİL!)';
+      l1.textContent = '• Klinik: Şiddetli tek taraflı göz/baş ağrısı, BULANTI-KUSMA, renkli haleler.';
+      l2.textContent = '• Kornea: Yüksek GİB (60–80 mmHg) nedeniyle BUZLU CAM ödemi.';
+      l3.textContent = '• Pupilla: MİD-DİLATE ve ışık reaksiyonu YOK; ön kamara çok sığ.';
+      l4.textContent = '• Palpasyon: Göz küresi taş gibi serttir.';
+      l5.textContent = '• Acil Müdahale: IV Mannitol + Asetazolamid + Timolol → Lazer İridotomi.';
+    }
+  }
+</script>
+</body>
+</html>

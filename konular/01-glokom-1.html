@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glokom-1: Tanı ve Muayene Yöntemleri | Prof. Dr. Nurşen Arıtürk</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --secondary: #1d4ed8;
+    --secondary-light: #eff6ff;
+    --accent: #b45309;
+    --accent-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.9; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
+  }
+  .print-btn:hover { transform: translateY(-1px); }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 { font-size: 16px; color: #0f172a; margin: 14px 0 8px; }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.teal { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.blue { background: var(--secondary-light); border-color: #bfdbfe; }
+  .card.amber { background: var(--accent-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .teal .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--secondary); }
+  .amber .card-title { color: var(--accent); }
+  .red .card-title { color: var(--danger); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+    transition: all 0.15s;
+  }
+  .sim-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .formula-pill {
+    display: inline-block;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: monospace;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin: 6px 0;
+  }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+    .diagram-box { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 01 • GLOKOM BÖLÜM 1</span>
+      <h1>Glokom: Tanım, Patofizyoloji ve Muayene Yöntemleri</h1>
+      <p>Prof. Dr. Nurşen Arıtürk Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. TANIM VE EPİDEMİYOLOJİ -->
+    <section>
+      <h2>1. Glokom Tanımı, Epidemiyoloji ve Göz İçi Basıncı (GİB)</h2>
+      <p><strong>Glokom:</strong> Etyolojisi kesin olarak bilinmeyen, multifaktöriyel, progresif seyirli; retina sinir lifi tabakası (RSLT) ve ganglion hücre kaybı ile giden <strong>kronik bir optik nöropatidir</strong>. Dünyada kalıcı (irreversible) körlüğün 2. en sık nedenidir (1. sırada tedavi edilebilir katarakt yer alır).</p>
+      
+      <div class="grid-2">
+        <div class="card teal">
+          <div class="card-title">📊 Epidemiyolojik Veriler</div>
+          <ul>
+            <li>Dünyada yaklaşık <strong>105 milyon</strong> glokom hastası ve <strong>7 milyon</strong> bilateral körlük mevcuttur.</li>
+            <li>Glokoma bağlı körlük oranı gelişmiş ülkelerde <strong>%2.5–8</strong> iken, gelişmekte olan ülkelerde <strong>%23</strong>'e çıkar.</li>
+            <li><strong>40 yaş</strong> üzerinde sıklığı artar; olguların %80'inde GİB yüksek iken %20'sinde normal sınırlardadır.</li>
+            <li>20 yıllık tedavi sürecinde bile tek taraflı körlük %27, çift taraflı körlük %10 oranında gelişebilir.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <div class="card-title">💧 Hümör Aköz Dinamiği &amp; Goldmann Denklemi</div>
+          <ul>
+            <li><strong>Normal GİB:</strong> 10–21 mmHg (Kornea, sklera, lens ve vitreus hacmi sabittir; değişken tek parametre hümör aközdür).</li>
+            <li><strong>Üretim:</strong> Korpus siliare (pars plikata) non-pigmente epitelinden arka kamaraya <strong>2–3 µL/dk</strong> hızla salgılanır (AK: 60 µL, ÖK: 250 µL; 1.5–2 saatte yenilenir).</li>
+            <li><strong>Dışa Akım:</strong> %80 <em>Trabeküler sistem</em> (basınca bağımlı) + %20 <em>Uveaskleral sistem</em> (basınçtan bağımsız).</li>
+          </ul>
+          <div class="formula-pill">P (GİB) = (F / C) + Pv &nbsp;veya&nbsp; P = F × R + Pv</div>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF DİYAGRAM 1: HÜMÖR AKÖZ VE AÇI -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔬 İnteraktif Şema: Hümör Aköz Dolaşımı ve İridokorneal Açı Dinamiği</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setAngleMode('normal', this)">Normal Açık Açı</button>
+            <button class="sim-btn" onclick="setAngleMode('paag', this)">Açık Açılı Glokom (Direnç ↑)</button>
+            <button class="sim-btn" onclick="setAngleMode('closed', this)">Kapalı Açı (Pupil Bloku)</button>
+          </div>
+        </div>
+        <svg id="aqSvg" viewBox="0 0 760 270" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Arka plan yapıları -->
+          <!-- Sklera ve Kornea -->
+          <path d="M 80,40 Q 250,15 410,95 L 430,115 Q 250,45 95,65 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <text x="190" y="32" font-size="12" font-weight="bold" fill="#334155">KORNEA</text>
+          <text x="415" y="92" font-size="12" font-weight="bold" fill="#334155">SKLERA</text>
+
+          <!-- Schlemm Kanalı -->
+          <ellipse id="schlemm" cx="385" cy="95" rx="11" ry="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="365" y="76" font-size="11" font-weight="bold" fill="#0369a1">Schlemm Kanalı</text>
+
+          <!-- Trabeküler Ağ -->
+          <polygon id="trabecula" points="355,102 395,98 388,118 352,115" fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
+          <text x="315" y="92" font-size="11" font-weight="bold" fill="#854d0e">Trabeküler Ağ</text>
+
+          <!-- Siliyer Cisim -->
+          <path d="M 388,118 L 490,145 L 475,185 L 395,165 Q 375,145 388,118 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+          <text x="425" y="162" font-size="11" font-weight="bold" fill="#881337">Korpus Siliare</text>
+
+          <!-- Lens -->
+          <path d="M 70,175 Q 190,140 315,185 Q 190,235 70,175 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="165" y="185" font-size="13" font-weight="bold" fill="#0369a1">LENS</text>
+          <!-- Zonüller -->
+          <line x1="315" y1="180" x2="395" y2="155" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <line x1="315" y1="190" x2="395" y2="165" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+          <!-- İris (Dinamik pozisyon) -->
+          <path id="irisPath" d="M 385,122 L 195,148 L 195,162 L 382,138 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="235" y="143" font-size="12" font-weight="bold" fill="#1e3a8a">İRİS</text>
+
+          <!-- Akış Okları -->
+          <!-- Üretim -->
+          <path id="flowProd" d="M 400,152 Q 360,170 330,162" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+          <!-- Pupil geçişi -->
+          <path id="flowPupil" d="M 320,162 L 175,158 Q 155,140 185,125 L 348,110" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+          <!-- Uveaskleral -->
+          <path id="flowUvea" d="M 365,120 Q 410,130 470,140" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowIndigo)"/>
+          
+          <!-- Blokaj uyarısı -->
+          <g id="blockBadge" visibility="hidden">
+            <rect x="495" y="30" width="245" height="90" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+            <text id="blockTitle" x="510" y="54" font-size="13" font-weight="bold" fill="#b91c1c">Durum Başlığı</text>
+            <text id="blockDesc1" x="510" y="75" font-size="11.5" fill="#7f1d1d">Açıklama satır 1</text>
+            <text id="blockDesc2" x="510" y="93" font-size="11.5" fill="#7f1d1d">Açıklama satır 2</text>
+          </g>
+
+          <defs>
+            <marker id="arrowTeal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#0d9488"/>
+            </marker>
+            <marker id="arrowIndigo" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#6366f1"/>
+            </marker>
+          </defs>
+        </svg>
+        <p class="caption" id="aqCaption"><strong>Normal Açık Açı:</strong> Arka kamarada üretilen hümör aköz pupilladan ön kamaraya geçer; %80'i trabeküler ağ → Schlemm kanalı → episkleral venler yoluyla, %20'si uveaskleral yolla gözü terk eder (GİB: 10–21 mmHg).</p>
+      </div>
+    </section>
+
+    <!-- 2. PATOFİZYOLOJİ -->
+    <section>
+      <h2>2. Glokomatöz Optik Sinir Hasarı Mekanizmaları</h2>
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="card-title">⚙️ 1. Mekanik Teori &amp; Apoptozis</div>
+          <p>Artan GİB doğrudan retina sinir liflerine bası yapar ve skleradaki elek şeklindeki <strong>lamina kribrozayı</strong> geriye doğru esnetir. Buradan geçen aksonlarda aksoplazmik akım bozulur; beyinden gelen <strong>nörotrofik faktörler</strong> retina ganglion hücrelerine ulaşamayınca programlı hücre ölümü (<strong>apoptozis</strong>) tetiklenir.</p>
+        </div>
+        <div class="card red">
+          <div class="card-title">🩸 2. Vasküler (İskemik) Teori</div>
+          <p>Yüksek GİB veya sistemik hipotansiyon (özellikle nokturnal hipotansiyon), optik sinir başını besleyen kısa posterior siliyer arter kapillerlerinde perfüzyon basıncını düşürerek kronik iskemi ve sinir lifi kaybına yol açar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TANI VE MUAYENE YÖNTEMLERİ -->
+    <section>
+      <h2>3. Glokomda Tanı ve Muayene Yöntemleri</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Yöntem</th>
+            <th style="width:38%;">Teknik &amp; Prensip</th>
+            <th style="width:40%;">Klinik Önemi ve Sınav İpuçları</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. GİB Ölçümü (Tonometri)</strong></td>
+            <td>
+              • <strong>Goldmann Aplanasyon (Altın Standart):</strong> Lokal anestezi + floresein + kobalt mavisi ışıkta iki yarım halkanın iç kenarlarının teması.<br>
+              • Diğerleri: Pnömotik (hava üflemeli), Tono-Pen, Schiötz (indentasyon).
+            </td>
+            <td><strong>Santral kornea kalınlığı (pakimetri)</strong> ölçümü etkiler: Kalın kornea GİB'i olduğundan yüksek, ince kornea olduğundan düşük gösterir.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Gonioskopi</strong></td>
+            <td>Ön kamara (iridokorneal) açısının gonyolens ile değerlendirilmesidir. Önden arkaya yapılar:<br>
+            <em>Schwalbe çizgisi → Trabekulum → Schlemm kanalı → Skleral mahmuz → Korpus siliare bandı → İris kökü</em>.</td>
+            <td><strong>Shaffer Sınıflaması:</strong><br>
+            • <strong>Evre 0:</strong> Hiçbir yapı görünmez (Kapalı açı).<br>
+            • <strong>Evre 1:</strong> Sadece Schwalbe çizgisi.<br>
+            • <strong>Evre 2:</strong> Trabekulum.<br>
+            • <strong>Evre 3–4:</strong> Skleral mahmuz ve siliyer cisim görünür (Açık açı).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Gözdibi (Optik Disk) Muayenesi</strong></td>
+            <td>Normal optik disk çapı ~1.5 mm, fizyolojik çukurluk (cup) oranı <strong>C/D ≤ 0.3</strong>'tür.</td>
+            <td>Glokomda nöral rim incelir, <strong>C/D oranı artar (&gt;0.5–0.6)</strong>, iki göz arası C/D asimetrisi (&gt;0.2), damarlarda nazale itilme (bayonetleşme) ve disk kenarında kıymık (Drance) hemorajisi görülür.</td>
+          </tr>
+          <tr>
+            <td><strong>4. RSLT Görüntüleme</strong></td>
+            <td>
+              • <strong>OCT (Optik Koherens Tomografi):</strong> Peripapiller RSLT ve maküler ganglion hücre kalınlığını mikron düzeyinde ölçer.<br>
+              • <strong>HRT:</strong> Konfokal tarayıcı lazer oftalmoskop.<br>
+              • <strong>GDx:</strong> Tarayıcı lazer polarimetri.
+            </td>
+            <td>Görme alanı kaybı ortaya çıkmadan önce (pre-perimetrik glokom) yapısal sinir lifi kaybını yakalamayı sağlar.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Görme Alanı (Perimetri)</strong></td>
+            <td><strong>Tanı ve takipte fonksiyonel altın standarttır</strong> (subjektiftir). Normal sınırlar: Temporal 90°, Alt 70°, Üst 60°, Nazal 50°.</td>
+            <td>Optik diske oblik giren <strong>arkuat (Bjerrum) lifleri</strong> ilk hasarlanır. Periferik kayıp kortekste baskılandığı için hasta son evreye (tünel görme) kadar fark etmez.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. GÖRME ALANI DEFEKTLERİ İNTERAKTİF -->
+    <section>
+      <h2>4. Glokomda Görme Alanı (GA) Defektlerinin Evrimi</h2>
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🎯 İnteraktif Görme Alanı Haritası (Sağ Göz Humphrey Perimetri Simülasyonu)</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setVFStage('early', this)">Erken: Nazal Step &amp; Parasantral</button>
+            <button class="sim-btn" onclick="setVFStage('arcuate', this)">Orta: Arkuat (Bjerrum) Skotom</button>
+            <button class="sim-btn" onclick="setVFStage('late', this)">İleri: Tünel Görme + Temporal Adacık</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 250" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Sol taraf: Retina Sinir Lifleri -->
+          <g transform="translate(175,125)">
+            <circle cx="0" cy="0" r="105" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+            <!-- Horizontal raphe -->
+            <line x1="-100" y1="0" x2="-25" y2="0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="-95" y="-5" font-size="10" fill="#64748b">Horizontal Raphe (Temporal)</text>
+            <!-- Fovea -->
+            <circle cx="-25" cy="0" r="4" fill="#ef4444"/>
+            <text x="-42" y="14" font-size="10" font-weight="bold" fill="#b91c1c">Fovea</text>
+            <!-- Optik Disk -->
+            <ellipse cx="42" cy="0" rx="12" ry="16" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="24" y="28" font-size="10" font-weight="bold" fill="#854d0e">Optik Disk</text>
+            <!-- Arkuat Lifler -->
+            <path d="M -85,-10 Q -20,-85 40,-14" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+            <path d="M -70,-8 Q -15,-65 38,-12" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+            <path d="M -85,10 Q -20,85 40,14" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+            <path d="M -70,8 Q -15,65 38,12" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+            <text x="-75" y="92" font-size="10" font-weight="bold" fill="#b91c1c">Alt Arkuat Lif Hasarı → Üst GA Defekti</text>
+          </g>
+
+          <!-- Sağ taraf: Humphrey Görme Alanı (Sağ Göz) -->
+          <g transform="translate(530,125)">
+            <circle cx="0" cy="0" r="102" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+            <line x1="-102" y1="0" x2="102" y2="0" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="0" y1="-102" x2="0" y2="102" stroke="#94a3b8" stroke-width="1"/>
+            <text x="-95" y="-6" font-size="10" font-weight="bold" fill="#475569">NAZAL</text>
+            <text x="52" y="-6" font-size="10" font-weight="bold" fill="#475569">TEMPORAL</text>
+            <!-- Fizyolojik Kör Nokta (Temporalde 15 derece) -->
+            <ellipse id="blindSpot" cx="32" cy="4" rx="7" ry="10" fill="#334155"/>
+
+            <!-- Erken defekt katmanı -->
+            <g id="vfEarly">
+              <path d="M -98,-2 L -60,-2 L -60,-26 L -92,-26 Z" fill="#1e293b" opacity="0.85"/>
+              <circle cx="-18" cy="-22" r="7" fill="#1e293b" opacity="0.85"/>
+              <circle cx="14" cy="-26" r="6" fill="#1e293b" opacity="0.85"/>
+            </g>
+
+            <!-- Arkuat defekt katmanı -->
+            <g id="vfArcuate" visibility="hidden">
+              <path d="M -98,-2 Q -45,-75 32,-6 L 32,8 Q -35,-45 -98,-18 Z" fill="#0f172a" opacity="0.9"/>
+            </g>
+
+            <!-- İleri evre katmanı -->
+            <g id="vfLate" visibility="hidden">
+              <path d="M 0,-102 A 102,102 0 1,0 0,102 A 102,102 0 1,0 0,-102 Z M 0,-18 A 18,18 0 1,1 0,18 A 18,18 0 1,1 0,-18 Z" fill="#0f172a" fill-rule="evenodd" opacity="0.92"/>
+              <ellipse cx="75" cy="8" rx="14" ry="22" fill="#f8fafc"/>
+              <text x="58" y="42" font-size="9" font-weight="bold" fill="#fff">Temp. Adacık</text>
+            </g>
+          </g>
+        </svg>
+        <p class="caption" id="vfCaption"><strong>Erken Evre Defektler:</strong> Horizontal meridyene dayanan <em>Nazal Step</em> (en sık erken defektlerden biri), kör noktaya yakın <em>parasantral skotomlar</em>, kör noktanın büyümesi (Seidel skotomu) ve nadir olarak optik diskin nazal lif hasarına bağlı <em>temporal wedge (%5)</em> izlenir.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setAngleMode(mode, btn) {
+    document.querySelectorAll('.diagram-box:nth-of-type(1) .sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const iris = document.getElementById('irisPath');
+    const flowPupil = document.getElementById('flowPupil');
+    const trabecula = document.getElementById('trabecula');
+    const badge = document.getElementById('blockBadge');
+    const title = document.getElementById('blockTitle');
+    const d1 = document.getElementById('blockDesc1');
+    const d2 = document.getElementById('blockDesc2');
+    const cap = document.getElementById('aqCaption');
+
+    if (mode === 'normal') {
+      iris.setAttribute('d', 'M 385,122 L 195,148 L 195,162 L 382,138 Z');
+      trabecula.setAttribute('fill', '#fde047');
+      flowPupil.setAttribute('stroke', '#0d9488');
+      flowPupil.setAttribute('stroke-dasharray', 'none');
+      badge.setAttribute('visibility', 'hidden');
+      cap.innerHTML = '<strong>Normal Açık Açı:</strong> Arka kamarada üretilen hümör aköz pupilladan ön kamaraya geçer; %80'i trabeküler ağ → Schlemm kanalı → episkleral venler yoluyla, %20'si uveaskleral yolla gözü terk eder (GİB: 10–21 mmHg).';
+    } else if (mode === 'paag') {
+      iris.setAttribute('d', 'M 385,122 L 195,148 L 195,162 L 382,138 Z');
+      trabecula.setAttribute('fill', '#ef4444');
+      flowPupil.setAttribute('stroke', '#f59e0b');
+      flowPupil.setAttribute('stroke-dasharray', '5,4');
+      badge.setAttribute('visibility', 'visible');
+      title.textContent = 'PAAG: Trabeküler Direnç Artışı';
+      d1.textContent = 'Açı anatomik olarak AÇIKTIR.';
+      d2.textContent = 'Trabeküler ağda dejenerasyon → GİB 30–40 mmHg.';
+      cap.innerHTML = '<strong>Primer Açık Açılı Glokom (PAAG):</strong> İridokorneal açı açıktır ancak trabeküler ağdaki skleroz ve dışa akım direnci artışı nedeniyle hümör aköz yeterince boşalamaz.';
+    } else {
+      iris.setAttribute('d', 'M 385,112 Q 280,95 195,164 L 195,176 Q 280,112 382,132 Z');
+      trabecula.setAttribute('fill', '#ef4444');
+      flowPupil.setAttribute('stroke', '#ef4444');
+      flowPupil.setAttribute('stroke-dasharray', '2,4');
+      badge.setAttribute('visibility', 'visible');
+      title.textContent = 'Akut Açı Kapanması (İris Bombe)';
+      d1.textContent = 'İris-lens teması (Pupil Bloku) sıvıyı hapseder.';
+      d2.textContent = 'İris öne bombeleşip açıyı kapatır → GİB 60–80 mmHg!';
+      cap.innerHTML = '<strong>Kapalı Açılı Glokom (Pupil Bloku):</strong> Dar ön kamaralı hipermetrop gözlerde pupilla mid-dilate olduğunda iris lense yapışır; arka kamarada biriken sıvı irisi öne iterek (<em>iris bombe</em>) trabeküler ağı tamamen kapatır.';
+    }
+  }
+
+  function setVFStage(stage, btn) {
+    document.querySelectorAll('.diagram-box:nth-of-type(2) .sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('vfEarly').setAttribute('visibility', stage === 'early' ? 'visible' : 'hidden');
+    document.getElementById('vfArcuate').setAttribute('visibility', stage === 'arcuate' ? 'visible' : 'hidden');
+    document.getElementById('vfLate').setAttribute('visibility', stage === 'late' ? 'visible' : 'hidden');
+    const cap = document.getElementById('vfCaption');
+    if (stage === 'early') {
+      cap.innerHTML = '<strong>Erken Evre Defektler:</strong> Horizontal meridyene dayanan <em>Nazal Step</em>, kör noktaya yakın <em>parasantral skotomlar</em>, kör noktanın büyümesi ve nadir olarak <em>temporal wedge (%5)</em> izlenir.';
+    } else if (stage === 'arcuate') {
+      cap.innerHTML = '<strong>Orta Evre (Arkuat / Bjerrum Skotomu):</strong> Parasantral skotomların birleşerek kör noktadan çıkıp fiksasyon noktasının üstünden veya altından yay çizerek nazal rapheye uzanmasıdır.';
+    } else {
+      cap.innerHTML = '<strong>İleri Evre (Son Dönem):</strong> Üst ve alt arkuat skotomların birleşmesiyle (çift arkuat / halka skotom) periferik görme tamamen kaybolur; yalnızca <em>santral tünel görme</em> ve en son sönen <em>temporal adacık</em> kalır.';
+    }
+  }
+</script>
+</body>
+</html>

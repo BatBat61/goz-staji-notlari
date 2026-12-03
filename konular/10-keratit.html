@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keratitler | Prof. Dr. Ertuğrul Can</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  main { padding: 28px 32px; }
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 19px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 10px; font-size: 14.5px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.blue { background: var(--primary-light); border-color: var(--primary-border); }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .blue .card-title { color: var(--primary); }
+  .teal .card-title { color: var(--teal); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">DERS 10 • KORNEA HASTALIKLARI</span>
+      <h1>Keratitler: Bakteriyel, Viral, Fungal, Paraziter ve Nörotrofik</h1>
+      <p>Prof. Dr. Ertuğrul Can Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
+
+  <main>
+    <!-- 1. KORNEA TABAKALARI VE İNFLAMASYON BELİRTİLERİ -->
+    <section>
+      <h2>1. Kornea Katmanları ve İnflamasyon Bulguları</h2>
+      <p><strong>Kornea 5 Katmandan Oluşur:</strong> (1) <em>Epitel</em> (rejenerasyon yeteneği var, skarsız iyileşir), (2) <em>Bowman tabakası</em> (hasarı skar bırakır), (3) <em>Stroma</em> (kalınlığın %90'ı), (4) <em>Descemet membranı</em> (en dirençli katman — ülser derinleşince fıtıklaşarak <strong>desmatosel</strong> yapar), (5) <em>Endotel</em> (pompa görevi ile korneayı dehidrate ve saydam tutar).</p>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">🔍 Yüzeyel vs. Derin Kornea Lezyonları</div>
+          <ul>
+            <li><strong>Yüzeyel Lezyonlar:</strong> Punktat epitelyal erozyon/keratit, mukus filamanlar, epitel ödemi, yüzeyel neovaskülarizasyon ve <strong>pannus</strong> (neovaskülarizasyon + subepitelyal skar).</li>
+            <li><strong>Derin Lezyonlar:</strong> Stromal infiltratlar, santral/periferik ülserasyon, derin vaskülarizasyon, lipid depozitleri, Descemet kırışıklıkları ve yırtıkları.</li>
+            <li><strong>Klasik Klinik Triad:</strong> Şiddetli ağrı (kornea vücutta sinir ucu yoğunluğu en yüksek dokudur), fotofobi, sulanma/akıntı ve görme azalması + <strong>siliyer (perilimbal) hiperemi</strong>.</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <div class="card-title">🦠 Sağlam Kornea Epitelini Delen 4 Bakteri (Sınav Sorusu!)</div>
+          <p>Normalde bakteriyel keratit için travma veya kontakt lens gibi epitel defekti gerekir; ancak şu <strong>4 bakteri sağlam kornea epitelini doğrudan penetre edebilir</strong>:</p>
+          <ul>
+            <li><strong>1. <em>Neisseria gonorrhoeae</em></strong> (en hızlı perforasyon!)</li>
+            <li><strong>2. <em>Neisseria meningitidis</em></strong></li>
+            <li><strong>3. <em>Corynebacterium diphtheriae</em></strong></li>
+            <li><strong>4. <em>Haemophilus influenzae</em></strong></li>
+          </ul>
+          <p><em>Bozulmuş epitelden giren en sık etkenler:</em> <strong>P. aeruginosa</strong> (kontakt lens kullanıcılarında en yıkıcı etken!), <em>S. aureus, S. pneumoniae, S. pyogenes</em>.</p>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF BİYOMİKROSKOPİ ŞEMASI -->
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔬 İnteraktif Kornea Görünümü: Keratit Tiplerinin Ayırıcı Bulguları</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setKerat('bact', this)">Bakteriyel (Hipopiyonlu Ülser)</button>
+            <button class="sim-btn" onclick="setKerat('hsv', this)">HSV Epitelyal (Dendritik Ülser)</button>
+            <button class="sim-btn" onclick="setKerat('fungal', this)">Filamentöz Fungal (Satellit + Tüysü)</button>
+            <button class="sim-btn" onclick="setKerat('acanth', this)">Acanthamoeba (Ring İnfiltrat)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 215" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <!-- Kornea ve İris Dairesi -->
+          <g transform="translate(145,108)">
+            <circle cx="0" cy="0" r="88" fill="#e0f2fe" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="56" fill="#60a5fa" opacity="0.35"/>
+            <circle cx="0" cy="0" r="26" fill="#0f172a"/>
+
+            <!-- 1. Bakteriyel Keratit -->
+            <g id="kBact">
+              <ellipse cx="-10" cy="-8" rx="22" ry="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+              <text x="-38" y="-32" font-size="10" font-weight="bold" fill="#854d0e">Santral Pürülan Ülser</text>
+              <!-- Hipopiyon -->
+              <path d="M -52,68 Q 0,68 52,68 A 84,84 0 0,1 -52,68 Z" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+              <text x="-28" y="81" font-size="10" font-weight="bold" fill="#92400e">Hipopiyon</text>
+            </g>
+
+            <!-- 2. HSV Dendritik -->
+            <g id="kHSV" visibility="hidden">
+              <path d="M -30,-25 L 0,0 L 28,-18 M 0,0 L -15,28 L -32,35 M 0,0 L 22,25 M -15,-12 L -28,-5 M 14,-9 L 26,2" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="-30" cy="-25" r="3.5" fill="#16a34a"/>
+              <circle cx="28" cy="-18" r="3.5" fill="#16a34a"/>
+              <circle cx="-32" cy="35" r="3.5" fill="#16a34a"/>
+              <circle cx="22" cy="25" r="3.5" fill="#16a34a"/>
+              <text x="-52" y="65" font-size="10.5" font-weight="bold" fill="#15803d">Floresein (+) Dendritik Dallanma</text>
+            </g>
+
+            <!-- 3. Fungal Satellit -->
+            <g id="kFungal" visibility="hidden">
+              <path d="M -22,-10 L -10,-24 L 5,-14 L 18,-22 L 15,-4 L 24,10 L 8,14 L -4,24 L -14,10 L -26,5 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="34" cy="-24" r="5" fill="#cbd5e1" stroke="#475569"/>
+              <circle cx="-32" cy="24" r="4.5" fill="#cbd5e1" stroke="#475569"/>
+              <circle cx="28" cy="28" r="4" fill="#cbd5e1" stroke="#475569"/>
+              <text x="-50" y="65" font-size="10.5" font-weight="bold" fill="#334155">Tüysü Kenar + Satellit Odaklar</text>
+            </g>
+
+            <!-- 4. Acanthamoeba Ring -->
+            <g id="kAcanth" visibility="hidden">
+              <circle cx="0" cy="0" r="44" fill="none" stroke="#94a3b8" stroke-width="9" stroke-dasharray="10,4"/>
+              <text x="-48" y="68" font-size="10.5" font-weight="bold" fill="#1e293b">Parasantral Ring (Halka) İnfiltrat</text>
+            </g>
+          </g>
+
+          <!-- Sağ Bilgi Kutusu -->
+          <rect x="275" y="18" width="440" height="180" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text id="kTitle" x="292" y="44" font-size="14" font-weight="bold" fill="#1e3a8a">Bakteriyel Keratit (Akut, Hızlı İlerleyen)</text>
+          <text id="kL1" x="292" y="68" font-size="12" fill="#1e40af">• Sınırları belirgin stromal infiltrat, mukopürülan akıntı ve</text>
+          <text id="kL2" x="292" y="85" font-size="12" fill="#1e40af">  ön kamarada steril lökosit seviyesi (Hipopiyon) görülür.</text>
+          <text id="kL3" x="292" y="106" font-size="12" fill="#1e40af">• Tanı: Tedavi başlamadan kazıntı ile Gram boyama + Kanlı/Çikolata agar.</text>
+          <text id="kL4" x="292" y="127" font-size="12" font-weight="bold" fill="#1d4ed8">• Tedavi: İlk 24–48 saat HER SAAT BAŞI topikal florokinolon</text>
+          <text id="kL5" x="292" y="144" font-size="12" fill="#1e40af">  veya güçlendirilmiş sefalosporin + aminoglikozid + Sikloplejik damla.</text>
+          <text id="kL6" x="292" y="168" font-size="11.5" font-weight="bold" fill="#b91c1c">• Akut fazda steroid KONTRENDİKEDİR (perforasyonu hızlandırır)!</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. VİRAL KERATİTLER (HSV & HZV) -->
+    <section>
+      <h2>2. Viral Keratitler (Herpes Simpleks ve Herpes Zoster Oftalmikus)</h2>
+      <div class="grid-2">
+        <div class="card teal">
+          <div class="card-title">🌿 Epitelyal vs. Diskiform HSV Keratiti</div>
+          <p><strong>HSV Keratiti:</strong> Gelişmiş ülkelerde korneal körlüğün ve tek taraflı kornea skarının <strong>en sık nedenidir</strong>. Trigeminal gangliyonda latent kalır ve immünsüpresyon/stresle reaktive olur.</p>
+          <ul>
+            <li><strong>1. Epitelyal HSV (Canlı Virüs Replikasyonu):</strong> <strong>Kornea duyarlılığı azalmıştır (hipoestezi)!</strong> Floresein boyamada uçları topuzlu (terminal bulblı) <strong>dendritik ülser</strong> (steroid verilirse genişleyip <em>coğrafik ülsere</em> dönüşür).<br>
+            <em>Tedavi:</em> Topikal <strong>Gansiklovir %0.15 jel</strong> (5×1) veya <strong>Asiklovir %3 pomad</strong> (5×1). <strong>Topikal steroid KESİNLİKLE KONTRENDİKE!</strong></li>
+            <li><strong>2. Diskiform (Stromal) HSV (İmmün/Hipersensitivite Reaksiyonu):</strong> Epitel sağlamdır; santral disk şeklinde stromal ödem, Descemet kırışıklıkları, keratik presipitatlar ve çevrede Ag-Ab birikimi (<strong>Wessely halkası</strong>) vardır.<br>
+            <em>Tedavi:</em> <strong>Topikal steroid + antiviral koruma</strong> birlikte başlanır ve aylarca çok yavaş azaltılır.</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <div class="card-title">⚡ Herpes Zoster Oftalmikus (HZO — VZV)</div>
+          <ul>
+            <li><strong>Mekanizma:</strong> VZV'nin trigeminal sinirin oftalmik dalında (V1) reaktivasyonudur (orta hattı geçmeyen dermatomal veziküller).</li>
+            <li><strong>Hutchinson İşareti:</strong> Nazosiliyer sinirin dalı olan <em>eksternal nazal sinir</em> tutulumuna bağlı <strong>burun ucunda/yanında vezikül</strong> görülmesi, göz tutulumu riskinin çok yüksek olduğunu gösterir!</li>
+            <li><strong>Kornea Bulguları:</strong> Uçları topuzsuz, hafif kabarık <strong>psödodendritler</strong>, numuler (madeni para şeklinde) stromal keratit, nörotrofik keratopati, sklerit ve ön üveit.</li>
+            <li><strong>Tedavi:</strong> İlk 72 saatte sistemik <strong>Valasiklovir / Asiklovir</strong> + numuler/stromal tutulumda topikal steroid.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FUNGAL, ACANTHAMOEBA VE NÖROTROFİK KERATİT -->
+    <section>
+      <h2>3. Fungal, Acanthamoeba ve Enfeksiyöz Olmayan Keratitler</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Keratit Tipi</th>
+            <th style="width:26%;">Klinik Öykü &amp; Risk</th>
+            <th style="width:28%;">Karakteristik Bulgular</th>
+            <th style="width:24%;">Tanı &amp; Tedavi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Filamentöz Fungal Keratit</strong><br>(<em>Aspergillus, Fusarium</em>)</td>
+            <td><strong>Bitki/dal/toprak ile organik travma</strong> öyküsü, uzun süreli steroid kullanımı.</td>
+            <td>Bakteriyel keratite göre daha sinsi başlar; gri stromal infiltrat çevresinde <strong>tüysü/parmaksı uzantılar</strong> ve <strong>satellit (uydu) lezyonlar</strong>, yoğun hipopiyon.</td>
+            <td>Sabouraud dekstroz agar. Topikal <strong>%5 Natamisin</strong> (ilk tercih) veya %0.15 Amfoterisin B. Steroid kontrendike!</td>
+          </tr>
+          <tr>
+            <td><strong>Maya (Candida) Keratiti</strong></td>
+            <td>Kronik oküler yüzey hastalığı, immünsüpresyon.</td>
+            <td>Kenarları düzgün, yuvarlak, kabarık gri-beyaz stromal infiltrat.</td>
+            <td>Topikal <strong>Amfoterisin B</strong> veya Flukonazol/Vorikonazol.</td>
+          </tr>
+          <tr>
+            <td><strong>Acanthamoeba Keratiti</strong><br><em>(Serbest Yaşayan Protozoa)</em></td>
+            <td><strong>Kontakt lens ile havuza/denize girme</strong> veya lensi çeşme suyuyla yıkama; antibiyotiğe yanıtsız keratit.</td>
+            <td>Klinik bulgularla orantısız <strong>çok şiddetli ağrı</strong>, erken dönemde <strong>radial perinörit</strong> (sinir boyunca infiltrat), geç dönemde <strong>ring (halka) apse</strong>.</td>
+            <td>Konfokal mikroskopi (kist/trofozoit) veya <em>E. coli</em> kaplı besinsiz agar. Topikal <strong>Klorheksidin / PHMB / Propamidin (Brolene)</strong>; gerekirse terapötik keratoplasti.</td>
+          </tr>
+          <tr>
+            <td><strong>Nörotrofik Keratit</strong><br><em>(Enfeksiyöz Olmayan)</em></td>
+            <td><strong>5. CN (Trigeminal) hasarı</strong> (HSV/HZV sonrası, cerrahi, DM, topikal anestezik suistimali).</td>
+            <td>Kornea anestezisi → refleks gözyaşı ve epitel iyileşmesi durur → ağrısız, oval, kenarları kalkık <strong>steril trofik ülser</strong> ve perforasyon riski.</td>
+            <td>Prezervansız suni gözyaşı, otolog serum, bandaj KL, amniyon membran transplantasyonu / tarsorafi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  function setKerat(type, btn) {
+    btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('kBact').setAttribute('visibility', type === 'bact' ? 'visible' : 'hidden');
+    document.getElementById('kHSV').setAttribute('visibility', type === 'hsv' ? 'visible' : 'hidden');
+    document.getElementById('kFungal').setAttribute('visibility', type === 'fungal' ? 'visible' : 'hidden');
+    document.getElementById('kAcanth').setAttribute('visibility', type === 'acanth' ? 'visible' : 'hidden');
+
+    const t = document.getElementById('kTitle');
+    const l1 = document.getElementById('kL1');
+    const l2 = document.getElementById('kL2');
+    const l3 = document.getElementById('kL3');
+    const l4 = document.getElementById('kL4');
+    const l5 = document.getElementById('kL5');
+    const l6 = document.getElementById('kL6');
+
+    if (type === 'bact') {
+      t.textContent = 'Bakteriyel Keratit (Akut, Hızlı İlerleyen)';
+      l1.textContent = '• Sınırları belirgin stromal infiltrat, mukopürülan akıntı ve';
+      l2.textContent = '  ön kamarada steril lökosit seviyesi (Hipopiyon) görülür.';
+      l3.textContent = '• Tanı: Tedavi başlamadan kazıntı ile Gram boyama + Kanlı/Çikolata agar.';
+      l4.textContent = '• Tedavi: İlk 24–48 saat HER SAAT BAŞI topikal florokinolon';
+      l5.textContent = '  veya güçlendirilmiş sefalosporin + aminoglikozid + Sikloplejik damla.';
+      l6.textContent = '• Akut fazda steroid KONTRENDİKEDİR (perforasyonu hızlandırır)!';
+    } else if (type === 'hsv') {
+      t.textContent = 'Epitelyal Herpes Simpleks Keratiti';
+      l1.textContent = '• Kornea duyarlılığı AZALMIŞTIR (pamuk testi ile hipoestezi).';
+      l2.textContent = '• Floresein boyamada uçları genişlemiş dallanan DENDRİTİK ülser.';
+      l3.textContent = '• Yanlışlıkla steroid verilirse ülser büyüyüp COĞRAFİK ülsere döner!';
+      l4.textContent = '• Tedavi: Topikal Gansiklovir %0.15 jel 5×1 veya Asiklovir %3 pomad 5×1.';
+      l5.textContent = '• Sık nükseden olgularda 1 yıl oral Asiklovir profilaksisi verilir.';
+      l6.textContent = '• Epitelyal evrede topikal steroid KESİNLİKLE YASAKTIR!';
+    } else if (type === 'fungal') {
+      t.textContent = 'Filamentöz Fungal Keratit (Aspergillus / Fusarium)';
+      l1.textContent = '• Organik/bitkisel travma sonrası sinsi başlangıçlı keratittir.';
+      l2.textContent = '• Gri infiltrat çevresinde tüysü uzantılar ve satellit (uydu) odaklar.';
+      l3.textContent = '• Tanı: Sabouraud dekstroz agar kültürü ve KOH direkt inceleme.';
+      l4.textContent = '• Tedavi: Topikal %5 Natamisin (saat başı) veya %0.15 Amfoterisin B.';
+      l5.textContent = '• Antifungallerin kornea penetrasyonu zayıftır, tedavi haftalar sürer.';
+      l6.textContent = '• Topikal steroid fungal çoğalmayı şiddetle artırır (Kontrendike)!';
+    } else {
+      t.textContent = 'Acanthamoeba Keratiti (Kontakt Lens + Havuz/Su)';
+      l1.textContent = '• Erken evrede epitel düzensizliği ve RADİAL PERİNÖRİT görülür.';
+      l2.textContent = '• Klinik görünümden beklenmeyecek kadar ŞİDDETLİ AĞRI vardır.';
+      l3.textContent = '• İleri evrede klasik parasantral RING (HALKA) İNFİLTRAT gelişir.';
+      l4.textContent = '• Tanı: İn vivo konfokal mikroskopi veya E. coli kaplı besinsiz agar.';
+      l5.textContent = '• Tedavi: Topikal Klorheksidin %0.02 + Propamidin izotiyonat (Brolene).';
+      l6.textContent = '• Dirençli olgularda terapötik keratoplasti (kornea nakli) gerekir.';
+    }
+  }
+</script>
+</body>
+</html>
