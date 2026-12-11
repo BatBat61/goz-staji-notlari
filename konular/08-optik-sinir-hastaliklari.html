@@ -3,251 +3,685 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ders 08 | Prof. Dr. İnci Güngör</title>
-<style>
+<title>Optik Nöropatiler (Optik Sinir Hastalıkları) | Prof. Dr. İnci Güngör</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=nHdNKKqoGYy5ietKP7ahL585gfsdMBgkq-FG1chRQxgdi37YQGBHktV9fg_jwI8kxEJVdEWpYjlm3WetklxpZreNwgq8vR__6tdbSAytwTY-DrxNjbDUkdRd3yQP4acipDzQSpkn0JWU6fZsFKTOZJLblGv7yPZsHm3KmoX0MK9V_QEfiyiijQFLXfvvaZo2mBAqbZiyX6tMJeg94ZimNCdJ0_3V6194Fjun0VtAkXAMKBG9n4B8UP1D6vWMNEo2uSLJbOfo7AEiT_rcJ_l8MEPyguGHYse_eXexmzbSt9iVlnpjds6ftXPq9G02OIaRa6X46ADN8lrk9KyhyStd5n8-c61vKsk3kvNPZSLpXJs" charset="UTF-8"></script><style>
   :root {
-    --primary: #047857; --primary-light: #ecfdf5; --primary-border: #a7f3d0;
-    --blue: #1d4ed8; --blue-light: #eff6ff; --amber: #b45309; --amber-light: #fffbeb;
-    --danger: #b91c1c; --danger-light: #fef2f2; --purple: #6d28d9; --purple-light: #f5f3ff;
-    --teal: #0f766e; --teal-light: #f0fdfa; --text: #1e293b; --muted: #64748b;
-    --border: #e2e8f0; --bg: #f8fafc;
+    --primary: #3730a3;
+    --primary-light: #eef2ff;
+    --primary-border: #c7d2fe;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px; }
-  .container { max-width: 1020px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); border: 1px solid var(--border); overflow: hidden; }
-  header { background: linear-gradient(135deg, #047857 0%, #065f46 100%); color: #fff; padding: 28px 32px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-  .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+    color: #fff;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
   header p { font-size: 14px; opacity: 0.92; }
-  .print-btn { background: #fff; color: var(--primary); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
+  }
+  .print-btn:hover { transform: translateY(-1px); }
   main { padding: 28px 32px; }
-  section { margin-bottom: 32px; }
-  h2 { font-size: 19px; color: var(--primary); border-bottom: 2px solid var(--primary-border); padding-bottom: 8px; margin-bottom: 16px; }
-  p { margin-bottom: 10px; font-size: 14.5px; }
-  ul { padding-left: 20px; margin-bottom: 12px; }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19.5px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 { font-size: 16px; color: #0f172a; margin: 16px 0 8px; }
+  p { margin-bottom: 11px; font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 6px; font-size: 14.5px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
-  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.indigo { background: var(--primary-light); border-color: var(--primary-border); }
   .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card.teal { background: var(--teal-light); border-color: #99f6e4; }
   .card.amber { background: var(--amber-light); border-color: #fde68a; }
   .card.red { background: var(--danger-light); border-color: #fecaca; }
   .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
-  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.8px; }
-  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .indigo .card-title { color: var(--primary); }
+  .blue .card-title { color: var(--blue); }
+  .teal .card-title { color: var(--teal); }
+  .amber .card-title { color: var(--amber); }
+  .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  .callout-trap {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
   th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
   tr:nth-child(even) td { background: #f8fafc; }
-  .diagram-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px; margin: 16px 0; }
-  .diagram-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
   .diagram-title { font-weight: 700; font-size: 15px; color: #0f172a; }
   .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
-  .sim-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; color: #334155; }
+  .sim-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+    transition: all 0.15s;
+  }
   .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  @media print { body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } .print-btn, .btn-group { display: none; } }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* FLASHCARD, QUIZ & PAST EXAM STYLES */
+  .study-section {
+    background: #f8fafc;
+    border-top: 2px solid var(--primary-border);
+    padding: 28px 32px;
+  }
+  .past-exam-section {
+    background: #fffbeb;
+    border-top: 2px solid #fde68a;
+    padding: 26px 32px;
+  }
+  .past-exam-section h2 {
+    color: #b45309 !important;
+    border-bottom-color: #fde68a !important;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 155px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .fc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .fc-card.flipped {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .fc-card.flipped .fc-tag { color: #312e81; }
+  .fc-body { font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.55; }
+  .fc-card.flipped .fc-body { font-weight: 500; color: #1e1b4b; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: right; }
+
+  .quiz-box {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .q-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.8px;
+    cursor: pointer;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: #e2e8f0; }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13.2px;
+    color: #334155;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    .print-btn, .btn-group, .study-section, .past-exam-section { display: none; }
+    .diagram-box { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 <div class="container">
-<header style="background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);">
-  <div>
-    <span class="badge">DERS 08 • NÖRO-OFTALMOLOJİ</span>
-    <h1>Optik Nöropatiler (Optik Sinir Hastalıkları)</h1>
-    <p>Prof. Dr. İnci Güngör Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
-  </div>
-  <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
-</header>
-<main>
-  <section>
-    <h2>1. Optik Sinir Anatomisi, Beslenmesi ve Muayene Yöntemleri</h2>
-    <div class="grid-2">
-      <div class="card blue">
-        <div class="card-title">🧠 Yapısı ve Damarsal Beslenmesi</div>
-        <ul>
-          <li><strong>Yapısı:</strong> Görme yolağının 3. nöronu olan retina <strong>ganglion hücrelerinin aksonlarından</strong> (~1.2 milyon lif) oluşur. Fundusta görülen ilk kısmına <em>papilla (optik disk)</em> denir.</li>
-          <li><strong>4 Bölümü:</strong> İntraoküler (1 mm), İntraorbital (25 mm), Kanaliküler ve İntrakraniyal (10 mm) → Kiazmaya kadar uzanır.</li>
-          <li><strong>Damarsal Beslenme:</strong> Ana kaynak <em>a. oftalmica</em>'dır. Optik disk başı esas olarak <strong>Zinn-Haller halkasını</strong> oluşturan 4–8 adet <strong>kısa posterior siliyer arter</strong>, koroidal damarlar ve pial pleksus tarafından beslenir. <em>(Santral retinal arter diskin 10 mm arkasından sinire girer, optik sinir başının beslenmesine doğrudan katkıda bulunmaz!)</em></li>
-        </ul>
-      </div>
-      <div class="card teal">
-        <div class="card-title">🔦 Muayene Yöntemleri &amp; RAPD (Marcus Gunn)</div>
-        <ul>
-          <li><strong>Görme Keskinliği (Snellen, ETDRS) &amp; Renkli Görme (Ishihara):</strong> Maküler (papillomaküler demet — koni) liflerinin fonksiyonunu yansıtır. Optik nöropatide renkli görme (özellikle kırmızı desatürasyonu) erken bozulur.</li>
-          <li><strong>Görme Alanı (Humphrey):</strong> Hem maküler hem periferik lifleri test eder ve lezyon lokalizasyonu sağlar.</li>
-          <li><strong>RAPD (Sallanan Fener / Swinging Flashlight Testi):</strong> Tek taraflı veya asimetrik afferent optik sinir hasarında pozitiftir; ışık sağlam gözden hasta göze kaydırıldığında hasta pupilla daralmak yerine <strong>paradoksal olarak genişler</strong>.</li>
-          <li><strong>VEP &amp; Görüntüleme:</strong> Görsel uyarılmış potansiyellerde (VEP) P100 latansında uzama (demiyelinizasyon), travmada BT, enflamatuar/kompresif lezyonlarda kontrastlı kraniyal/orbital MR kullanılır.</li>
-        </ul>
-      </div>
+  <header>
+    <div>
+      <span class="badge">DERS 08 • NÖRO-OFTALMOLOJİ (GENİŞLETİLMİŞ NOT)</span>
+      <h1>Optik Nöropatiler (Optik Sinir Hastalıkları)</h1>
+      <p>Prof. Dr. İnci Güngör Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
     </div>
+    <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+  </header>
 
-    <div class="diagram-box">
-      <div class="diagram-header">
-        <span class="diagram-title">🔦 İnteraktif Simülasyon: Swinging Flashlight Testi (Sağ Göz Optik Nöropati — Sağ RAPD +)</span>
-        <div class="btn-group">
-          <button class="sim-btn active" onclick="setRAPD('dark', this)">1. Karanlık Ortam</button>
-          <button class="sim-btn" onclick="setRAPD('left', this)">2. Işık Sol (Sağlam) Gözde</button>
-          <button class="sim-btn" onclick="setRAPD('right', this)">3. Işık Sağ (Hasta) Göze Kaydırılınca</button>
+  <main>
+    <!-- 1. OPTİK SİNİR ANATOMİSİ, BESLENMESİ VE MUAYENE YÖNTEMLERİ -->
+    <section>
+      <h2>1. Optik Sinir Anatomisi, Beslenmesi ve Muayene Yöntemleri</h2>
+      <p><strong>Optik Sinir (II. Kranial Sinir):</strong> Gerçek bir periferik sinir değil, embriyolojik olarak diensefalonun bir uzantısı olan <strong>santral sinir sistemi traktusudur</strong>. Bu nedenle lamina kribroza arkasında miyelin kılıfı <strong>oligodendrositler</strong> tarafından yapılır (Schwann hücresi yoktur → Multipl Skleroz tutulumuna açıktır ve kesildiğinde rejenere olamaz), etrafı dura, araknoid ve pia mater meningeal kılıflarıyla sarılıdır ve subaraknoid aralığı beyin BOS mesafesiyle doğrudan bağlantılıdır.</p>
+
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">🧠 Yapısı, 4 Bölümü ve Damarsal Beslenmesi</div>
+          <ul>
+            <li><strong>Yapısı:</strong> Görme yolağının 3. nöronu olan retina <strong>ganglion hücrelerinin aksonlarından</strong> (~1.2 milyon lif) oluşur. Fundusta görülen ve fotoreseptör içermediği için fizyolojik kör noktayı oluşturan ilk kısmına <em>papilla (optik disk — 1.5×1.75 mm)</em> denir.</li>
+            <li><strong>4 Anatomik Bölümü (~50 mm toplam):</strong>
+              <br>1. <em>İntraoküler (1 mm):</em> Ön laminar, laminar (lamina kribroza) ve retrolaminar.
+              <br>2. <em>İntraorbital (25–30 mm):</em> S-şeklinde kıvrımlıdır (göz hareketlerinde gerilmeyi önler).
+              <br>3. <em>Kanaliküler (6–9 mm):</em> Sfenoid küçük kanadındaki optik kanaldan geçer (kafa travmalarında kontüzyona en açık yer!).
+              <br>4. <em>İntrakraniyal (10–16 mm):</em> Optik kiazmaya kadar uzanır.</li>
+            <li><strong>Damarsal Beslenme:</strong> Ana kaynak <em>a. oftalmica</em>'dır. Optik disk başı esas olarak <strong>Zinn-Haller arteriyel halkasını</strong> oluşturan 4–8 adet <strong>kısa posterior siliyer arter</strong>, peripapiller koroidal damarlar ve pial pleksus tarafından beslenir. <em>(Santral retinal arter skleraya girmeden ~10 mm geride sinire girer, optik sinir başının beslenmesine doğrudan katkıda bulunmaz!)</em></li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <div class="card-title">🔦 Muayene Yöntemleri &amp; RAPD (Marcus Gunn Pupillası)</div>
+          <ul>
+            <li><strong>Görme Keskinliği (Snellen, ETDRS) &amp; Renkli Görme (Ishihara / Kırmızı Desatürasyon):</strong> Maküler (papillomaküler demet — koni) liflerinin fonksiyonunu yansıtır. Optik nöropatilerde görme keskinliği henüz fazla düşmeden bile <strong>renkli görme (özellikle kırmızı renk solukluğu / desatürasyonu) ve kontrast duyarlılığı erken bozulur</strong> (kataraktta ise kırmızı algısı korunur!).</li>
+            <li><strong>Görme Alanı (Humphrey Perimetri):</strong> Hem maküler hem periferik lifleri test eder ve lezyonun görme yolundaki lokalizasyonunu belirler.</li>
+            <li><strong>RAPD (Sallanan Fener / Swinging Flashlight Testi):</strong> Tek taraflı veya asimetrik afferent optik sinir hasarının en objektif muayene bulgusudur; ışık sağlam gözden hasta göze kaydırıldığında hasta pupilla daralmak yerine <strong>paradoksal olarak genişler</strong>.</li>
+            <li><strong>VEP &amp; Görüntüleme:</strong> Görsel uyarılmış potansiyellerde (VEP) <strong>P100 latansında uzama</strong> (demiyelinizan hasarın objektif kanıtı — subklinik MS'te bile pozitiftir); travmada BT, enflamatuar/kompresif lezyonlarda yağ baskılamalı kontrastlı orbita/kraniyal MR kullanılır.</li>
+          </ul>
         </div>
       </div>
-      <svg viewBox="0 0 740 195" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-        <!-- Sağ Göz (Hasta) -->
-        <g transform="translate(155,95)">
-          <ellipse cx="0" cy="0" rx="75" ry="42" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
-          <circle cx="0" cy="0" r="34" fill="#60a5fa"/>
-          <circle id="pupR" cx="0" cy="0" r="22" fill="#0f172a"/>
-          <text x="-52" y="-52" font-size="12" font-weight="bold" fill="#b91c1c">SAĞ GÖZ (Lezyonlu)</text>
-          <polygon id="beamR" points="-20,75 20,75 8,25 -8,25" fill="#fde047" opacity="0.75" visibility="hidden"/>
-        </g>
-        <!-- Sol Göz (Sağlam) -->
-        <g transform="translate(365,95)">
-          <ellipse cx="0" cy="0" rx="75" ry="42" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
-          <circle cx="0" cy="0" r="34" fill="#60a5fa"/>
-          <circle id="pupL" cx="0" cy="0" r="22" fill="#0f172a"/>
-          <text x="-52" y="-52" font-size="12" font-weight="bold" fill="#0f766e">SOL GÖZ (Sağlam)</text>
-          <polygon id="beamL" points="-20,75 20,75 8,25 -8,25" fill="#fde047" opacity="0.75" visibility="hidden"/>
-        </g>
-        <!-- Bilgi Kutusu -->
-        <rect x="475" y="20" width="245" height="155" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
-        <text id="rTitle" x="490" y="46" font-size="13.5" font-weight="bold" fill="#3730a3">1. Karanlık Ortam (Bazal)</text>
-        <text id="rL1" x="490" y="70" font-size="11.8" fill="#312e81">• Her iki pupilla eşit ve geniştir</text>
-        <text id="rL2" x="490" y="88" font-size="11.8" fill="#312e81">  (izokorik). Efferent (3. CN)</text>
-        <text id="rL3" x="490" y="106" font-size="11.8" fill="#312e81">  yollar her iki tarafta sağlamdır.</text>
-        <text id="rL4" x="490" y="132" font-size="11.8" font-weight="bold" fill="#4338ca">• Tek taraflı optik sinir hasarı</text>
-        <text id="rL5" x="490" y="149" font-size="11.8" font-weight="bold" fill="#4338ca">  anizokori YAPMAZ!</text>
-      </svg>
-    </div>
-  </section>
 
-  <section>
-    <h2>2. Başlıca Optik Nöropati Tiplerinin Karşılaştırması</h2>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:18%;">Özellik</th>
-          <th style="width:27%;">Enflamatuar (Optik Nörit)</th>
-          <th style="width:28%;">İskemik (AİON / NAİON)</th>
-          <th style="width:27%;">Papilödem (Papil Stazı)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Görme Keskinliği</strong></td>
-          <td>Akut/subakut azalır, düzeyi çok değişken</td>
-          <td>Akut/ani azalır, düzeyi değişken (AİON'da çok ağır)</td>
-          <td>Erken dönemde korunur; geç dönemde tedavi yoksa kalıcı azalır</td>
-        </tr>
-        <tr>
-          <td><strong>Renkli Görme</strong></td>
-          <td>Belirgin bozulur</td>
-          <td>Bozulur (görme çok azsa bakılamaz)</td>
-          <td>Erken normal, geç dönemde bozulabilir</td>
-        </tr>
-        <tr>
-          <td><strong>Görme Alanı</strong></td>
-          <td>En sık <strong>santral / çekosantral skotom</strong></td>
-          <td>Genelde <strong>altitüdinal</strong> (alt veya üst yarı alan kaybı)</td>
-          <td>Kör nokta büyümesi → periferik konsantrik daralma (tünel görme)</td>
-        </tr>
-        <tr>
-          <td><strong>Fundus</strong></td>
-          <td>Olguların 2/3'ünde disk normal (<em>retrobulber</em>); 1/3'ünde papillit (kabarık)</td>
-          <td>Papilla sınırları silik ve kabarık (AİON'da <strong>tebeşir beyazı</strong>, NAİON'da hiperemik)</td>
-          <td><strong>Bilateral</strong> papilla sınırları silik ve kabarık, peripapiller hemorajili</td>
-        </tr>
-        <tr>
-          <td><strong>Pupilla (RAPD)</strong></td>
-          <td><strong>RAPD (+)</strong> (tek taraflıysa)</td>
-          <td><strong>RAPD (+)</strong></td>
-          <td><strong>RAPD beklenmez</strong> (bilateral olduğu için)</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <span class="diagram-title">🔦 İnteraktif Simülasyon: Swinging Flashlight Testi (Sağ Göz Optik Nöropati — Sağ RAPD +)</span>
+          <div class="btn-group">
+            <button class="sim-btn active" onclick="setRAPD('dark', this)">1. Karanlık Ortam</button>
+            <button class="sim-btn" onclick="setRAPD('left', this)">2. Işık Sol (Sağlam) Gözde</button>
+            <button class="sim-btn" onclick="setRAPD('right', this)">3. Işık Sağ (Hasta) Göze Kaydırılınca</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 740 195" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
+          <g transform="translate(155,95)">
+            <ellipse cx="0" cy="0" rx="75" ry="42" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <circle cx="0" cy="0" r="34" fill="#60a5fa"/>
+            <circle id="pupR" cx="0" cy="0" r="22" fill="#0f172a"/>
+            <text x="-52" y="-52" font-size="12" font-weight="bold" fill="#b91c1c">SAĞ GÖZ (Lezyonlu)</text>
+            <polygon id="beamR" points="-20,75 20,75 8,25 -8,25" fill="#fde047" opacity="0.75" visibility="hidden"/>
+          </g>
+          <g transform="translate(365,95)">
+            <ellipse cx="0" cy="0" rx="75" ry="42" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <circle cx="0" cy="0" r="34" fill="#60a5fa"/>
+            <circle id="pupL" cx="0" cy="0" r="22" fill="#0f172a"/>
+            <text x="-52" y="-52" font-size="12" font-weight="bold" fill="#0f766e">SOL GÖZ (Sağlam)</text>
+            <polygon id="beamL" points="-20,75 20,75 8,25 -8,25" fill="#fde047" opacity="0.75" visibility="hidden"/>
+          </g>
+          <rect x="475" y="20" width="245" height="155" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+          <text id="rTitle" x="490" y="46" font-size="13.5" font-weight="bold" fill="#3730a3">1. Karanlık Ortam (Bazal)</text>
+          <text id="rL1" x="490" y="70" font-size="11.8" fill="#312e81">• Her iki pupilla eşit ve geniştir</text>
+          <text id="rL2" x="490" y="88" font-size="11.8" fill="#312e81">  (izokorik). Efferent (3. CN)</text>
+          <text id="rL3" x="490" y="106" font-size="11.8" fill="#312e81">  yollar her iki tarafta sağlamdır.</text>
+          <text id="rL4" x="490" y="132" font-size="11.8" font-weight="bold" fill="#4338ca">• Tek taraflı optik sinir hasarı</text>
+          <text id="rL5" x="490" y="149" font-size="11.8" font-weight="bold" fill="#4338ca">  anizokori YAPMAZ!</text>
+        </svg>
+      </div>
+    </section>
 
-  <section>
-    <h2>3. Klinik Alt Tipler, Sınav İpuçları ve Tedavi</h2>
-    <div class="grid-2">
-      <div class="card blue">
-        <div class="card-title">🔥 A. Enflamatuar Optik Nöropati (Optik Nörit)</div>
-        <ul>
-          <li><strong>Klinik:</strong> 18–45 yaş genç kadınlarda sık; tek taraflı akut görme kaybı + <strong>göz hareketleriyle ağrı</strong> + <strong>Uhthoff belirtisi</strong> (vücut ısısı/sıcak banyo ile semptomların kötüleşmesi).</li>
-          <li><strong>Etyoloji:</strong> İdyopatik veya <strong>Multipl Skleroz (MS)</strong> ilk bulgusu (kraniyal MR'da periventriküler plak varlığı MS gelişimi için en güçlü prediktördür), viral/granülomatöz enfeksiyonlar (Tbc, sifiliz, sarkoidoz).</li>
-          <li><strong>Tedavi (ONTT Kuralı):</strong> 3 gün <strong>IV Metilprednizolon (1 g/gün)</strong> ardından azaltılarak kesilen oral prednizon. <strong>Tek başına düşük doz oral steroid verilmez</strong> (rekürrens riskini artırır!).</li>
-        </ul>
+    <!-- 2. BAŞLICA OPTİK NÖROPATİ TİPLERİNİN KARŞILAŞTIRMASI -->
+    <section>
+      <h2>2. Başlıca Optik Nöropati Tiplerinin Karşılaştırması</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Özellik</th>
+            <th style="width:27%;">Enflamatuar (Optik Nörit)</th>
+            <th style="width:28%;">İskemik (AİON / NAİON)</th>
+            <th style="width:27%;">Papilödem (Papil Stazı)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Görme Keskinliği</strong></td>
+            <td>Akut/subakut (günler içinde) azalır, düzeyi değişken; genellikle 2–3 haftada iyileşmeye başlar</td>
+            <td>Ani/akut (saatler içinde) azalır (AİON'da ışık hissine kadar çok ağır kayıp)</td>
+            <td><strong>Erken dönemde tamdır / korunur</strong>; kronikleşip sekonder optik atrofi gelişirse kalıcı azalır</td>
+          </tr>
+          <tr>
+            <td><strong>Ağrı</strong></td>
+            <td><strong>Göz hareketleriyle artan retrobulber ağrı (%90)</strong></td>
+            <td>NAİON'da genelde <strong>ağrısız</strong>; AİON'da şakak/baş ağrısı ve çene kladikasyosu</td>
+            <td><strong>Göz hareketleriyle ağrı YOKTUR</strong>; KİBAS'a bağlı sabah/eğilmekle artan baş ağrısı</td>
+          </tr>
+          <tr>
+            <td><strong>Renkli Görme</strong></td>
+            <td>Belirgin bozulur (kırmızı desatürasyonu)</td>
+            <td>Bozulur (görme çok azsa değerlendirilemez)</td>
+            <td>Erken dönemde normaldir, geç dönemde bozulabilir</td>
+          </tr>
+          <tr>
+            <td><strong>Görme Alanı</strong></td>
+            <td>En sık <strong>santral / çekosantral skotom</strong></td>
+            <td>Genelde <strong>altitüdinal</strong> (özellikle alt yarı alan kaybı)</td>
+            <td><strong>Fizyolojik kör nokta büyümesi</strong> → geç dönemde periferik konsantrik daralma (tünel görme)</td>
+          </tr>
+          <tr>
+            <td><strong>Fundus</strong></td>
+            <td>Olguların 2/3'ünde disk normal (<em>retrobulber nörit</em>: "ne hasta görür ne doktor görür"); 1/3'ünde <em>papillit</em> (kabarık disk)</td>
+            <td>Papilla sınırları silik ve kabarık (AİON'da <strong>tebeşir beyazı</strong> ödem, NAİON'da sektörel hiperemik ödem)</td>
+            <td><strong>Bilateral (simetrik)</strong> papilla sınırları silik ve kabarık, peripapiller alev şeklinde hemorajiler ve venöz dolgunluk</td>
+          </tr>
+          <tr>
+            <td><strong>Pupilla (RAPD)</strong></td>
+            <td><strong>RAPD (+)</strong> (tek taraflı veya asimetrikse)</td>
+            <td><strong>RAPD (+)</strong></td>
+            <td><strong>RAPD beklenmez</strong> (bilateral simetrik olduğu için)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. KLİNİK ALT TİPLER, SINAV İPUÇLARI VE TEDAVİ -->
+    <section>
+      <h2>3. Klinik Alt Tipler, Sınav Tuzakları ve Tedavi Protokolleri</h2>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">🔥 A. Enflamatuar Optik Nöropati (Optik Nörit)</div>
+          <ul>
+            <li><strong>Klinik Profil:</strong> 18–45 yaş genç kadınlarda sık; tek taraflı subakut görme kaybı + <strong>göz hareketleriyle ağrı</strong> + <strong>Uhthoff belirtisi</strong> (sıcak duş, egzersiz veya ateşle vücut ısısı arttığında sinir iletiminin yavaşlayıp görmenin geçici kötüleşmesi) + <strong>Pulfrich fenomeni</strong> (derinlik algısı bozukluğu).</li>
+            <li><strong>Etyoloji:</strong> İdyopatik veya <strong>Multipl Skleroz (MS)</strong> ilk klinik bulgusu (kraniyal MR'da ≥1 periventriküler beyaz cevher plağı varlığı MS gelişimi için en güçlü prediktördür — 15 yılda %72 risk!), Nöromiyelitis Optika (NMO — Aquaporin-4 antikoru +, ağır bilateral tutulum), viral/granülomatöz enfeksiyonlar (Tbc, sifiliz, sarkoidoz, Lyme).</li>
+            <li><strong>Tedavi (ONTT — Optic Neuritis Treatment Trial Kuralı):</strong> 3 gün <strong>IV Metilprednizolon (1 g/gün)</strong> ardından 11 gün azaltılarak kesilen oral prednizon (görme iyileşmesini hızlandırır). <strong>Tek başına düşük doz oral steroid verilmez</strong> (rekürrens riskini artırdığı için kontrendikedir!).</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <div class="card-title">🩸 B. İskemik Optik Nöropatiler (AİON vs. NAİON)</div>
+          <ul>
+            <li><strong>1. Arteritik İON (AİON — Dev Hücreli / Temporal Arterit):</strong> &gt;50 yaş (özellikle 70–80'ler) kadın. Kısa posterior siliyer arterlerin granülomatöz vasküliti sonucu ani, çok ağır görme kaybı + <strong>çene kladikasyosu</strong> (en spesifik semptom!) + kafa derisi hassasiyeti + ateş/kilo kaybı + polimiyaljia romatika. <strong>Sedimantasyon (80–100 mm/sa) ve CRP çok yüksektir.</strong><br>
+            <em>Oftalmolojik Acil:</em> Diğer gözün günler içinde kör olmasını önlemek için <strong>temporal arter biyopsisi beklenmeden</strong> derhal yüksek doz <strong>IV Metilprednizolon (1 g/gün)</strong> başlanır!</li>
+            <li><strong>2. Non-Arteritik İON (NAİON):</strong> 40–60 yaş; sabah uyandığında fark edilen ani, <strong>ağrısız</strong> görme kaybı ve altitüdinal defekt. DM, HT, hiperkolesterolemi, uyku apnesi, küçük/kalabalık optik disk (<em>disc at risk</em>) ve gece antihipertansif ilaçlara bağlı <strong>nokturnal hipotansiyon</strong> tetiklemesiyle oluşur. Sedim/CRP normaldir; etkinliği kanıtlanmış kesin tedavisi yoktur.</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <div class="card-title">🧠 C. Papilödem ve Psödopapilödem Ayrımı</div>
+          <ul>
+            <li><strong>Papilödem:</strong> Optik sinir meningeal kılıflarla sarılı olduğu için <strong>KİBAS</strong> (intrakraniyal kitle, venöz sinüs trombozu, menenjit, İİH) doğrudan optik sinir başına iletilir, aksoplazmik akım durur ve <strong>bilateral optik disk ödemi</strong> gelişir. Baş ağrısı, bulantı-kusma, 6. CN basısına bağlı diplopi, pulsatil kulak çınlaması ve saniyelik geçici görme kararmaları vardır.</li>
+            <li><strong>İdiyopatik İntrakraniyal Hipertansiyon (İİH / Psödotümör Serebri):</strong> Obez genç kadınlarda (tetrasiklin, A vitamini fazlalığı, steroid kesilmesi tetikleyebilir); MR normal, LP açılış basıncı &gt;25 cmH₂O'dur. Tedavi: Kilo verme, <strong>asetazolamid, topiramat</strong>, tekrarlayan LP veya optik sinir kılıf fenestrasyonu / LP şant.</li>
+            <li><strong>Psödopapilödem (Optik Disk Druseni &amp; Yüksek Hipermetropi):</strong> Disk kabarıktır ama sinir lifi tabakası nettir, damarlar örtülmez, hemoraji yoktur ve <strong>FFA'da boya sızıntısı olmaz</strong> (B-mod USG'de kalsifikasyon/hiperekojen odak görülür).</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <div class="card-title">🧬 D. Herediter, Toksik, Nütrisyonel ve Travmatik</div>
+          <ul>
+            <li><strong>Leber'in Herediter Optik Nöropatisi (LHON):</strong> 15–30 yaş genç erkeklerde anneden <strong>mitokondriyal DNA (mtDNA)</strong> ile geçer; önce bir göz, haftalar/aylar sonra diğer göz tutulur. Akut dönemde disk hiperemik ve peripapiller telenjiektaziktir ama <strong>FFA'da boya sızıntısı olmaz</strong> (psödoödem).</li>
+            <li><strong>Toksik &amp; Nütrisyonel Optik Nöropati:</strong> Bilateral, simetrik, ağrısız santral/çekosantral skotom ve kırmızı-yeşil renk körlüğü yapar. Başlıca nedenler: <strong>Etambutol</strong> (doza bağımlı), <strong>Metanol</strong> (sahte içki — ağır metabolik asidoz + ani körlük → etanol/fomepizol + bikarbonat), izoniazid, amiodaron, kloramfenikol, <strong>B12 vitamini ve folik asit</strong> eksikliği (tütün-alkol ambliyopisi).</li>
+            <li><strong>Travmatik &amp; Kompresif:</strong> Kafa/kaş travmasında optik kanal kırığı/hematom için orbita BT çekilir; tiroid orbitopati ve tümörlerde bası kaldırılır.</li>
+          </ul>
+        </div>
       </div>
-      <div class="card red">
-        <div class="card-title">🩸 B. İskemik Optik Nöropatiler (AİON vs. NAİON)</div>
-        <ul>
-          <li><strong>Arteritik İON (AİON — Dev Hücreli / Temporal Arterit):</strong> &gt;50 yaş (özellikle 70–80'ler) kadın. Ağır ani kayıp + <strong>çene kladikasyosu</strong> + kafa derisi hassasiyeti + polimiyaljia romatika. <strong>Sedim (80–100 mm/sa) ve CRP çok yüksektir.</strong> <strong>Oftalmolojik acildir:</strong> Temporal arter biyopsisi beklenmeden diğer gözü korumak için hemen yüksek doz IV metilprednizolon başlanır!</li>
-          <li><strong>Non-Arteritik İON (NAİON):</strong> 40–60 yaş erkek; ani, <strong>ağrısız</strong> kayıp. DM, HT, uyku apnesi, küçük/sıkışık optik disk (<em>disc at risk</em>) ve <strong>nokturnal hipotansiyon</strong> tetiklemesiyle oluşur. Sedim/CRP normaldir; kesin tedavisi yoktur.</li>
-        </ul>
-      </div>
-      <div class="card amber">
-        <div class="card-title">🧠 C. Papilödem ve Psödopapilödem Ayrımı</div>
-        <ul>
-          <li><strong>Papilödem:</strong> Optik sinir meningeal kılıflarla sarılı olduğu için <strong>KİBAS</strong> bilateral optik disk ödemi yapar. Baş ağrısı, 6. CN basısına bağlı diplopi, kulak çınlaması vardır. <strong>İİH (Psödotümör serebri):</strong> Obez genç kadınlarda; tedavide kilo verme, <strong>asetazolamid, topiramat</strong>, LP veya optik sinir kılıf fenestrasyonu/şant.</li>
-          <li><strong>Psödopapilödem (Optik Disk Druseni):</strong> Disk kabarıktır ama sinir lifi tabakası nettir, hemoraji yoktur ve <strong>FFA'da boya sızıntısı olmaz</strong> (B-mod USG'de kalsifikasyon/hiperekojen odak).</li>
-        </ul>
-      </div>
-      <div class="card purple">
-        <div class="card-title">🧬 D. Herediter, Toksik, Nütrisyonel ve Travmatik</div>
-        <ul>
-          <li><strong>Leber'in Herediter Optik Nöropatisi (LHON):</strong> 15–30 yaş genç erkeklerde anneden <strong>mitokondriyal DNA</strong> ile geçer; önce bir göz, haftalar/aylar sonra diğer göz tutulur. Disk hiperemik/telenjiektaziktir ama <strong>FFA'da boya sızıntısı olmaz</strong>.</li>
-          <li><strong>Toksik &amp; Nütrisyonel:</strong> <strong>Etambutol</strong> (doza bağımlı kırmızı-yeşil renk körlüğü ve santral/çekosantral skotom), <strong>Metanol</strong> (metabolik asidoz + körlük → fomepizol/etanol), izoniazid, amiodaron, <strong>B12 ve folik asit</strong> eksikliği.</li>
-          <li><strong>Travmatik &amp; Kompresif:</strong> Kafa travmasında orbita BT şarttır; tiroid orbitopati ve kitlelerde bası kaldırılır.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
+
+  <!-- KONU SONU PEKİŞTİRME: FLASHCARD + TEST -->
+  <div class="study-section">
+    <h2>🧠 Konu Sonu Aktif Tekrar: Flashcard Kartları (Tıkla &amp; Çevir)</h2>
+    <p style="font-size:13.5px; color:#475569;">Kartların üzerine tıklayarak cevabı ve klinik gerekçeyi görebilirsin.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+
+    <h2 style="margin-top:32px;">📝 Konu Sonu Mini Test (5 Soru)</h2>
+    <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
+    <div class="quiz-box" id="quizContainer"></div>
+  </div>
+
+  <!-- ÇIKMIŞ SINAV SORULARI -->
+  <div class="past-exam-section">
+    <h2>🏛️ Çıkmış Sınav Soruları (Teorik)</h2>
+    <p style="font-size:13.5px; color:#78350f;">Bu konudan önceki dönem sınavlarında çıkmış teorik sorular (doğru şıkkı işaretleyerek kontrol et):</p>
+    <div class="quiz-box" id="pastQuizContainer"></div>
+  </div>
 </div>
+
 <script>
-function setRAPD(state, btn) {
-  document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const pR = document.getElementById('pupR');
-  const pL = document.getElementById('pupL');
-  const bR = document.getElementById('beamR');
-  const bL = document.getElementById('beamL');
-  const t = document.getElementById('rTitle');
-  const l1 = document.getElementById('rL1');
-  const l2 = document.getElementById('rL2');
-  const l3 = document.getElementById('rL3');
-  const l4 = document.getElementById('rL4');
-  const l5 = document.getElementById('rL5');
+  function setRAPD(state, btn) {
+    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const pR = document.getElementById('pupR');
+    const pL = document.getElementById('pupL');
+    const bR = document.getElementById('beamR');
+    const bL = document.getElementById('beamL');
+    const t = document.getElementById('rTitle');
+    const l1 = document.getElementById('rL1');
+    const l2 = document.getElementById('rL2');
+    const l3 = document.getElementById('rL3');
+    const l4 = document.getElementById('rL4');
+    const l5 = document.getElementById('rL5');
 
-  bR.setAttribute('visibility', 'hidden');
-  bL.setAttribute('visibility', 'hidden');
+    bR.setAttribute('visibility', 'hidden');
+    bL.setAttribute('visibility', 'hidden');
 
-  if (state === 'dark') {
-    pR.setAttribute('r', '22'); pL.setAttribute('r', '22');
-    t.textContent = '1. Karanlık Ortam (Bazal)';
-    l1.textContent = '• Her iki pupilla eşit ve geniştir';
-    l2.textContent = '  (izokorik). Efferent (3. CN)';
-    l3.textContent = '  yollar her iki tarafta sağlamdır.';
-    l4.textContent = '• Tek taraflı optik sinir hasarı';
-    l5.textContent = '  anizokori YAPMAZ!';
-  } else if (state === 'left') {
-    bL.setAttribute('visibility', 'visible');
-    pR.setAttribute('r', '10'); pL.setAttribute('r', '10');
-    t.textContent = '2. Işık Sol (Sağlam) Gözde';
-    l1.textContent = '• Sol optik sinir sağlam olduğu için';
-    l2.textContent = '  beyin sapına güçlü uyarı gider.';
-    l3.textContent = '• Hem sol (direkt) hem sağ (indirekt)';
-    l4.textContent = '  pupilla kuvvetle küçülür (miyozis).';
-    l5.textContent = '• Normal ışık refleksi yanıtı.';
-  } else {
-    bR.setAttribute('visibility', 'visible');
-    pR.setAttribute('r', '19'); pL.setAttribute('r', '19');
-    t.textContent = '3. Işık Sağ (Hasta) Göze Gelince!';
-    l1.textContent = '• Sağ optik sinir hasarlı olduğu için';
-    l2.textContent = '  afferent iletim zayıftır.';
-    l3.textContent = '• Işık sağ göze tutulduğu anda';
-    l4.textContent = '  her iki pupilla daralmak yerine';
-    l5.textContent = '  PARADOKSAL GENİŞLER (RAPD +)!';
+    if (state === 'dark') {
+      pR.setAttribute('r', '22'); pL.setAttribute('r', '22');
+      t.textContent = '1. Karanlık Ortam (Bazal)';
+      l1.textContent = '• Her iki pupilla eşit ve geniştir';
+      l2.textContent = '  (izokorik). Efferent (3. CN)';
+      l3.textContent = '  yollar her iki tarafta sağlamdır.';
+      l4.textContent = '• Tek taraflı optik sinir hasarı';
+      l5.textContent = '  anizokori YAPMAZ!';
+    } else if (state === 'left') {
+      bL.setAttribute('visibility', 'visible');
+      pR.setAttribute('r', '10'); pL.setAttribute('r', '10');
+      t.textContent = '2. Işık Sol (Sağlam) Gözde';
+      l1.textContent = '• Sol optik sinir sağlam olduğu için';
+      l2.textContent = '  beyin sapına güçlü uyarı gider.';
+      l3.textContent = '• Hem sol (direkt) hem sağ (indirekt)';
+      l4.textContent = '  pupilla kuvvetle küçülür (miyozis).';
+      l5.textContent = '• Normal ışık refleksi yanıtı.';
+    } else {
+      bR.setAttribute('visibility', 'visible');
+      pR.setAttribute('r', '19'); pL.setAttribute('r', '19');
+      t.textContent = '3. Işık Sağ (Hasta) Göze Gelince!';
+      l1.textContent = '• Sağ optik sinir hasarlı olduğu için';
+      l2.textContent = '  afferent iletim zayıftır.';
+      l3.textContent = '• Işık sağ göze tutulduğu anda';
+      l4.textContent = '  her iki pupilla daralmak yerine';
+      l5.textContent = '  PARADOKSAL GENİŞLER (RAPD +)!';
+    }
   }
-}
 
+  const FLASHCARDS = [
+    {
+      q: "Tek taraflı optik sinir hasarında neden anizokori (pupilla eşitsizliği) görülmez ve RAPD nasıl saptanır?",
+      a: "Efferent (3. CN) yollar sağlam olduğu için her iki pupilla eşit boyuttadır (izokorik). Swinging flashlight testinde ışık sağlam gözden hasta göze kaydırıldığında afferent uyarı azaldığı için her iki pupilla paradoksal olarak genişler (RAPD +)."
+    },
+    {
+      q: "Optik nöritte görülen Uhthoff belirtisi nedir ve ONTT çalışmasına göre tedavi kuralı nasıldır?",
+      a: "Uhthoff belirtisi, sıcak banyo, egzersiz veya ateşle vücut ısısı arttığında demiyelinize aksonlarda iletimin yavaşlayıp görmenin geçici kötüleşmesidir. Tedavide 3 gün IV yüksek doz Metilprednizolon (1 g/gün) + oral devam verilir; tek başına düşük doz oral steroid nüksü artırdığı için yasaktır!"
+    },
+    {
+      q: "Arteritik (AİON) ve Non-Arteritik (NAİON) iskemik optik nöropatileri ayıran 3 temel klinik özellik nedir?",
+      a: "AİON'da (Dev hücreli arterit) >70 yaş, çene kladikasyosu/baş ağrısı, çok yüksek Sedim/CRP ve tebeşir beyazı disk ödemi vardır (biyopsi beklemeden acil IV steroid!). NAİON'da ise 40–60 yaş, ağrısız sabah görme kaybı, normal Sedim/CRP ve nokturnal hipotansiyon öyküsü bulunur."
+    },
+    {
+      q: "Papilödem ile Psödopapilödemi (Optik disk druseni) birbirinden ayıran en kesin anjiyografi ve USG bulguları nelerdir?",
+      a: "Gerçek papilödemde FFA'da optik diskte belirgin boya sızıntısı (hiperfloresans) ve peripapiller hemorajiler vardır. Psödopapilödemde (optik disk druseni) FFA'da boya sızıntısı YOKTUR ve B-mod USG'de disk başında kalsifiye hiperekojen odak görülür."
+    },
+    {
+      q: "Leber'in Herediter Optik Nöropatisi (LHON) nasıl kalıtılır ve akut dönemde fundusta nasıl bir görünüm verir?",
+      a: "Anneden mitokondriyal DNA (mtDNA) ile geçer (15–30 yaş erkeklerde sık). Akut dönemde disk hiperemik ve peripapiller telenjiektazik görünür (psödoödem) ancak FFA'da boya sızıntısı izlenmez."
+    },
+    {
+      q: "Tüberküloz tedavisinde kullanılan hangi ilaç doza bağımlı optik nöropati yapar ve ilk bozulan fonksiyon nedir?",
+      a: "Etambutol — doza bağımlı retrobulber optik nöropati yapar; ilk olarak renkli görme (özellikle kırmızı-yeşil diskromatopsi) ve santral/çekosantral görme alanı bozulur."
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: "1. Optik sinir anatomisi ve damarsal beslenmesi ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      opts: [
+        "Optik sinir lamina kribroza arkasında oligodendrositler tarafından miyelinize edilir.",
+        "Optik sinir etrafı meningeal kılıflarla sarılı olduğu için KİBAS doğrudan optik sinir başına iletilir.",
+        "Optik disk başının esas arteriyel beslenmesi santral retinal arter tarafından sağlanır.",
+        "Optik sinirin en uzun bölümü S-şeklinde kıvrımlı seyreden intraorbital bölümüdür.",
+        "Optik disk bölgesinde fotoreseptör bulunmadığı için görme alanında fizyolojik kör noktaya karşılık gelir."
+      ],
+      ans: 2,
+      exp: "Optik disk başının beslenmesi esas olarak kısa posterior siliyer arterlerin oluşturduğu Zinn-Haller arteriyel halkası ve koroidal damarlar tarafından sağlanır. Santral retinal arter diskin ~10 mm arkasından sinire girer ve doğrudan diski beslemez."
+    },
+    {
+      stem: "2. 29 yaşında kadın hasta 3 gündür sağ gözünde bulanık görme, renkleri (özellikle kırmızıyı) soluk görme ve sağ gözünü sağa-sola hareket ettirirken göz arkasında ağrı şikayetiyle başvuruyor. Muayenede sağda RAPD (+), fundus muayenesinde ise her iki optik disk normal bulunuyor. En olası tanı ve bu hastada Multipl Skleroz (MS) gelişme riskini en iyi öngören tetkik hangisidir?",
+      opts: [
+        "Papilödem — Lumbosakral grafi",
+        "Retrobulber optik nörit — Kontrastlı kraniyal MR'da periventriküler plak varlığı",
+        "Non-arteritik iskemik optik nöropati — Karotis Doppler USG",
+        "Leber herediter optik nöropatisi — Mitokondriyal DNA analizi",
+        "Optik disk druseni — B-mod oküler USG"
+      ],
+      ans: 1,
+      exp: "Genç kadında tek taraflı subakut görme kaybı, göz hareketleriyle ağrı, RAPD (+) ve normal fundus görünümü ('ne hasta görür ne doktor görür') Retrobulber Optik Nörit için klasiktir. Kraniyal MR'da beyaz cevher plaklarının varlığı MS gelişimi için en güçlü prediktördür."
+    },
+    {
+      stem: "3. 76 yaşında kadın hasta sabah sağ gözünde ani başlayan tam görme kaybı ile acil servise getiriliyor. Sorgulamada son 3 haftadır şakak bölgesinde şiddetli baş ağrısı, saçını tararken kafa derisinde hassasiyet ve yemek çiğnerken çenesinde yorulma/ağrı (çene kladikasyosu) tariflediği öğreniliyor. Laboratuvarda ESH: 96 mm/saat ve CRP belirgin yüksek saptanıyor. Bu hastada en acil yaklaşım ne olmalıdır?",
+      opts: [
+        "1 hafta sonra temporal arter biyopsisi yapılmasını bekleyip sonucuna göre tedavi başlamak",
+        "Biyopsi sonucunu beklemeden derhal yüksek doz intravenöz Metilprednizolon (1 g/gün) başlamak",
+        "Yalnızca düşük doz oral aspirin başlayıp 1 ay sonra kontrol önermek",
+        "Acil katarakt ameliyatı planlamak",
+        "Topikal pilokarpin damla ile GİB'i düşürmek"
+      ],
+      ans: 1,
+      exp: "Tablo Dev Hücreli (Temporal) Arterite bağlı Arteritik Anterior İskemik Optik Nöropatidir (AİON). Tedavi edilmezse günler içinde diğer göz de kalıcı kör olur; bu nedenle biyopsi beklenmeden hemen yüksek doz IV metilprednizolon başlanmalıdır (biyopsi ilk 1–2 hafta içinde sonucu bozulmadan yapılabilir)."
+    },
+    {
+      stem: "4. 28 yaşında obez kadın hasta son 2 aydır sabahları artan baş ağrısı, eğilince gözlerinde saniyelik kararmalar ve kulak çınlaması şikayetleriyle başvuruyor. Görme keskinliği her iki gözde 1.0, fundus muayenesinde bilateral belirgin optik disk ödemi ve Humphrey perimetride fizyolojik kör nokta genişlemesi saptanıyor. Beyin MR'ı normal olan ve lomber ponksiyonda BOS açılış basıncı 34 cmH2O ölçülen bu hastada ilk basamak medikal tedavide en sık kullanılan ajan aşağıdakilerden hangisidir?",
+      opts: [
+        "Asetazolamid (Karbonik anhidraz inhibitörü)",
+        "Topikal latanoprost",
+        "Atropin sülfat",
+        "Etambutol",
+        "Mannitol göz damlası"
+      ],
+      ans: 0,
+      exp: "İdiyopatik İntrakraniyal Hipertansiyonda (Psödotümör serebri) kilo vermeye ek olarak koroid pleksustan BOS yapımını azaltan oral Asetazolamid (veya topiramat) ilk basamak medikal tedavidir."
+    },
+    {
+      stem: "5. Aşağıdakilerden hangisi gerçek papilödem ile optik disk drusenine bağlı psödopapilödemin ayrımında kullanılan en güvenilir bulgulardan biridir?",
+      opts: [
+        "Psödopapilödemde fundus floresein anjiyografide (FFA) optik diskten boya sızıntısı olmaması",
+        "Gerçek papilödemin her zaman tek taraflı olması",
+        "Psödopapilödemde şiddetli göz hareketi ağrısı bulunması",
+        "Gerçek papilödemde B-mod USG'de diskte kalsifikasyon görülmesi",
+        "Psödopapilödemde RAPD'nin her zaman pozitif olması"
+      ],
+      ans: 0,
+      exp: "Optik disk druseni (psödopapilödem) konjenital kalsifiye hyalen cisimciklere bağlı disk kabarıklığıdır; gerçek ödem olmadığı için FFA'da boya sızıntısı izlenmez ve otofloresansta parlama gösterir."
+    }
+  ];
+
+  const PAST_QUIZ = [
+    {
+      stem: "Çıkmış Soru 1: Aşağıdaki hastalık-bulgu eşleştirmelerinden hangisi yanlıştır?",
+      opts: [
+        "Papil ödem-ani görme kaybı",
+        "Optik nörit-retrobulber ağrı",
+        "Optik nörit-genelde tek taraflı tutulum",
+        "Papil ödem-başağrısı",
+        "Papil ödem-genelde bilateral simetrik tutulum"
+      ],
+      ans: 0,
+      exp: "Papilödemde (KİBAS'a bağlı optik disk ödemi) baş ağrısı ve bilateral simetrik disk ödemi görülür ancak merkezi görme keskinliği erken dönemde korunur (ani görme kaybı yapmaz; kronikleşirse sekonder optik atrofi ile görme kaybı gelişir). Ani/subakut görme kaybı ve retrobulber ağrı optik nöritin özelliğidir."
+    },
+    {
+      stem: "Çıkmış Soru 2: Optik nörit ve papilödem karşılaştırıldığında aşağıdakilerden hangisi doğru bir tanımlama değildir?",
+      opts: [
+        "Papilödemde göz arkasında, göz hareketleri ile olan ağrı tipiktir.",
+        "Papilödemde fundus bulguları genelde çift taraflıdır.",
+        "Optik nöritte görme alanı defekti çoğu kez santral skotom şeklindedir.",
+        "Optik nöritin başlangıcında akut görme kaybı olur.",
+        "Papilödemde merkezi görme uzun süre korunur ancak periferik görme alanı kaybı olabilir."
+      ],
+      ans: 0,
+      exp: "Göz arkasında, ekstraoküler kas hareketleriyle artan ağrı papilödemin değil, enflamatuar OPTİK NÖRİTİN tipik bulgusudur (superior/medial rektus kılıflarının optik sinir kılıfıyla komşuluğu nedeniyle)."
+    }
+  ];
+
+  const fcCont = document.getElementById('fcContainer');
+  FLASHCARDS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'fc-card';
+    card.dataset.flipped = '0';
+    card.innerHTML = `
+      <div>
+        <div class="fc-tag">KART ${idx + 1} • SORU</div>
+        <div class="fc-body">${item.q}</div>
+      </div>
+      <div class="fc-hint">Cevabı görmek için tıkla ↻</div>
+    `;
+    card.onclick = () => {
+      const isFlipped = card.dataset.flipped === '1';
+      if (!isFlipped) {
+        card.dataset.flipped = '1';
+        card.classList.add('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • CEVAP`;
+        card.querySelector('.fc-body').textContent = item.a;
+        card.querySelector('.fc-hint').textContent = 'Soruya dönmek için tıkla ↺';
+      } else {
+        card.dataset.flipped = '0';
+        card.classList.remove('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • SORU`;
+        card.querySelector('.fc-body').textContent = item.q;
+        card.querySelector('.fc-hint').textContent = 'Cevabı görmek için tıkla ↻';
+      }
+    };
+    fcCont.appendChild(card);
+  });
+
+  function renderQuizList(items, containerId) {
+    const cont = document.getElementById(containerId);
+    items.forEach((q) => {
+      const box = document.createElement('div');
+      box.className = 'q-item';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      box.innerHTML = `
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-opts">
+          ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+        </div>
+        <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+      `;
+      const btns = box.querySelectorAll('.q-opt');
+      const exp = box.querySelector('.q-exp');
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          const chosen = parseInt(btn.dataset.idx, 10);
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === chosen) b.classList.add('wrong');
+          });
+          exp.classList.add('show');
+        };
+      });
+      cont.appendChild(box);
+    });
+  }
+
+  renderQuizList(QUIZ, 'quizContainer');
+  renderQuizList(PAST_QUIZ, 'pastQuizContainer');
 </script>
 </body>
 </html>

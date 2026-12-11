@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Glokom-1: Tanım, Patofizyoloji ve Muayene Yöntemleri | Prof. Dr. Nurşen Arıtürk</title>
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=htUkTBODbFnrS0C7sGTHzxuyM_2thdjCWn14SQHiHMYLdSsv5wScyOTJfhKWzC0WZ1RIYCUw6LXhO5o6DFAQ3IMJjccVu8eQZh8vxKnn2wUA8lWurRMPFQuKZFbXHxVIsmrwwhmSWGdIWN2QSEfAmVuqqHG2lGagce5JPPeiIa6-wB-4C-_Mg_cvWNapH3JQSLVSQ9qSNfWoKoc6Cz7AqdnxUTpC2z81hfx6xD3L5xJhpP_InDDBHkOp4sDJSOdhidvgbOxcobMWA24Z7vL8fJn6gAQY3_midYmzMWnqJY1_XtHCMbK3pnUNPotO8g470yxC3JALz_tHi-6A--lovg" charset="UTF-8"></script><style>
   :root {
     --primary: #0f766e;
     --primary-light: #f0fdfa;
@@ -267,6 +267,17 @@
     .print-btn, .btn-group, .study-section { display: none; }
     .diagram-box { break-inside: avoid; }
   }
+
+  .past-exam-section {
+    background: #fffbeb;
+    border-top: 2px solid #fde68a;
+    padding: 26px 32px;
+  }
+  .past-exam-section h2 {
+    color: #b45309 !important;
+    border-bottom-color: #fde68a !important;
+  }
+
 </style>
 </head>
 <body>
@@ -540,6 +551,13 @@
     <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
     <div class="quiz-box" id="quizContainer"></div>
   </div>
+
+  <!-- ÇIKMIŞ SINAV SORULARI -->
+  <div class="past-exam-section">
+    <h2>🏛️ Çıkmış Sınav Soruları (Teorik)</h2>
+    <p style="font-size:13.5px; color:#78350f;">Bu konudan önceki dönem sınavlarında çıkmış teorik sorular (doğru şıkkı işaretleyerek kontrol et):</p>
+    <div class="quiz-box" id="pastQuizContainer"></div>
+  </div>
 </div>
 
 <script>
@@ -749,6 +767,75 @@
     });
     qCont.appendChild(box);
   });
+
+  const PAST_QUIZ = [
+  {
+    "stem": "Çıkmış Soru 1: Glokomun en yaygın tipi açık açılı glokomdur. \"Açık açılı\" ne anlama gelir?",
+    "opts": [
+      "Gözde hümör aközün dışa çıkış bölgesidir.",
+      "Gözde görüntüleri odaklayan bölgedir.",
+      "Gözde çevresel görüşü kontrol eden bölgedir.",
+      "İris-lens-siliyer cisim arasındaki bölgedir.",
+      "Yukarıdakilerin hiçbiri"
+    ],
+    "ans": 0,
+    "exp": "İridokorneal açı (kornea ile iris arasındaki açı), hümör aközün trabeküler ağ ve Schlemm kanalı üzerinden gözü terk ettiği dışa çıkış bölgesidir; açık açılı glokomda bu bölge anatomik olarak açıktır."
+  },
+  {
+    "stem": "Çıkmış Soru 2: Glokomun verdiği hasarı nasıl azaltabilirsiniz?",
+    "opts": [
+      "Hepsi",
+      "Düzenli olarak göz kontrolleri",
+      "Glokom ilaçlarını düzenli kullanarak",
+      "Aile üyelerinizin glokom açısından kontrol edilmesini sağlayarak",
+      "Düzenli egzersiz, sağlıklı beslenme, sistemik hastalıkların iyi kontrolü"
+    ],
+    "ans": 0,
+    "exp": "Glokom kronik ve sinsi ilerleyen bir optik nöropatidir; düzenli muayene, damlaların aksatılmadan kullanılması, aile taraması ve vasküler risk faktörlerinin kontrolü ilerlemeyi yavaşlatır."
+  },
+  {
+    "stem": "Çıkmış Soru 3: Glokom nasıl tespit edilir?",
+    "opts": [
+      "Hepsi",
+      "Görme alanı testi",
+      "Göz içi basıncı ölçümü",
+      "Pakimetri testi",
+      "Genişletilmiş göz muayenesi"
+    ],
+    "ans": 0,
+    "exp": "Glokom tanısı tek bir testle konmaz; tonometri (GİB), pakimetri (kornea kalınlığı), genişletilmiş optik disk muayenesi ve görme alanı testi (perimetri) birlikte değerlendirilir."
+  }
+];
+  const pqCont = document.getElementById('pastQuizContainer');
+  if (pqCont) {
+    PAST_QUIZ.forEach((q) => {
+      const box = document.createElement('div');
+      box.className = 'q-item';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      box.innerHTML = `
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-opts">
+          ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+        </div>
+        <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+      `;
+      const btns = box.querySelectorAll('.q-opt');
+      const exp = box.querySelector('.q-exp');
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          const chosen = parseInt(btn.dataset.idx, 10);
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === chosen) b.classList.add('wrong');
+          });
+          exp.classList.add('show');
+        };
+      });
+      pqCont.appendChild(box);
+    });
+  }
+
 </script>
 </body>
 </html>

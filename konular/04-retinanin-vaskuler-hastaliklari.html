@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Retinanın Vasküler Hastalıkları | Prof. Dr. Yüksel Süllü</title>
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=EE9yX0IDyUh1V839RXql_82Ud3koLJ7VV3pUtgCfD34nm2tdd0dTOSB-_GUMb-yt5O35OpvJWKQufg02KY6qW3X5C_sxpUOZ0r4xkrXjpkRSS7Zrnhmeibj_tv4Zt271RI37c9T_Qa5KVhZSWm3PSHsSgT0xCZ1cnMXbvwvX_vGulLwvxFvXaSsTJZtSRfsKBaNtPd2Jn6y-yF_C5UCiGRQox7VxIF6J7StA6fYLz_fw17r0YA-GQdH-EELM3Ll0z3KM844t-YOlQIhL2LDH7foYZYBqQD09StFFzrirvlXiWXIdoNsZejCr7ofeo8TpQSFQJFqWDH0JsCrr0pC1tvfiaZ5YYuZbaxfttz7MwOA" charset="UTF-8"></script><style>
   :root {
     --primary: #be123c;
     --primary-light: #fff1f2;
@@ -15,6 +15,8 @@
     --teal-light: #f0fdfa;
     --amber: #b45309;
     --amber-light: #fffbeb;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -25,11 +27,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.68;
     padding: 24px;
   }
   .container {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
@@ -54,6 +56,7 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.4px;
     margin-bottom: 8px;
   }
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
@@ -67,20 +70,27 @@
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
   }
+  .print-btn:hover { transform: translateY(-1px); }
   main { padding: 28px 32px; }
-  section { margin-bottom: 32px; }
+  section { margin-bottom: 34px; }
   h2 {
-    font-size: 19px;
+    font-size: 19.5px;
     color: var(--primary);
     border-bottom: 2px solid var(--primary-border);
     padding-bottom: 8px;
     margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  p { margin-bottom: 10px; font-size: 14.5px; }
-  ul { padding-left: 20px; margin-bottom: 12px; }
+  h3 { font-size: 16px; color: #0f172a; margin: 16px 0 8px; }
+  p { margin-bottom: 11px; font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 6px; font-size: 14.5px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .card {
     background: #fff;
     border: 1px solid var(--border);
@@ -91,11 +101,24 @@
   .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
   .card.teal { background: var(--teal-light); border-color: #99f6e4; }
   .card.amber { background: var(--amber-light); border-color: #fde68a; }
-  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .rose .card-title { color: var(--primary); }
   .blue .card-title { color: var(--blue); }
   .teal .card-title { color: var(--teal); }
   .amber .card-title { color: var(--amber); }
+  .purple .card-title { color: var(--purple); }
+  .callout-trap {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -136,13 +159,107 @@
     font-weight: 600;
     cursor: pointer;
     color: #334155;
+    transition: all 0.15s;
   }
   .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* FLASHCARD, QUIZ & PAST EXAM STYLES */
+  .study-section {
+    background: #f8fafc;
+    border-top: 2px solid var(--primary-border);
+    padding: 28px 32px;
+  }
+  .past-exam-section {
+    background: #fffbeb;
+    border-top: 2px solid #fde68a;
+    padding: 26px 32px;
+  }
+  .past-exam-section h2 {
+    color: #b45309 !important;
+    border-bottom-color: #fde68a !important;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 155px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .fc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .fc-card.flipped {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .fc-card.flipped .fc-tag { color: #9f1239; }
+  .fc-body { font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.55; }
+  .fc-card.flipped .fc-body { font-weight: 500; color: #881337; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: right; }
+
+  .quiz-box {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .q-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.8px;
+    cursor: pointer;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: #e2e8f0; }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13.2px;
+    color: #334155;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
   @media print {
     body { background: #fff; padding: 0; }
     .container { box-shadow: none; border: none; }
-    .print-btn, .btn-group { display: none; }
+    .print-btn, .btn-group, .study-section, .past-exam-section { display: none; }
+    .diagram-box { break-inside: avoid; }
   }
 </style>
 </head>
@@ -150,7 +267,7 @@
 <div class="container">
   <header>
     <div>
-      <span class="badge">DERS 04 • RETİNA VASKÜLER HASTALIKLARI</span>
+      <span class="badge">DERS 04 • RETİNA VASKÜLER HASTALIKLARI (GENİŞLETİLMİŞ NOT)</span>
       <h1>Retinanın Vasküler Hastalıkları</h1>
       <p>Prof. Dr. Yüksel Süllü Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
     </div>
@@ -160,22 +277,24 @@
   <main>
     <!-- 1. RETİNA DAMAR ANATOMİSİ -->
     <section>
-      <h2>1. Retina Damar Anatomisi ve Kan-Retina Bariyeri</h2>
+      <h2>1. Retina Damar Anatomisi ve Kan-Retina Bariyerleri</h2>
+      <p>Retina vücutta birim ağırlık başına oksijen tüketimi en yüksek olan dokudur ve iki ayrı vasküler sistem tarafından beslenir. Retinal arteriyoller anatomik ve fonksiyonel olarak <strong>end-arter (uç arter)</strong> niteliğindedir; aralarında kollateral bulunmadığı için tıkanıklıklarında ilgili retina alanında tam iskemi ve enfarktüs gelişir.</p>
       <div class="grid-2">
         <div class="card blue">
-          <div class="card-title">🩸 Çift Dolaşım Sistemi</div>
+          <div class="card-title">🩸 Çift Dolaşım Sistemi ve Foveal Avasküler Zon</div>
           <ul>
-            <li><strong>İç Retina Tabakaları (İç Nükleer → Sinir Lifi):</strong> Oftalmik arterin dalı olan <strong>Santral Retinal Arter (SRA)</strong> tarafından beslenir (skleraya girmeden 1 cm önce optik sinire girer, 4 ana dala ayrılır).</li>
-            <li><strong>Dış Retina Tabakaları (Fotoreseptörler + RPE):</strong> Damarsızdır; <strong>Koryokapillaris</strong> tabakasından difüzyonla beslenir.</li>
-            <li><strong>Fovea (1 disk çapı = ~1.5 mm):</strong> Tamamen <strong>avaskülerdir</strong> (Foveal Avasküler Zon - FAZ); beslenmesi koroid pleksusundan sağlanır. Görmenin %90'ından ve renkli görmeden (koni) sorumludur.</li>
+            <li><strong>İç Retina Tabakaları (İç Nükleer → Sinir Lifi Tabakası):</strong> Oftalmik arterin ilk dalı olan <strong>Santral Retinal Arter (SRA)</strong> tarafından beslenir. SRA skleraya girmeden ~10–12 mm geride optik sinire girer, optik diskte üst/alt ve nazal/temporal olmak üzere 4 ana dala ayrılır.</li>
+            <li><strong>Dış Retina Tabakaları (Fotoreseptörler + RPE):</strong> Tamamen damarsızdır; koroidin iç tabakası olan <strong>Koryokapillaris</strong>'ten diffüzyonla beslenir.</li>
+            <li><strong>Fovea (1 disk çapı = ~1.5 mm) &amp; Foveola (0.35 mm):</strong> Merkezindeki ~400–500 µm'lik alan tamamen damarsızdır (<strong>Foveal Avasküler Zon — FAZ</strong>); ışık ışınlarının saçılmadan konilere ulaşmasını sağlar. Beslenmesi tamamen koroid pleksusundan sağlanır.</li>
+            <li><strong>Silioretinal Arter Varyasyonu (~%15–20):</strong> Kısa posterior siliyer arterden köken alıp papillomaküler demeti besler; SRA tıkanıklığında bile santral görmeyi koruyabilir!</li>
           </ul>
         </div>
         <div class="card teal">
-          <div class="card-title">🛡️ Kan-Retina Bariyerleri</div>
+          <div class="card-title">🛡️ Kan-Retina Bariyerleri ve Venöz Drenaj</div>
           <ul>
-            <li><strong>İç Kan-Retina Bariyeri:</strong> Retinal kapiller endotel hücreleri arasındaki <em>tight junction</em>'lar (sıkı bağlantılar) ve perisitler oluşturur (serebral damar analoğu).</li>
-            <li><strong>Dış Kan-Retina Bariyeri:</strong> Retina pigment epiteli (RPE) hücreleri arasındaki sıkı bağlantılar oluşturur.</li>
-            <li><strong>Venöz Drenaj:</strong> Santral retinal ven → Süperior/İnferior oftalmik ven → Kavernöz sinüs.</li>
+            <li><strong>İç Kan-Retina Bariyeri:</strong> Retinal kapiller endotel hücreleri arasındaki <em>zonula occludens (tight junction)</em> bağlantıları, bazal membran ve çevresindeki destek hücreleri olan <strong>perisitler</strong> oluşturur (kan-beyin bariyeri analoğu). Endotel/perisit oranı 1:1'dir.</li>
+            <li><strong>Dış Kan-Retina Bariyeri:</strong> Tek katlı küboidal <strong>Retina Pigment Epiteli (RPE)</strong> hücreleri arasındaki sıkı bağlantılar oluşturur; koroidden retinaya kontrolsüz sıvı geçişini engeller.</li>
+            <li><strong>Venöz Drenaj:</strong> Retinal venüller arteriyollerle ortak adventisyal kılıf paylaşır (<strong>A/V çaprazlaşma noktaları</strong> — ven dal tıkanıklıklarının geliştiği kritik yer!) → Santral retinal ven → Süperior/İnferior oftalmik ven → <strong>Kavernöz sinüs</strong>.</li>
           </ul>
         </div>
       </div>
@@ -184,7 +303,7 @@
     <!-- 2. HİPERTANSİF VE ARTERİOLOSKLEROTİK RETİNOPATİ -->
     <section>
       <h2>2. Hipertansif ve Arteriolosklerotik Retinopati Sınıflaması</h2>
-      <p>Sistemik arteriyel hipertansiyon (&gt;130/85 mmHg) akut vazospazm bulguları (<strong>Hipertansif Retinopati</strong>) ve kronik damar duvarı kalınlaşması bulguları (<strong>Arteriolosklerotik Retinopati</strong>) oluşturur:</p>
+      <p>Sistemik arteriyel hipertansiyon (&gt;130/85 mmHg) genç ve esnek damarlarda akut vazospazm ve kan-retina bariyeri yıkımı bulguları (<strong>Hipertansif Retinopati</strong>), uzun süreli kronik hipertansiyonda ise damar duvarı kalınlaşması ve hyalinizasyon bulguları (<strong>Arteriolosklerotik Retinopati</strong> — Scheie sınıflaması) oluşturur:</p>
       <table>
         <thead>
           <tr>
@@ -196,28 +315,28 @@
         <tbody>
           <tr>
             <td><strong>Evre 0</strong></td>
-            <td>Değişiklik yok (Normal)</td>
-            <td>Normal arteriyol reflesi</td>
+            <td>Fundus bulgusu yok (Normal)</td>
+            <td>Normal arteriyol ışık reflesi</td>
           </tr>
           <tr>
             <td><strong>Evre 1</strong></td>
-            <td><strong>Genel (jeneralize) arteriyel daralma</strong></td>
-            <td>Arteriyol ışık reflesinde hafif genişleme</td>
+            <td><strong>Genel (jeneralize) arteriyel daralma</strong> (normalde arter/ven çap oranı 2/3 iken 1/2 ve altına iner)</td>
+            <td>Arteriyol duvar kalınlaşmasına bağlı ışık reflesinde hafif genişleme</td>
           </tr>
           <tr>
             <td><strong>Evre 2</strong></td>
-            <td>Genel + <strong>fokal arteriyel daralma</strong></td>
-            <td><strong>Gunn ve Salus belirtileri</strong> (A/V çaprazlaşma yerinde arterin vene basısıyla vende çentiklenme/sapma)</td>
+            <td>Genel + <strong>fokal (yerel) arteriyel daralma</strong> (spazm odakları)</td>
+            <td><strong>Gunn ve Salus belirtileri</strong>: Ortak adventisyal kılıf nedeniyle kalınlaşan arteriyolün vene bası yapması sonucu vende çentiklenme (<em>Gunn</em>) ve S-şeklinde sapma (<em>Salus</em>)</td>
           </tr>
           <tr>
             <td><strong>Evre 3</strong></td>
-            <td>Evre 2 + <strong>Retinal kanamalar</strong> (alev şeklinde) ve/veya <strong>eksüdalar</strong> (atılmış pamuk / yumuşak eksüda = sinir lifi enfarktı)</td>
-            <td><strong>"Bakır tel" (Copper-wire)</strong> görünümünde arteriyoller + belirgin A/V çaprazlaşma belirtileri</td>
+            <td>Evre 2 + <strong>Retinal kanamalar</strong> (sinir lifi tabakasında <em>alev şeklinde</em> hemorajiler) + <strong>Sert eksüdalar</strong> (makülada <em>maküler yıldız</em>) + <strong>Yumuşak eksüdalar</strong> (atılmış pamuk = sinir lifi enfarktı)</td>
+            <td><strong>"Bakır tel" (Copper-wire)</strong> görünümünde kızıl-kahve parlak reflesi olan arteriyoller + belirgin A/V çaprazlaşma belirtileri</td>
           </tr>
           <tr>
             <td><strong>Evre 4</strong></td>
-            <td>Evre 3 + <strong>Optik disk ödemi</strong> (malign HT acili!) ve eksüdatif retina dekolmanı</td>
-            <td><strong>"Gümüş tel" (Silver-wire)</strong> görünümünde beyaz/ince arteriyoller (lümen tamamen sklerotik)</td>
+            <td>Evre 3 + <strong>Optik disk ödemi (Papilödem — Malign HT acili!)</strong>, Elschnig lekeleri (koroid enfarktları) ve eksüdatif retina dekolmanı (kötü sistemik prognoz!)</td>
+            <td><strong>"Gümüş tel" (Silver-wire)</strong> görünümünde beyaz/ince arteriyoller (lümen tamamen sklerotik ve kan akımı seçilemez)</td>
           </tr>
         </tbody>
       </table>
@@ -228,19 +347,21 @@
       <h2>3. Diyabetik Retinopati (DR): Patogenez, Evreler ve Tedavi</h2>
       <div class="grid-2">
         <div class="card amber">
-          <div class="card-title">📅 Tarama Zamanı ve Epidemiyoloji</div>
+          <div class="card-title">📅 Epidemiyoloji, Risk Faktörleri ve Tarama Takvimi</div>
           <ul>
             <li>20–64 yaş arası çalışan nüfusta <strong>en sık körlük nedeni</strong> ve en sık retinal vasküler hastalıktır.</li>
-            <li><strong>Tip 1 DM:</strong> Tanıdan <strong>5 yıl sonra</strong> ilk göz dibi taraması yapılır.</li>
-            <li><strong>Tip 2 DM:</strong> Tanı anında gecikmiş olabileceği için <strong>tanıdan hemen sonra</strong> taranır (15 yıl sonunda DR prevalansı %75'e ulaşır).</li>
+            <li><strong>En Güçlü Bağımsız Risk Faktörü:</strong> <strong>Diyabetin süresidir!</strong> (15 yıl sonunda DR prevalansı ~%75–80'e ulaşır). Diğer riskler: Kötü glisemik kontrol (yüksek HbA1c), hipertansiyon, nefropati, dislipidemi, gebelik (DR'yi hızla ilerletir!) ve katarakt cerrahisi.</li>
+            <li><strong>Tip 1 DM Tarama:</strong> Tanıdan <strong>5 yıl sonra</strong> ilk göz dibi muayenesi yapılır (puberte öncesi nadirdir).</li>
+            <li><strong>Tip 2 DM Tarama:</strong> Tanı öncesinde yıllarca asemptomatik kalabildiği için <strong>tanı konduğu anda</strong> göz dibi muayenesi yapılır; retinopati yoksa yılda 1 kez takip edilir.</li>
           </ul>
         </div>
         <div class="card rose">
-          <div class="card-title">🧬 Patogenez Zinciri</div>
+          <div class="card-title">🧬 Patogenez Zinciri (Mikroanjiyopati)</div>
           <ul>
-            <li><strong>En Erken Histolojik Bulgu:</strong> Kapiller duvarındaki destek hücreleri olan <strong>perisit kaybı</strong> ve bazal membran kalınlaşması.</li>
-            <li>Endotel hasarı + trombosit agregasyonu → <strong>mikroanevrizmalar</strong> (ilk oftalmoskopik bulgu) ve kapiller sızıntı (ödem + sert lipid eksüdaları).</li>
-            <li>Kapiller tıkanıklık → <strong>retinal iskemi</strong> → yoğun <strong>VEGF</strong> salınımı → kırılgan yeni damar oluşumu (<strong>neovaskülarizasyon</strong>) → vitreus hemorajisi ve traksiyonel dekolman!</li>
+            <li><strong>En Erken Histolojik Bulgu:</strong> Kapiller duvarındaki destek hücreleri olan <strong>perisit kaybı</strong> (sorbitol yolu ve ileri glikasyon son ürünleri — AGE birikimiyle) ve kapiller bazal membran kalınlaşması.</li>
+            <li><strong>İlk Oftalmoskopik Bulgu:</strong> Perisit kaybıyla zayıflayan kapiller duvarın kese şeklinde dışa bombeleşmesiyle oluşan <strong>mikroanevrizmalar</strong> (FFA'da noktasal hiperfloresans).</li>
+            <li><strong>Kan-Retina Bariyeri Yıkımı:</strong> Kapiller sızıntı → intraretinal ödem ve lipoprotein birikimi (<strong>sert eksüdalar</strong> — dış pleksiform tabakada).</li>
+            <li><strong>Kapiller Tıkanıklık &amp; İskemi:</strong> <strong>Yumuşak eksüdalar</strong> (atılmış pamuk — sinir lifi enfarktı) ve yoğun <strong>VEGF</strong> salınımı → kırılgan yeni damar oluşumu (<strong>neovaskülarizasyon</strong>) → vitreus hemorajisi, traksiyonel dekolman ve rubeozis iridis!</li>
           </ul>
         </div>
       </div>
@@ -248,26 +369,26 @@
       <table>
         <thead>
           <tr>
-            <th style="width:24%;">Klinik Sınıf</th>
-            <th style="width:42%;">Fundus ve Görüntüleme (OCT / FFA) Bulguları</th>
+            <th style="width:23%;">Klinik Sınıf</th>
+            <th style="width:43%;">Fundus ve Görüntüleme (OCT / FFA) Bulguları</th>
             <th style="width:34%;">Tedavi Yaklaşımı</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Non-Proliferatif DR (NPDR)</strong></td>
-            <td>Mikroanevrizmalar, intraretinal kanamalar (nokta-leke), <strong>sert eksüdalar</strong> (lipid), <strong>yumuşak eksüdalar</strong> (iskemi), venöz boncuklanma ve <strong>IRMA</strong> (intraretinal mikrovasküler anormallik).</td>
-            <td>Kan şekeri (HbA1c), kan basıncı ve dislipidemi sıkı kontrolü + düzenli takip.</td>
+            <td><strong>1. Non-Proliferatif DR (NPDR)</strong><br><em>(Hafif / Orta / Ağır)</em></td>
+            <td>Mikroanevrizmalar, intraretinal kanamalar (nokta-leke), <strong>sert eksüdalar</strong>, <strong>yumuşak eksüdalar</strong>, venöz boncuklanma (venous beading) ve <strong>IRMA</strong> (intraretinal mikrovasküler anormallik — retina içi şant damarları).<br><em>4-2-1 Kuralı (Ağır NPDR):</em> 4 kadranda yoğun hemoraji, 2 kadranda venöz boncuklanma, 1 kadranda belirgin IRMA.</td>
+            <td>Kan şekeri (HbA1c &lt;%7), kan basıncı ve serum lipidlerinin sıkı kontrolü + evreye göre 3–12 ayda bir yakın takip.</td>
           </tr>
           <tr>
             <td><strong>2. Proliferatif DR (PDR)</strong></td>
-            <td>Optik diskte (<strong>NVD</strong>) veya retinada (<strong>NVE</strong>) <strong>neovaskülarizasyon</strong>. Endoteli fenestralı olduğu için FFA'da yoğun boya sızdırır, kolayca yırtılıp preretinal/vitreus hemorajisi ve fibroglial bantlarla <strong>traksiyonel dekolman</strong> yapar.</td>
-            <td><strong>Panretinal Lazer Fotokoagülasyon (PRP)</strong> (periferik iskemik retinayı yakarak VEGF üretimini durdurur; santral görmeyi korur) + İntravitreal Anti-VEGF / Vitrektomi.</td>
+            <td>Optik diskte (<strong>NVD</strong>) veya disk dışındaki retinada (<strong>NVE</strong>) <strong>neovaskülarizasyon</strong> (veya <strong>iris neovaskülarizasyonu / rubeozis iridis</strong>). Yeni damarların endoteli fenestralı olduğu için FFA'da yoğun boya sızdırır; vitreus çekintisiyle kolayca yırtılıp preretinal/vitreus hemorajisi ve fibroglial bantlarla <strong>traksiyonel retina dekolmanı</strong> yapar.</td>
+            <td><strong>Panretinal Lazer Fotokoagülasyon (PRP)</strong> (maküla ve papillomaküler demet korunarak periferik iskemik retinaya 1500–2000 lazer atışı yapılır; O₂ tüketimi ve VEGF üretimi durdurulur) + İntravitreal Anti-VEGF. Emilmeyen vitreus hemorajisi ve traksiyonel dekolmanda <strong>Pars Plana Vitrektomi (PPV)</strong>.</td>
           </tr>
           <tr>
-            <td><strong>3. Diyabetik Maküler Ödem (DMÖ)</strong></td>
-            <td>Fokal, diffüz veya iskemik makülopati. <strong>OCT (Optik Koherens Tomografi)</strong> maküla kalınlığını ve kistoid boşlukları histolojik kesit gibi gösterir.</td>
-            <td><strong>İntravitreal Anti-VEGF enjeksiyonu</strong> (Ranibizumab, Aflibercept, Bevacizumab — ilk tercih), Fokal/Grid lazer, İntravitreal steroid (Triamsinolon / Deksametazon implant <em>Ozurdex</em>).</td>
+            <td><strong>3. Diyabetik Maküler Ödem (DMÖ)</strong><br><em>(DR'de En Sık Görme Kaybı Nedeni!)</em></td>
+            <td>NPDR veya PDR'nin her evresinde gelişebilir. Fokal, diffüz veya iskemik makülopati. <strong>OCT (Optik Koherens Tomografi)</strong> maküla kalınlığını ve intraretinal kistoid boşlukları mikron düzeyinde gösterir; <strong>FFA</strong> sızıntı odağını ve maküler iskemiyi saptar.</td>
+            <td><strong>İntravitreal Anti-VEGF enjeksiyonu</strong> (Ranibizumab, Aflibercept, Bevacizumab — <strong>günümüzde ilk tercih tedavisi!</strong>), Fokal/Grid lazer fotokoagülasyon ve dirençli olgularda İntravitreal steroid (Triamsinolon / Deksametazon implant <em>Ozurdex</em>).</td>
           </tr>
         </tbody>
       </table>
@@ -285,19 +406,14 @@
           </div>
         </div>
         <svg viewBox="0 0 740 245" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-          <!-- Fundus Zemin -->
           <circle id="fundusBg" cx="170" cy="122" r="105" fill="#fde68a" stroke="#94a3b8" stroke-width="2"/>
-          <!-- Optik Disk -->
           <circle id="optDisc" cx="115" cy="122" r="18" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
           
-          <!-- SRAO Katmanı (Soluk Retina + Japon Bayrağı / Kiraz Kırmızısı Maküla) -->
           <g id="layerCRAO">
-            <!-- İnce arterler -->
             <path d="M 115,112 Q 160,65 245,75" fill="none" stroke="#ef4444" stroke-width="1.2"/>
             <path d="M 115,132 Q 160,180 245,170" fill="none" stroke="#ef4444" stroke-width="1.2"/>
             <path d="M 115,115 Q 85,75 75,60" fill="none" stroke="#ef4444" stroke-width="1"/>
             <path d="M 115,130 Q 85,170 75,185" fill="none" stroke="#ef4444" stroke-width="1"/>
-            <!-- Foveola Kiraz Kırmızısı Leke -->
             <circle cx="195" cy="122" r="11" fill="#dc2626"/>
             <text x="155" y="150" font-size="10.5" font-weight="bold" fill="#991b1b">Kiraz Kırmızısı Leke</text>
             <text x="130" y="205" font-size="10.5" font-weight="bold" fill="#78350f">Soluk/Opak İskemik Retina</text>
@@ -308,20 +424,17 @@
             <text x="325" y="84" font-size="12" fill="#881337">  fibrin-platelet, kalsifik). Öncesinde Amorozis Fugaks olabilir.</text>
             <text x="325" y="104" font-size="12" fill="#881337">• Fundus: Yaygın retinal ödem/solukluk + avasküler foveoladan</text>
             <text x="325" y="120" font-size="12" fill="#881337">  alttaki koroidin yansımasıyla "Japon Bayrağı / Kiraz Kırmızısı Leke".</text>
-            <text x="325" y="142" font-size="12" font-weight="bold" fill="#b91c1c">• İlk 2 Saat Acil Tedavi (GİB'i düşürüp emboliyi distale itmek):</text>
-            <text x="325" y="160" font-size="12" fill="#881337">  Oküler masaj + Ön kamara parasentezi + Oral asetazolamid +</text>
-            <text x="325" y="176" font-size="12" fill="#881337">  %95 O₂ – %5 CO₂ (karbojen) inhalasyonu.</text>
+            <text x="325" y="142" font-size="12" font-weight="bold" fill="#b91c1c">• İlk 90–120 Dk Acil Tedavi (GİB'i düşürüp emboliyi distale itmek):</text>
+            <text x="325" y="160" font-size="12" fill="#881337">  Oküler masaj + Ön kamara parasentezi + IV/Oral asetazolamid +</text>
+            <text x="325" y="176" font-size="12" fill="#881337">  %95 O₂ – %5 CO₂ (karbojen) inhalasyonu + Sublingual nitrat.</text>
             <text x="325" y="198" font-size="11.5" font-weight="bold" fill="#9f1239">• Komplikasyon: Optik atrofi, iris neovaskülarizasyonu (100 gün glokomu).</text>
           </g>
 
-          <!-- SRVO Katmanı (Kan ve Fırtına Manzarası) -->
           <g id="layerCRVO" visibility="hidden">
-            <!-- Kıvrımlı geniş venler -->
             <path d="M 115,110 Q 150,45 190,75 T 255,70" fill="none" stroke="#7f1d1d" stroke-width="4"/>
             <path d="M 115,134 Q 150,195 190,165 T 255,175" fill="none" stroke="#7f1d1d" stroke-width="4"/>
             <path d="M 115,112 Q 80,65 72,55" fill="none" stroke="#7f1d1d" stroke-width="3.5"/>
             <path d="M 115,132 Q 80,180 72,190" fill="none" stroke="#7f1d1d" stroke-width="3.5"/>
-            <!-- Yaygın 4 kadranda kanamalar ve atılmış pamuk -->
             <ellipse cx="165" cy="70" rx="12" ry="5" fill="#dc2626" opacity="0.8"/>
             <ellipse cx="215" cy="95" rx="14" ry="6" fill="#dc2626" opacity="0.8"/>
             <ellipse cx="155" cy="165" rx="13" ry="5" fill="#dc2626" opacity="0.8"/>
@@ -347,6 +460,24 @@
       </div>
     </section>
   </main>
+
+  <!-- KONU SONU PEKİŞTİRME: FLASHCARD + TEST -->
+  <div class="study-section">
+    <h2>🧠 Konu Sonu Aktif Tekrar: Flashcard Kartları (Tıkla &amp; Çevir)</h2>
+    <p style="font-size:13.5px; color:#475569;">Kartların üzerine tıklayarak cevabı ve klinik gerekçeyi görebilirsin.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+
+    <h2 style="margin-top:32px;">📝 Konu Sonu Mini Test (5 Soru)</h2>
+    <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
+    <div class="quiz-box" id="quizContainer"></div>
+  </div>
+
+  <!-- ÇIKMIŞ SINAV SORULARI -->
+  <div class="past-exam-section">
+    <h2>🏛️ Çıkmış Sınav Soruları (Teorik)</h2>
+    <p style="font-size:13.5px; color:#78350f;">Bu konudan önceki dönem sınavlarında çıkmış teorik soru (doğru şıkkı işaretleyerek kontrol et):</p>
+    <div class="quiz-box" id="pastQuizContainer"></div>
+  </div>
 </div>
 
 <script>
@@ -367,6 +498,175 @@
       document.getElementById('layerCRVO').setAttribute('visibility', 'visible');
     }
   }
+
+  const FLASHCARDS = [
+    {
+      q: "Diyabetik retinopatinin en erken histolojik bulgusu ve en erken oftalmoskopik (fundus) bulgusu nelerdir?",
+      a: "En erken histolojik bulgu kapiller duvardaki destek hücreleri olan PERİSİT KAYBI; en erken oftalmoskopik bulgu ise kapiller duvar zayıflığına bağlı gelişen MİKROANEVRİZMALARDIR."
+    },
+    {
+      q: "Tip 1 ve Tip 2 Diabetes Mellitus hastalarında ilk göz dibi taraması ne zaman yapılmalıdır?",
+      a: "Tip 1 DM'de tanıdan 5 yıl sonra; Tip 2 DM'de tanı öncesinde yıllarca gizli kalabileceği için tanı konduğu anda (hemen) ilk göz dibi muayenesi yapılmalıdır."
+    },
+    {
+      q: "Diyabetik maküler ödemde (DMÖ) günümüzde ilk tercih tedavi nedir ve hangi görüntüleme yöntemi tanıda altın standarttır?",
+      a: "Tanı ve takipte OCT (Optik Koherens Tomografi) maküla kalınlığını ve kistoid boşlukları gösterir; ilk tercih tedavi ise İntravitreal Anti-VEGF enjeksiyonlarıdır (Ranibizumab, Aflibercept, Bevacizumab)."
+    },
+    {
+      q: "Santral Retinal Arter Oklüzyonunda (SRAO) fundus görünümü nasıldır ve silioretinal arter varlığı kliniği nasıl etkiler?",
+      a: "Yaygın retinal ödem/solukluk ortasında avasküler foveoladan alttaki koroidin yansımasıyla 'Japon Bayrağı / Kiraz Kırmızısı Leke' görülür. Toplumun %15–20'sinde bulunan silioretinal arter (koroid kökenli) varsa papillomaküler demet beslenmeye devam eder ve santral görme korunabilir."
+    },
+    {
+      q: "Retinal Ven Dal Tıkanıklıkları (RVDT) anatomik olarak en sık nerede gelişir ve iskemik SRVO'nun 3. aydaki en korkulan komplikasyonu nedir?",
+      a: "RVDT en sık arteriyol ile venülün ortak adventisyal kılıf paylaştığı A/V çaprazlaşma noktalarında gelişir. İskemik Santral Retinal Ven Tıkanıklığının 3. ayında VEGF artışına bağlı Neovasküler Glokom ('100 Gün Glokomu') gelişir."
+    },
+    {
+      q: "Hipertansif retinopatide 'atılmış pamuk (yumuşak eksüda)' ve Evre 4 bulgusu neyi ifade eder?",
+      a: "Atılmış pamuk görünümü retina sinir lifi tabakasının fokal enfarktıdır (Evre 3). Evre 4'te buna OPTİK DİSK ÖDEMİ (papilödem) eklenir ve malign hipertansiyon acilini gösterir."
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: "1. Retinanın katmanları ve beslenmesi ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      opts: [
+        "Fotoreseptör tabakası ve RPE doğrudan santral retinal arter dallarıyla beslenir.",
+        "Foveola zengin bir kapiller ağ ile çevrili olup iç retina katmanları kalınlaşmıştır.",
+        "İç kan-retina bariyerini retinal kapiller endotel hücreleri arasındaki sıkı bağlantılar ve perisitler oluşturur.",
+        "Retinal arteriyoller arasında zengin kollateral anastomozlar bulunduğu için tıkanıklıklarda enfarkt gelişmez.",
+        "Santral retinal ven doğrudan juguler vene drene olur."
+      ],
+      ans: 2,
+      exp: "İç kan-retina bariyerini retinal kapiller endotel sıkı bağlantıları + perisitler; dış kan-retina bariyerini ise RPE sıkı bağlantıları oluşturur. Fotoreseptörler ve avasküler fovea koryokapillaristen beslenir."
+    },
+    {
+      stem: "2. 58 yaşında hipertansif erkek hastanın rutin fundus muayenesinde arteriyol ışık reflesinin genişleyerek 'bakır tel' görünümü aldığı, A/V çaprazlaşma yerlerinde venlerde çentiklenme olduğu ve alev şeklinde retinal hemorajiler ile yumuşak eksüdaların bulunduğu saptanıyor. Bu hastada arteriolosklerotik ve hipertansif retinopati evreleri sırasıyla hangisidir?",
+      opts: [
+        "Evre 1 — Evre 1",
+        "Evre 2 — Evre 2",
+        "Evre 3 — Evre 3",
+        "Evre 4 — Evre 2",
+        "Evre 1 — Evre 4"
+      ],
+      ans: 2,
+      exp: "Bakır tel görünümü Arteriolosklerotik Retinopati Evre 3'ün; retinal hemoraji ve yumuşak eksüda varlığı ise Hipertansif Retinopati Evre 3'ün tipik bulgularıdır (optik disk ödemi eklenseydi Evre 4 olurdu)."
+    },
+    {
+      stem: "3. Proliferatif diyabetik retinopatide (PDR) uygulanan panretinal lazer fotokoagülasyon (PRP) tedavisinin temel etki mekanizması aşağıdakilerden hangisidir?",
+      opts: [
+        "Foveadaki koni hücrelerini doğrudan uyararak santral görme keskinliğini artırmak",
+        "Periferik iskemik retinayı koagüle ederek dokunun oksijen ihtiyacını ve VEGF salınımını azaltmak",
+        "Vitreus içindeki kanamayı kimyasal olarak eritmek",
+        "Trabeküler ağdaki gözenekleri mekanik olarak genişletmek",
+        "Kristalin lensin kırıcılık gücünü azaltmak"
+      ],
+      ans: 1,
+      exp: "PRP tedavisinde maküla korunarak periferik hipoksik retina alanlarına lazer uygulanır; böylece metabolik olarak aktif iskemik doku miktarı azaltılarak VEGF üretimi durdurulur ve neovaskülarizasyonlar geriler."
+    },
+    {
+      stem: "4. 68 yaşında erkek hasta 45 dakika önce sağ gözünde aniden başlayan ağrısız tam görme kaybı ile acil servise başvuruyor. Muayenede sağda RAPD (+), fundusta yaygın soluk-opak retina ödemi ve maküla merkezinde parlak kırmızı yuvarlak bir odak ('kiraz kırmızısı leke') izleniyor. Bu hastada ilk 90–120 dakika içinde uygulanabilecek acil yaklaşımlar arasında hangisi yer almaz?",
+      opts: [
+        "Oküler masaj (aralıklı dijital bası)",
+        "Ön kamara parasentezi",
+        "İntravenöz veya oral asetazolamid",
+        "%95 O2 – %5 CO2 (karbojen) inhalasyonu",
+        "Topikal atropin ile siklopleji ve gözün sıkıca kapatılması"
+      ],
+      ans: 4,
+      exp: "Tablo Santral Retinal Arter Oklüzyonudur (SRAO). Amaç GİB'i hızla düşürüp retinal arterleri dilate ederek emboliyi daha küçük periferik dallara itmektir (oküler masaj, parasentez, asetazolamid, karbojen). Atropin ve göz kapamanın tedavide yeri yoktur."
+    },
+    {
+      stem: "5. 64 yaşında hipertansif kadın hasta sağ gözde ani ağrısız görme azalması ile başvuruyor. Fundus muayenesinde tüm kadranlarda retinal venlerde belirgin dilatasyon ve kıvrımlanma artışı, yaygın alev şeklinde/nokta-leke hemorajiler ('kan ve fırtına manzarası'), atılmış pamuk eksüdaları ve optik disk ödemi saptanıyor. En olası tanı nedir?",
+      opts: [
+        "Santral retinal arter tıkanıklığı",
+        "Santral retinal ven tıkanıklığı (SRVO)",
+        "Kuru tip yaşa bağlı maküla dejenerasyonu",
+        "Retinitis pigmentosa",
+        "Regmatojen retina dekolmanı"
+      ],
+      ans: 1,
+      exp: "4 kadranda yaygın intraretinal kanamalar, dilate/kıvrımlı venler, yumuşak eksüdalar ve optik disk ödemi ('kan ve fırtına' fundusu) Santral Retinal Ven Tıkanıklığı (SRVO) için tipiktir."
+    }
+  ];
+
+  const PAST_QUIZ = [
+    {
+      stem: "Çıkmış Soru 1: Diyabetik retinopati ile ilgili aşağıda verilen bilgilerden hangisi yanlıştır?",
+      opts: [
+        "Diyabetik maküler ödemin tek tedavisi lazer fotokoagülasyondur.",
+        "Erken dönemlerde hastalar asemptomatiktir.",
+        "Diyabetik retinopati gelişiminde, diyabetin süresi en güçlü bağımsız risk faktörüdür.",
+        "İris neovaskülarizasyonu retinopatinin proliferatif evrede olduğunu gösterir.",
+        "Fundus flöresein anjiyografi ile retinal iskemi ve neovaskülarizasyonlar tespit edilebilir."
+      ],
+      ans: 0,
+      exp: "Diyabetik maküler ödemin (DMÖ) tek tedavisi lazer fotokoagülasyon değildir; günümüzde ilk basamak altın standart tedavi intravitreal Anti-VEGF enjeksiyonlarıdır (ek olarak intravitreal steroid implantları ve fokal/grid lazer kullanılır)."
+    }
+  ];
+
+  const fcCont = document.getElementById('fcContainer');
+  FLASHCARDS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'fc-card';
+    card.dataset.flipped = '0';
+    card.innerHTML = `
+      <div>
+        <div class="fc-tag">KART ${idx + 1} • SORU</div>
+        <div class="fc-body">${item.q}</div>
+      </div>
+      <div class="fc-hint">Cevabı görmek için tıkla ↻</div>
+    `;
+    card.onclick = () => {
+      const isFlipped = card.dataset.flipped === '1';
+      if (!isFlipped) {
+        card.dataset.flipped = '1';
+        card.classList.add('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • CEVAP`;
+        card.querySelector('.fc-body').textContent = item.a;
+        card.querySelector('.fc-hint').textContent = 'Soruya dönmek için tıkla ↺';
+      } else {
+        card.dataset.flipped = '0';
+        card.classList.remove('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • SORU`;
+        card.querySelector('.fc-body').textContent = item.q;
+        card.querySelector('.fc-hint').textContent = 'Cevabı görmek için tıkla ↻';
+      }
+    };
+    fcCont.appendChild(card);
+  });
+
+  function renderQuizList(items, containerId) {
+    const cont = document.getElementById(containerId);
+    items.forEach((q) => {
+      const box = document.createElement('div');
+      box.className = 'q-item';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      box.innerHTML = `
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-opts">
+          ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+        </div>
+        <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+      `;
+      const btns = box.querySelectorAll('.q-opt');
+      const exp = box.querySelector('.q-exp');
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          const chosen = parseInt(btn.dataset.idx, 10);
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === chosen) b.classList.add('wrong');
+          });
+          exp.classList.add('show');
+        };
+      });
+      cont.appendChild(box);
+    });
+  }
+
+  renderQuizList(QUIZ, 'quizContainer');
+  renderQuizList(PAST_QUIZ, 'pastQuizContainer');
 </script>
 </body>
 </html>

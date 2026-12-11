@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maküla Hastalıkları ve Kalıtsal Retina Distrofileri | Prof. Dr. Hakkı Birinci</title>
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=G4C3lmDIYfi37TPvkyNPbdJzGvbaMdj8YdeE7Mr5etEBlWuUGCEx2FPJg4t4bH4Pt3VlaPsM5r39Kc6fEt3_cTFojpVMC1zhqj2Smj0RRSMFHeAd5HgSSiMyfd6CCdffMlE45giwDg6udYUWOoOm17vRp4HpgYS-xHomRIkdFXdwfWZTcTPEx9OReFLQp-8P67Fyy_ACuwe-sOh-ki7zKRcaJd-NinQQAHseTlvUv64ObM-B_GkVwViaHQXRdz8SN0xmUYgFWJfS9ob5uxcWVSWA_EbDS9WUQ0Odlnm1GcEb6kRs-hTXQjMOa7X-NRDg_TR-RHw8OlJbP6dOGKvNjw" charset="UTF-8"></script><style>
   :root {
     --primary: #6d28d9;
     --primary-light: #f5f3ff;
@@ -15,6 +15,8 @@
     --teal-light: #f0fdfa;
     --danger: #b91c1c;
     --danger-light: #fef2f2;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -25,11 +27,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.68;
     padding: 24px;
   }
   .container {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
@@ -54,6 +56,7 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.4px;
     margin-bottom: 8px;
   }
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
@@ -67,20 +70,27 @@
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
   }
+  .print-btn:hover { transform: translateY(-1px); }
   main { padding: 28px 32px; }
-  section { margin-bottom: 32px; }
+  section { margin-bottom: 34px; }
   h2 {
-    font-size: 19px;
+    font-size: 19.5px;
     color: var(--primary);
     border-bottom: 2px solid var(--primary-border);
     padding-bottom: 8px;
     margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  p { margin-bottom: 10px; font-size: 14.5px; }
-  ul { padding-left: 20px; margin-bottom: 12px; }
+  h3 { font-size: 16px; color: #0f172a; margin: 16px 0 8px; }
+  p { margin-bottom: 11px; font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 6px; font-size: 14.5px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .card {
     background: #fff;
     border: 1px solid var(--border);
@@ -91,11 +101,24 @@
   .card.amber { background: var(--amber-light); border-color: #fde68a; }
   .card.teal { background: var(--teal-light); border-color: #99f6e4; }
   .card.red { background: var(--danger-light); border-color: #fecaca; }
-  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .card.blue { background: var(--blue-light); border-color: #bfdbfe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .purple .card-title { color: var(--primary); }
   .amber .card-title { color: var(--amber); }
   .teal .card-title { color: var(--teal); }
   .red .card-title { color: var(--danger); }
+  .blue .card-title { color: var(--blue); }
+  .callout-trap {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -136,13 +159,107 @@
     font-weight: 600;
     cursor: pointer;
     color: #334155;
+    transition: all 0.15s;
   }
   .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* FLASHCARD, QUIZ & PAST EXAM STYLES */
+  .study-section {
+    background: #f8fafc;
+    border-top: 2px solid var(--primary-border);
+    padding: 28px 32px;
+  }
+  .past-exam-section {
+    background: #fffbeb;
+    border-top: 2px solid #fde68a;
+    padding: 26px 32px;
+  }
+  .past-exam-section h2 {
+    color: #b45309 !important;
+    border-bottom-color: #fde68a !important;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 155px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .fc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .fc-card.flipped {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .fc-card.flipped .fc-tag { color: #5b21b6; }
+  .fc-body { font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.55; }
+  .fc-card.flipped .fc-body { font-weight: 500; color: #4c1d95; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: right; }
+
+  .quiz-box {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .q-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.8px;
+    cursor: pointer;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: #e2e8f0; }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13.2px;
+    color: #334155;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
   @media print {
     body { background: #fff; padding: 0; }
     .container { box-shadow: none; border: none; }
-    .print-btn, .btn-group { display: none; }
+    .print-btn, .btn-group, .study-section, .past-exam-section { display: none; }
+    .diagram-box { break-inside: avoid; }
   }
 </style>
 </head>
@@ -150,7 +267,7 @@
 <div class="container">
   <header>
     <div>
-      <span class="badge">DERS 06 • MAKÜLA &amp; RETİNA DİSTROFİLERİ</span>
+      <span class="badge">DERS 06 • MAKÜLA &amp; RETİNA DİSTROFİLERİ (GENİŞLETİLMİŞ NOT)</span>
       <h1>Yaşa Bağlı Maküla Dejenerasyonu (YBMD) ve Retinitis Pigmentosa</h1>
       <p>Prof. Dr. Hakkı Birinci Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
     </div>
@@ -161,33 +278,43 @@
     <!-- 1. YAŞA BAĞLI MAKÜLA DEJENERASYONU (YBMD) -->
     <section>
       <h2>1. Yaşa Bağlı Maküla Dejenerasyonu (Sarı Nokta Hastalığı)</h2>
-      <p><strong>YBMD:</strong> Gelişmiş (Batı) ülkelerde <strong>50 yaş üzeri popülasyonda kalıcı santral görme kaybı ve yasal körlüğün en sık nedenidir</strong> (52–64 yaş %5, 65–74 yaş %20, &gt;75 yaş %50). En önemli önlenebilir risk faktörü <strong>sigaradır</strong> (diğerleri: ileri yaş, heredite, hiperlipidemi, UV maruziyeti, antioksidan eksikliği).</p>
+      <p><strong>YBMD (AMD):</strong> Maküla bölgesindeki <strong>fotoreseptör, Retina Pigment Epiteli (RPE), Bruch membranı ve koryokapillaris</strong> kompleksinin ilerleyici dejenerasyonudur. Gelişmiş (Batı) ülkelerde <strong>50 yaş üzeri popülasyonda kalıcı santral görme kaybı ve yasal körlüğün en sık nedenidir</strong> (görülme sıklığı 52–64 yaşta ~%5, 65–74 yaşta ~%20, 75 yaş üzerinde ~%50'ye ulaşır). Hasta santral görmesini (okuma, yüz tanıma, araba kullanma) kaybederken periferik görme alanı korunur.</p>
+
+      <div class="callout-trap">
+        <strong>🎯 Risk Faktörleri ve Sık Karıştırılan İstatistik!</strong><br>
+        • <strong>En Önemli Değiştirilemeyen Risk Faktörü:</strong> İleri yaş (ayrıca aile öyküsü / <em>CFH</em> ve <em>ARMS2</em> gen polimorfizmleri, açık göz rengi, beyaz ırk).<br>
+        • <strong>En Önemli Önlenebilir / Değiştirilebilir Risk Faktörü:</strong> <strong>SİGARA</strong> (riski 2–4 kat artırır; diğerleri HT, hiperlipidemi, obezite, yoğun UV/mavi ışık maruziyeti, antioksidan eksikliği).<br>
+        • <strong>Kuru Tip vs. Yaş Tip Oranı:</strong> Olguların <strong>~%90'ı Kuru Tip</strong>, <strong>~%10'u Yaş Tip</strong>tir; ancak YBMD'ye bağlı <strong>ciddi görme kayıplarının ~%80–90'ından Yaş Tip</strong> sorumludur! (Kuru tip her evresinde yaş tipe dönüşebilir).
+      </div>
 
       <div class="grid-2">
         <div class="card amber">
-          <div class="card-title">🏜️ Kuru (Non-Neovasküler / Atrofik) Tip — %90</div>
+          <div class="card-title">🏜️ Kuru (Non-Neovasküler / Atrofik) Tip — ~%90</div>
           <ul>
-            <li>En sık görülen tiptir (%90), daha yavaş ilerler.</li>
-            <li><strong>Patoloji (Drusen):</strong> RPE bazal membranı ile <strong>Bruch membranı</strong> arasında biriken anormal lipofuskin/metabolik artık maddelerdir.</li>
-            <li><strong>Sert Drusen (&lt;63 µm):</strong> Keskin sınırlı, sarı-beyaz; &gt;50 yaşta neredeyse herkeste görülür, tek başına ciddi risk oluşturmaz (FFA'da erken parlak hiperfloresans).</li>
-            <li><strong>Yumuşak Drusen (&gt;63 µm):</strong> Sınırları silik, kabarık, konfluan; <strong>YBMD'nin öncü bulgusudur</strong>.</li>
-            <li><strong>Coğrafik Atrofi (İleri Evre):</strong> ≥175 µm alanda RPE ve fotoreseptör ölümü; YBMD'ye bağlı yasal körlüğün %20'sinden sorumludur.</li>
-            <li><strong>Tedavi:</strong> Kesin tedavisi yoktur; <strong>AREDS-2</strong> antioksidan/vitamin desteği (C, E vit, lutein, zeaksantin, çinko, bakır) ve sigaranın bırakılması önerilir.</li>
+            <li>En sık görülen tiptir, daha yavaş ve sinsi ilerler; ilk belirtisi loş ışıkta uyum güçlüğü ve <strong>okuma güçlüğüdür</strong>.</li>
+            <li><strong>Patoloji (Drusen):</strong> Yaşlanan RPE hücrelerinin fagosite ettiği fotoreseptör dış segment artıklarını tam sindirememesi sonucu RPE bazal membranı ile <strong>Bruch membranı</strong> arasında biriken lipofuskin/metabolik depozitlerdir.</li>
+            <li><strong>Sert Drusen (&lt;63 µm):</strong> Keskin sınırlı, küçük, sarı-beyaz nodüllerdir; &gt;50 yaş popülasyonda yaygın görülür ve <strong>tek başına YBMD tanısı koydurmaz</strong> (FFA'da pencere defekti nedeniyle erken parlak hiperfloresans verir).</li>
+            <li><strong>Yumuşak Drusen (&gt;63 µm):</strong> Sınırları silik, kabarık, birleşme (konfluan) eğiliminde büyük depozitlerdir; <strong>YBMD'nin öncü bulgusudur</strong> ve yaş tipe dönüşüm riskini artırır.</li>
+            <li><strong>Coğrafik Atrofi (İleri Evre Kuru Tip):</strong> ≥175 µm keskin sınırlı alanda RPE, dış retina ve koryokapillaris kaybıdır; alttaki büyük koroid damarları görünür hale gelir.</li>
+            <li><strong>Tedavi:</strong> Kesin tedavisi yoktur; sigaranın bırakılması + orta/ileri kuru tipte yaş tipe dönüşümü %25 azaltan <strong>AREDS-2 formülü</strong> (C vit, E vit, <em>lutein, zeaksantin</em>, çinko, bakır — sigara içenlerde akciğer Ca riski nedeniyle beta-karoten yerine lutein/zeaksantin konmuştur!).</li>
           </ul>
         </div>
         <div class="card red">
-          <div class="card-title">🩸 Yaş (Neovasküler / Eksüdatif) Tip — %10</div>
+          <div class="card-title">🩸 Yaş (Neovasküler / Eksüdatif) Tip — ~%10</div>
           <ul>
-            <li>Olguların sadece <strong>%10'unu</strong> oluşturur ancak YBMD'ye bağlı <strong>ciddi görme kayıplarının %90'ından</strong> sorumludur!</li>
-            <li><strong>Patoloji:</strong> Bruch membranındaki çatlaklardan koroid kaynaklı kırılgan yeni damarların maküla altına uzanmasıyla <strong>Koroidal Neovasküler Membran (KNVM)</strong> gelişir.</li>
-            <li><strong>Klinik:</strong> Intraretinal/subretinal sıvı, hemoraji, lipid eksüdasyonu ve geç dönemde fibrotik (diskiform) skar → <strong>ani santral görme kaybı, metamorfopsi (çizgileri eğri görme), mikropsia, santral skotom</strong>.</li>
-            <li><strong>Tanı:</strong> OCT (sıvı/KNVM takibi), FFA, ICG ve evde erken takip için <strong>Amsler Grid Kartı</strong>.</li>
-            <li><strong>Tedavi:</strong> <strong>İntravitreal Anti-VEGF enjeksiyonları</strong> (<em>Aflibercept / Eylea, Ranibizumab / Lucentis, Bevacizumab / Avastin</em> — başlangıçta 1 ay arayla 3 yükleme dozu).</li>
+            <li>Olguların yalnızca ~%10'unu oluşturur ancak ciddi santral görme kayıplarının büyük çoğunluğundan sorumludur.</li>
+            <li><strong>Patoloji:</strong> Yaşla kalınlaşan ve çatlayan Bruch membranındaki defektlerden, hipoksi ve <strong>VEGF</strong> uyarısıyla koroid kaynaklı kırılgan yeni damarların maküla altına uzanmasıyla <strong>Koroidal Neovasküler Membran (KNVM)</strong> gelişir.</li>
+            <li><strong>Klinik Bulgular:</strong> Sızdıran yeni damarlar nedeniyle subretinal/intraretinal sıvı, subretinal kanama, sert lipid eksüdaları, RPE dekolmanı ve son evrede fibröz (<em>diskiform</em>) skar → <strong>ani santral görme kaybı, metamorfopsi (düz çizgileri eğri/kırık görme), mikropsia, santral skotom</strong>.</li>
+            <li><strong>Tanı Yöntemleri:</strong>
+              <br>• <strong>OCT (Optik Koherens Tomografi):</strong> Retina tabakalarının ayrıntılı kesitsel yapısını, intraretinal kistleri, subretinal sıvıyı ve KNVM'yi mikron düzeyinde gösterir (tedavi yanıtı takibinde altın standart!).
+              <br>• <strong>FFA / ICG Anjiyografi:</strong> Klasik/gizli KNVM sızıntısını ve polipoidal koroidal vaskülopatiyi gösterir.
+              <br>• <strong>Amsler Grid Kartı:</strong> Hastanın evde kendi kendine erken yaş tip dönüşümünü yakalaması için kullanılır.</li>
+            <li><strong>Tedavi:</strong> <strong>İntravitreal Anti-VEGF enjeksiyonları</strong> (<em>Aflibercept / Eylea, Ranibizumab / Lucentis, Bevacizumab / Avastin, Faricimab</em> — başlangıçta 1 ay arayla 3 yükleme dozu, ardından OCT bulgularına göre idame).</li>
           </ul>
         </div>
       </div>
 
-      <!-- İNTERAKTİF DİYAGRAM 1: AMSLER KARTI VE BRUCH MEMBRANI -->
+      <!-- İNTERAKTİF DİYAGRAM 1: AMSLER KARTI -->
       <div class="diagram-box">
         <div class="diagram-header">
           <span class="diagram-title">🔲 İnteraktif Simülasyon: Amsler Grid Testi ve Maküla Patolojisi</span>
@@ -197,10 +324,8 @@
           </div>
         </div>
         <svg viewBox="0 0 740 220" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-          <!-- Amsler Kartı -->
           <g transform="translate(55,15)">
             <rect x="0" y="0" width="190" height="190" fill="#fff" stroke="#0f172a" stroke-width="2"/>
-            <!-- Normal Izgara -->
             <g id="gridNormal" stroke="#334155" stroke-width="1">
               <line x1="19" y1="0" x2="19" y2="190"/><line x1="38" y1="0" x2="38" y2="190"/>
               <line x1="57" y1="0" x2="57" y2="190"/><line x1="76" y1="0" x2="76" y2="190"/>
@@ -213,7 +338,6 @@
               <line x1="0" y1="133" x2="190" y2="133"/><line x1="0" y1="152" x2="190" y2="152"/>
               <line x1="0" y1="171" x2="190" y2="171"/>
             </g>
-            <!-- Bozuk Izgara (Metamorfopsi) -->
             <g id="gridWet" visibility="hidden" stroke="#334155" stroke-width="1.2" fill="none">
               <path d="M 38,0 Q 45,95 38,190"/><path d="M 57,0 Q 75,95 57,190"/>
               <path d="M 76,0 Q 105,95 76,190"/><path d="M 95,0 Q 70,95 95,190"/>
@@ -225,11 +349,9 @@
               <path d="M 0,152 Q 95,145 190,152"/>
               <circle cx="95" cy="95" r="24" fill="#64748b" opacity="0.65" stroke="none"/>
             </g>
-            <!-- Merkez Fiksasyon Noktası -->
             <circle cx="95" cy="95" r="4.5" fill="#dc2626"/>
           </g>
 
-          <!-- Sağ Bilgi Kutusu -->
           <rect x="290" y="20" width="420" height="180" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
           <text x="310" y="46" font-size="14" font-weight="bold" fill="#5b21b6">Amsler Kartı Uygulama ve Yorumlama:</text>
           <text x="310" y="70" font-size="12.5" fill="#4c1d95">• 10×10 cm kareli kart, 30–35 cm okuma mesafesinde tek gözle</text>
@@ -245,39 +367,64 @@
     <!-- 2. HEREDİTER RETİNAL DİSTROFİLER: RETİNİTİS PİGMENTOSA -->
     <section>
       <h2>2. Kalıtsal Retina Distrofileri: Retinitis Pigmentosa (Tavuk Karası)</h2>
-      <p><strong>Retinitis Pigmentosa (RP):</strong> Başta <strong>rod (basil)</strong> fotoreseptörleri ve RPE olmak üzere, ileri dönemde konilerin de progresif dejenerasyonuyla giden bilateral, simetrik kalıtsal retina distrofisidir. Olguların %75'i <strong>30 yaşından önce</strong> bulgu verir.</p>
+      <p><strong>Retinitis Pigmentosa (RP):</strong> Başta <strong>rod (basil)</strong> fotoreseptörleri ve RPE olmak üzere, ileri dönemde konilerin de progresif apoptozisiyle giden bilateral, simetrik kalıtsal retina distrofisidir (en sık görülen kalıtsal retina distrofisidir; prevalans ~1/4.000). Olguların yaklaşık %75'i <strong>30 yaşından önce</strong> bulgu verir.</p>
 
       <div class="grid-2">
         <div class="card purple">
-          <div class="card-title">🧬 Kalıtım Şekilleri ve Prognoz</div>
+          <div class="card-title">🧬 Kalıtım Şekilleri ve Klinik Prognoz</div>
           <ul>
-            <li><strong>Otosomal Dominant (OD — %43):</strong> En sık görülen ve <strong>en iyi prognozlu</strong> formdur (ileri yaşlara kadar santral görme korunabilir).</li>
-            <li><strong>Sporadik (%23–25):</strong> Aile öyküsü saptanmayan izole olgular.</li>
-            <li><strong>Otosomal Resesif (OR — %20):</strong> Orta şiddette seyir.</li>
-            <li><strong>X'e Bağlı Resesif (XR — %8):</strong> En nadir ama <strong>en kötü prognozlu</strong> formdur (&lt;20 yaşta ağır görme kaybı).</li>
+            <li><strong>Otosomal Dominant (OD — ~%43):</strong> En sık görülen ve <strong>en iyi prognozlu</strong> formdur (başlangıç daha geçtir, 50–60'lı yaşlara kadar santral görme korunabilir; <em>RHO / rodopsin</em> geni mutasyonu sık).</li>
+            <li><strong>Sporadik / İzole (~%23–25):</strong> Aile öyküsü saptanmayan olgular.</li>
+            <li><strong>Otosomal Resesif (OR — ~%20):</strong> Orta şiddette seyir.</li>
+            <li><strong>X'e Bağlı Resesif (XR — ~%8):</strong> En nadir ancak <strong>en ağır / en kötü prognozlu</strong> formdur (erkeklerde çocuklukta başlar, &lt;20–30 yaşta yasal körlük gelişir; <em>RPGR</em> geni).</li>
           </ul>
         </div>
         <div class="card teal">
-          <div class="card-title">👁️ Klasik Fundus Triadı ve Tanı</div>
+          <div class="card-title">👁️ Klasik Fundus Triadı ve Elektrofizyoloji</div>
           <ul>
-            <li><strong>Klinik Seyir:</strong> İlk bulgu <strong>niktalopi (gece körlüğü / karanlık adaptasyon kusuru)</strong> → periferik görme alanında konsantrik daralma (<strong>tünel görme</strong>) → geç dönemde makülopati ve körlük.</li>
-            <li><strong>Klasik Fundus Triadı:</strong><br>
-              1. <strong>Kemik spikülü (bone-spicule)</strong> tarzında periferik pigmentasyon (patognomonik),<br>
-              2. Retinal arteriyollerde belirgin incelme (daralma),<br>
+            <li><strong>Klinik Seyir:</strong> İlk semptom periferik rod kaybına bağlı <strong>niktalopi (gece körlüğü / karanlık adaptasyon bozukluğu)</strong> → orta periferde halka skotom ve zamanla konsantrik daralma (<strong>tünel görme</strong>) → son evrede koni tutulumu ile santral görme ve renkli görme kaybı.</li>
+            <li><strong>Klasik Fundus Triadı (Sınav Sorusu!):</strong><br>
+              1. <strong>Kemik spikülü (kemik hücresi / bone-spicule)</strong> tarzında mid-periferik pigment birikimleri (RPE hücrelerinin damar çevresine göçüyle oluşur — patognomonik),<br>
+              2. Retinal <strong>arteriyollerde belirgin incelme (daralma)</strong>,<br>
               3. <strong>Balmumu (waxy pallor)</strong> görünümünde soluk optik disk.
             </li>
-            <li><strong>Elektrofizyoloji (Altın Standart):</strong> <strong>ERG (Elektroretinografi)</strong> erken dönemde bile belirgin şekilde bozulmuştur (sönüktür); EOG bozuktur.</li>
+            <li><strong>Elektrofizyoloji (Tanıda Altın Standart):</strong> <strong>ERG (Elektroretinografi)</strong> fundus bulguları tam oturmadan erken dönemde bile belirgin olarak azalmıştır (sönük / non-recordable ERG); EOG de bozuktur.</li>
           </ul>
         </div>
       </div>
 
-      <div class="card amber">
-        <div class="card-title">🔗 RP'ye Eşlik Eden Oküler &amp; Sistemik Tablolar</div>
-        <p><strong>Oküler Eşlikçiler:</strong> Posterior subkapsüler katarakt, yüksek miyopi, keratokonus, açık açılı glokom, optik disk druseni ve kistoid maküler ödem.<br>
-        <strong>Sistemik Sendromlar:</strong> <em>Usher sendromu</em> (RP + konjenital sensörinöral işitme kaybı — en sık sendromik RP), <em>Bardet-Biedl sendromu</em> (RP + polidaktili + obezite + hipogonadizm + mental retardasyon).</p>
+      <div class="card blue">
+        <div class="card-title">🔗 RP'ye Eşlik Eden Oküler &amp; Sistemik Sendromlar</div>
+        <ul>
+          <li><strong>Eşlik Eden Oküler Bulgular:</strong> <strong>Posterior subkapsüler katarakt (PSC — en sık katarakt tipi)</strong>, yüksek miyopi, keratokonus, açık açılı glokom, optik disk druseni ve kistoid maküler ödem (karbonik anhidraz inhibitörleri ile tedavi edilir).</li>
+          <li><strong>Sistemik Sendromlar:</strong>
+            <br>• <strong>Usher Sendromu:</strong> RP + konjenital sensörinöral işitme kaybı (<strong>en sık sendromik RP nedeni!</strong>).
+            <br>• <strong>Bardet-Biedl Sendromu:</strong> RP + polidaktili + santral obezite + hipogonadizm + mental retardasyon + böbrek anomalileri.
+            <br>• <strong>Refsum Hastalığı:</strong> RP + fitanik asit birikimi + polinöropati + serebellar ataksi + sağırlık (diyetle fitanik asit kısıtlaması ilerlemeyi durdurabilir!).
+            <br>• <strong>Bassen-Kornzweig (Abetalipoproteinemi):</strong> RP + akantositoz + steatore + ataksi (yüksek doz A ve E vitamini verilir).
+            <br>• <strong>Kearns-Sayre Sendromu:</strong> RP + kronik progresif eksternal oftalmopleji (KPEO) + kalp iletim bloğu (mitokondriyal).</li>
+        </ul>
       </div>
     </section>
   </main>
+
+  <!-- KONU SONU PEKİŞTİRME: FLASHCARD + TEST -->
+  <div class="study-section">
+    <h2>🧠 Konu Sonu Aktif Tekrar: Flashcard Kartları (Tıkla &amp; Çevir)</h2>
+    <p style="font-size:13.5px; color:#475569;">Kartların üzerine tıklayarak cevabı ve klinik gerekçeyi görebilirsin.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+
+    <h2 style="margin-top:32px;">📝 Konu Sonu Mini Test (5 Soru)</h2>
+    <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
+    <div class="quiz-box" id="quizContainer"></div>
+  </div>
+
+  <!-- ÇIKMIŞ SINAV SORULARI -->
+  <div class="past-exam-section">
+    <h2>🏛️ Çıkmış Sınav Soruları (Teorik)</h2>
+    <p style="font-size:13.5px; color:#78350f;">Bu konudan önceki dönem sınavlarında çıkmış teorik sorular (doğru şıkkı işaretleyerek kontrol et):</p>
+    <div class="quiz-box" id="pastQuizContainer"></div>
+  </div>
 </div>
 
 <script>
@@ -287,6 +434,211 @@
     document.getElementById('gridNormal').setAttribute('visibility', mode === 'normal' ? 'visible' : 'hidden');
     document.getElementById('gridWet').setAttribute('visibility', mode === 'wet' ? 'visible' : 'hidden');
   }
+
+  const FLASHCARDS = [
+    {
+      q: "YBMD'de drusen anatomik olarak hangi iki tabaka arasında birikir ve sert vs. yumuşak drusen ayrımı nedir?",
+      a: "RPE bazal membranı ile Bruch membranı arasında birikir. Sert drusen (<63 µm) keskin sınırlıdır ve tek başına YBMD sayılmaz; Yumuşak drusen (>63 µm) sınırları silik ve konfluandır, YBMD'nin öncü bulgusudur."
+    },
+    {
+      q: "Kuru tip YBMD'den yaş tip YBMD'ye geçişi %25 oranında azaltan AREDS-2 formülünün içeriği nedir?",
+      a: "C vitamini, E vitamini, Lutein, Zeaksantin, Çinko ve Bakır. (Sigara içenlerde akciğer kanseri riskini artırdığı için eski formüldeki beta-karoten çıkarılıp yerine lutein ve zeaksantin konmuştur)."
+    },
+    {
+      q: "Yaş tip YBMD'de temel patoloji nedir, en erken ev bulgusu ve altın standart tedavisi nelerdir?",
+      a: "Bruch membranındaki çatlaklardan koroid kaynaklı Koroidal Neovasküler Membran (KNVM) gelişir. En erken ev bulgusu Amsler Grid kartında metamorfopsi (çizgileri eğri görme) ve santral skotomdur; tedavisi İntravitreal Anti-VEGF enjeksiyonlarıdır."
+    },
+    {
+      q: "Retinitis Pigmentosa'nın (RP) en iyi ve en kötü prognozlu kalıtım tipleri hangileridir?",
+      a: "Otosomal Dominant (OD — %43) en sık ve en iyi prognozlu formdur. X'e Bağlı Resesif (XR — %8) ise en nadir ancak en ağır / en kötü prognozlu formdur."
+    },
+    {
+      q: "Retinitis Pigmentosa'nın klasik fundus triadı ve tanıda altın standart elektrofizyolojik testi nedir?",
+      a: "Triad: 1. Mid-periferik kemik spikülü (bone-spicule) pigmentasyon, 2. Retinal arteriyollerde incelme, 3. Balmumu (waxy pallor) soluk optik disk. Tanıda altın standart ERG'dir (erken dönemde bile sönüktür)."
+    },
+    {
+      q: "Retinitis Pigmentosa'ya en sık eşlik eden katarakt tipi ve en sık sendromik birliktelik hangileridir?",
+      a: "En sık katarakt tipi Posterior Subkapsüler Katarakt (PSC); en sık sendromik birliktelik ise RP + konjenital sensörinöral işitme kaybı ile giden Usher Sendromudur."
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: "1. 74 yaşında kadın hasta son 1 haftadır sağ gözüyle gazete okurken satırların ortasının dalgalı ve eğri göründüğünü (metamorfopsi) ve baktığı kelimenin üzerinde gri bir leke belirdiğini ifade ediyor. 2 yıldır kuru tip YBMD nedeniyle takip edilen bu hastada gelişen en olası tablo ve ilk tercih tedavi nedir?",
+      opts: [
+        "Coğrafik atrofi — Oral AREDS-2 vitamin desteği",
+        "Koroidal neovasküler membran (Yaş tip YBMD) — İntravitreal Anti-VEGF enjeksiyonu",
+        "Sert drusen artışı — Topikal dorzolamid damla",
+        "Retinitis pigmentosa — Sistemik yüksek doz steroid",
+        "Santral retinal arter tıkanıklığı — Oküler masaj"
+      ],
+      ans: 1,
+      exp: "Kuru tip YBMD takibindeki bir hastada ani başlayan metamorfopsi ve santral skotom, Bruch membranını geçen Koroidal Neovasküler Membran (Yaş tip YBMD) gelişimini gösterir. İlk tercih tedavi intravitreal Anti-VEGF (Aflibercept, Ranibizumab, Bevacizumab) enjeksiyonudur."
+    },
+    {
+      stem: "2. Kuru tip YBMD nedeniyle AREDS-2 antioksidan vitamin kompleksi başlanacak olan ve 35 paket-yıl sigara içme öyküsü bulunan 68 yaşındaki erkek hastada, akciğer kanseri riskini artırdığı için formülden çıkarılıp yerine lutein ve zeaksantin eklenen madde aşağıdakilerden hangisidir?",
+      opts: [
+        "Çinko oksit",
+        "Askorbik asit (C vitamini)",
+        "Beta-karoten (A vitamini öncülü)",
+        "Alfa-tokoferol (E vitamini)",
+        "Bakır oksit"
+      ],
+      ans: 2,
+      exp: "Orijinal AREDS çalışmasındaki yüksek doz Beta-karotenin aktif veya eski sigara içicilerinde akciğer kanseri insidansını artırdığı saptandığı için AREDS-2 formülünde beta-karoten çıkarılmış, yerine maküler pigmentler olan Lutein ve Zeaksantin eklenmiştir."
+    },
+    {
+      stem: "3. 22 yaşında erkek hasta çocukluktan beri hava karardığında yolunu bulmakta zorlandığını (gece körlüğü) ve yanlardan gelen cisimleri fark edemediğini belirtiyor. Fundus muayenesinde optik diskte balmumu solukluğu, retinal arteriyollerde incelme ve mid-periferde kemik spikülü tarzında pigment birikimleri saptanıyor. Bu hastada tanıyı kesinleştirmede en duyarlı test aşağıdakilerden hangisidir?",
+      opts: [
+        "Elektroretinografi (ERG)",
+        "Goldmann aplanasyon tonometrisi",
+        "Korneal topografi",
+        "Schirmer gözyaşı testi",
+        "Ishihara renkli görme plakaları"
+      ],
+      ans: 0,
+      exp: "Retinitis Pigmentosa'da (RP) rod ve koni fotoreseptör disfonksiyonu çok erken evrede bile Elektroretinografide (ERG) a ve b dalga amplitüdlerinde belirgin düşüş veya sönük (non-recordable) ERG yanıtı ile kesinleştirilir."
+    },
+    {
+      stem: "4. Retinitis Pigmentosa (RP) ile birlikte konjenital sensörinöral işitme kaybının görüldüğü ve sendromik RP olgularının en sık nedenini oluşturan hastalık aşağıdakilerden hangisidir?",
+      opts: [
+        "Sturge-Weber sendromu",
+        "Usher sendromu",
+        "Marfan sendromu",
+        "Horner sendromu",
+        "Behçet hastalığı"
+      ],
+      ans: 1,
+      exp: "Usher sendromu (OR kalıtımlı) RP + sensörinöral sağırlık ile karakterizedir ve tüm sendromik RP olgularının yaklaşık yarısını oluşturur."
+    },
+    {
+      stem: "5. Aşağıdakilerden hangisi fitanik asit oksidasyon defektine bağlı gelişen, Retinitis Pigmentosa'ya ek olarak polinöropati, serebellar ataksi ve BOS protein yüksekliğinin eşlik ettiği, diyetle fitanik asit kısıtlamasına yanıt verebilen kalıtsal sendromdur?",
+      opts: [
+        "Refsum hastalığı",
+        "Bardet-Biedl sendromu",
+        "Kearns-Sayre sendromu",
+        "Alport sendromu",
+        "Vogt-Koyanagi-Harada sendromu"
+      ],
+      ans: 0,
+      exp: "Refsum hastalığı fitanoil-CoA hidroksilaz eksikliği sonucu dokularda fitanik asit birikimiyle giden OR bir hastalıktır; RP, ataksi, polinöropati ve sağırlık yapar ve erken diyet tedavisiyle ilerlemesi yavaşlatılabilir."
+    }
+  ];
+
+  const PAST_QUIZ = [
+    {
+      stem: "Çıkmış Soru 1: OCT (Optical Coherence Tomography) YBMD'de neyi gösterir?",
+      opts: [
+        "Retina tabakalarının ayrıntılı yapısını",
+        "Optik sinir başı çukurunu",
+        "Göz tansiyonunu",
+        "Lens bulanıklığını",
+        "Görme keskinliğini"
+      ],
+      ans: 0,
+      exp: "OCT kızılötesi ışık interferometrisi kullanarak retina tabakalarının mikron düzeyinde ayrıntılı kesitsel (histolojik benzeri) yapısını, drusenleri, intraretinal/subretinal sıvıyı ve KNVM'yi gösterir."
+    },
+    {
+      stem: "Çıkmış Soru 2: Aşağıdakilerden hangisi YBMD (Sarı Nokta Hastalığı) için doğru değildir?",
+      opts: [
+        "En sık görülen Kuru Tip YBMD dir ve görme kayıplarının %80 inden sorumludur.",
+        "Küçük sert Drusen YBMD 'nin bulgusu olarak sayılamaz.",
+        "Yaş arttıkça görülme sıklığı artar.",
+        "Okuma güçlüğü erken bulgulardandır.",
+        "Kuru tip her evresinde yaş tipe dönüşebilir."
+      ],
+      ans: 0,
+      exp: "Kuru tip YBMD tüm olguların ~%90'ını oluşturan en sık tiptir; ancak ciddi görme kayıplarının %80–90'ından Kuru tip değil, koroidal neovaskülarizasyon ve kanama yapan YAŞ TİP YBMD sorumludur."
+    },
+    {
+      stem: "Çıkmış Soru 3: Retinitis pigmentosa'da tipik fundus bulgusu hangisidir?",
+      opts: [
+        "Kemik hücresi benzeri pigment birikimleri",
+        "Retina dekolmanı",
+        "Retinanın soluk beyaz renkte olması",
+        "Drusen",
+        "Kiraz kırmızısı makula"
+      ],
+      ans: 0,
+      exp: "Retinitis pigmentosada RPE hücrelerinin retina damarları çevresine göç ederek birikmesiyle mid-periferde 'kemik spikülü / kemik hücresi (bone-spicule)' benzeri pigmentasyon oluşur."
+    },
+    {
+      stem: "Çıkmış Soru 4: Retinitis pigmentosa'da sıklıkla görülen retina damar bulgusu hangisidir?",
+      opts: [
+        "Arteriollerinde incelme",
+        "Venöz boncuklanma",
+        "Neovaskülarizasyon",
+        "Mikrovasküler anevrizmalar",
+        "Venöz dilatasyon"
+      ],
+      ans: 0,
+      exp: "Retinitis pigmentosanın klasik fundus triadında kemik spikülü pigmentasyonu ve balmumu disk solukluğu ile birlikte retinal ARTERİOLLERDE BELİRGİN İNCELME (daralma) yer alır."
+    }
+  ];
+
+  const fcCont = document.getElementById('fcContainer');
+  FLASHCARDS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'fc-card';
+    card.dataset.flipped = '0';
+    card.innerHTML = `
+      <div>
+        <div class="fc-tag">KART ${idx + 1} • SORU</div>
+        <div class="fc-body">${item.q}</div>
+      </div>
+      <div class="fc-hint">Cevabı görmek için tıkla ↻</div>
+    `;
+    card.onclick = () => {
+      const isFlipped = card.dataset.flipped === '1';
+      if (!isFlipped) {
+        card.dataset.flipped = '1';
+        card.classList.add('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • CEVAP`;
+        card.querySelector('.fc-body').textContent = item.a;
+        card.querySelector('.fc-hint').textContent = 'Soruya dönmek için tıkla ↺';
+      } else {
+        card.dataset.flipped = '0';
+        card.classList.remove('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • SORU`;
+        card.querySelector('.fc-body').textContent = item.q;
+        card.querySelector('.fc-hint').textContent = 'Cevabı görmek için tıkla ↻';
+      }
+    };
+    fcCont.appendChild(card);
+  });
+
+  function renderQuizList(items, containerId) {
+    const cont = document.getElementById(containerId);
+    items.forEach((q) => {
+      const box = document.createElement('div');
+      box.className = 'q-item';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      box.innerHTML = `
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-opts">
+          ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+        </div>
+        <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+      `;
+      const btns = box.querySelectorAll('.q-opt');
+      const exp = box.querySelector('.q-exp');
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          const chosen = parseInt(btn.dataset.idx, 10);
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === chosen) b.classList.add('wrong');
+          });
+          exp.classList.add('show');
+        };
+      });
+      cont.appendChild(box);
+    });
+  }
+
+  renderQuizList(QUIZ, 'quizContainer');
+  renderQuizList(PAST_QUIZ, 'pastQuizContainer');
 </script>
 </body>
 </html>

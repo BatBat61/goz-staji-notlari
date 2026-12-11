@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Retina Dekolmanı | Prof. Dr. Hakkı Birinci</title>
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=eLZqe7xEtV-NzaJuZDCVphAyujR0b6MicZWZ6Z-W66hY0pyrlD5WZzo2yvpQyO0pFaynHyHl2Y1D0aOH6z9OqCyS-Bf2EHbai_yq5M4_uCgr91vr7fbVij2lGmhTNxMNBy19sfpZ8FlwB_Ek2A_6d_C0cUp8CFdTiLhC1d1EiNcPVZ2U1NnxqR7RKFhRHBHfUV7IG35kDJlD76ILYxawws2EQbHBskVQXprMiR4_F84n4mhWUjsoNj21Sskrp1nFbfnJzrJxCwtSlMt6A_rW1WRvUl5Vc_oZmXsSSJUkpGRcBw7egH0HinCUcIJoziC44iAQxv6-4wP_LWVLlny4ug" charset="UTF-8"></script><style>
   :root {
     --primary: #0369a1;
     --primary-light: #f0f9ff;
@@ -15,6 +15,8 @@
     --amber-light: #fffbeb;
     --danger: #b91c1c;
     --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -25,11 +27,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.68;
     padding: 24px;
   }
   .container {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
@@ -54,6 +56,7 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.4px;
     margin-bottom: 8px;
   }
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
@@ -67,20 +70,27 @@
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
   }
+  .print-btn:hover { transform: translateY(-1px); }
   main { padding: 28px 32px; }
-  section { margin-bottom: 32px; }
+  section { margin-bottom: 34px; }
   h2 {
-    font-size: 19px;
+    font-size: 19.5px;
     color: var(--primary);
     border-bottom: 2px solid var(--primary-border);
     padding-bottom: 8px;
     margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  p { margin-bottom: 10px; font-size: 14.5px; }
-  ul { padding-left: 20px; margin-bottom: 12px; }
+  h3 { font-size: 16px; color: #0f172a; margin: 16px 0 8px; }
+  p { margin-bottom: 11px; font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 6px; font-size: 14.5px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px; }
   .card {
     background: #fff;
@@ -92,11 +102,24 @@
   .card.teal { background: var(--teal-light); border-color: #99f6e4; }
   .card.amber { background: var(--amber-light); border-color: #fde68a; }
   .card.red { background: var(--danger-light); border-color: #fecaca; }
-  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .sky .card-title { color: var(--primary); }
   .teal .card-title { color: var(--teal); }
   .amber .card-title { color: var(--amber); }
   .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  .callout-trap {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -137,13 +160,107 @@
     font-weight: 600;
     cursor: pointer;
     color: #334155;
+    transition: all 0.15s;
   }
   .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* FLASHCARD, QUIZ & PAST EXAM STYLES */
+  .study-section {
+    background: #f8fafc;
+    border-top: 2px solid var(--primary-border);
+    padding: 28px 32px;
+  }
+  .past-exam-section {
+    background: #fffbeb;
+    border-top: 2px solid #fde68a;
+    padding: 26px 32px;
+  }
+  .past-exam-section h2 {
+    color: #b45309 !important;
+    border-bottom-color: #fde68a !important;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 155px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .fc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .fc-card.flipped {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .fc-card.flipped .fc-tag { color: #075985; }
+  .fc-body { font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.55; }
+  .fc-card.flipped .fc-body { font-weight: 500; color: #0c4a6e; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: right; }
+
+  .quiz-box {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .q-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.8px;
+    cursor: pointer;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: #e2e8f0; }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13.2px;
+    color: #334155;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
   @media print {
     body { background: #fff; padding: 0; }
     .container { box-shadow: none; border: none; }
-    .print-btn, .btn-group { display: none; }
+    .print-btn, .btn-group, .study-section, .past-exam-section { display: none; }
+    .diagram-box { break-inside: avoid; }
   }
 </style>
 </head>
@@ -151,23 +268,28 @@
 <div class="container">
   <header>
     <div>
-      <span class="badge">DERS 05 • RETİNA DEKOLMANI</span>
-      <h1>Retina Dekolmanı: Sınıflama, Patogenez ve Cerrahi</h1>
+      <span class="badge">DERS 05 • RETİNA DEKOLMANI (GENİŞLETİLMİŞ NOT)</span>
+      <h1>Retina Dekolmanı: Sınıflama, Patogenez, Muayene ve Cerrahi</h1>
       <p>Prof. Dr. Hakkı Birinci Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
     </div>
     <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
   </header>
 
   <main>
-    <!-- 1. TANIM VE SINIFLAMA -->
+    <!-- 1. TANIM, ADHEZYON MEKANİZMALARI VE SINIFLAMA -->
     <section>
-      <h2>1. Retina Dekolmanı Tanımı ve 3 Ana Klinik Tipi</h2>
-      <p><strong>Retina Dekolmanı (RD):</strong> 9 katlı <strong>Nörosensoriyal retinanın</strong> (fotoreseptör tabakası), altındaki <strong>Retina Pigment Epitelinden (RPE)</strong> subretinal sıvı birikimi veya traksiyon nedeniyle ayrılmasıdır. <em>(Not: RPE'nin koroidden ayrılmasına "RPE dekolmanı" denir.)</em></p>
+      <h2>1. Retina Dekolmanı Tanımı, Adhezyon Mekanizmaları ve 3 Klinik Tip</h2>
+      <p><strong>Retina Dekolmanı (RD):</strong> Embiyonik optik vezikülün iç yaprağından gelişen 9 katlı <strong>Nörosensoriyal retinanın</strong> (fotoreseptör dış segmentleri), dış yaprağından gelişen <strong>Retina Pigment Epitelinden (RPE)</strong> subretinal sıvı birikimi veya vitreoretinal traksiyon nedeniyle ayrılmasıdır. <em>(Not: RPE ile Bruch membranı arasına sıvı dolmasına "RPE dekolmanı" denir.)</em></p>
+
+      <div class="callout-trap">
+        <strong>🔬 Fizyoloji Bağlantısı — Normalde Retina Neden RPE'den Ayrılmaz?</strong><br>
+        İki tabaka arasında gerçek anatomik desmozom/sıkı bağlantı yoktur. Nörosensoriyal retinayı RPE'ye yapışık tutan 4 aktif/pasif kuvvet vardır: <strong>(1) RPE'nin subretinal sıvıyı koroide doğru sürekli pompalayan aktif transport pompası</strong> (en güçlü kuvvet!), <strong>(2)</strong> İnterfotoreseptör matriksin (mukopolisakkarit) yapıştırıcı etkisi, <strong>(3)</strong> İntraoküler basıncın vitreus üzerinden retinayı dış duvara itmesi ve <strong>(4)</strong> RPE mikrovilluslarının fotoreseptör dış segmentlerini sarması.
+      </div>
 
       <!-- İNTERAKTİF ŞEMA: 3 TİP RETİNA DEKOLMANI -->
       <div class="diagram-box">
         <div class="diagram-header">
-          <span class="diagram-title">🔬 İnteraktif Şema: Retina Dekolmanı Mekanizmaları</span>
+          <span class="diagram-title">🔬 İnteraktif Şema: Retina Dekolmanı Mekanizmaları (3 Klinik Tip)</span>
           <div class="btn-group">
             <button class="sim-btn active" onclick="setRDMode('rrd', this)">1. Regmatojen (Yırtıklı — En Sık)</button>
             <button class="sim-btn" onclick="setRDMode('trd', this)">2. Traksiyonel (Çekintili)</button>
@@ -175,19 +297,15 @@
           </div>
         </div>
         <svg viewBox="0 0 740 230" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-          <!-- Göz Duvarı Katmanları (Sklera, Koroid, RPE) -->
           <path d="M 60,30 Q 260,30 330,115 Q 260,200 60,200" fill="none" stroke="#64748b" stroke-width="6"/>
           <text x="65" y="22" font-size="11" font-weight="bold" fill="#475569">Sklera + Koroid + RPE (Dış Duvar)</text>
           <path d="M 60,36 Q 255,36 322,115 Q 255,194 60,194" fill="none" stroke="#92400e" stroke-width="3"/>
 
           <!-- 1. Regmatojen RD -->
           <g id="rdRRD">
-            <!-- Subretinal sıvı -->
             <path d="M 140,38 Q 225,85 275,78 Q 250,40 140,38 Z" fill="#bae6fd" opacity="0.85"/>
-            <!-- Nörosensoriyal Retina + Yırtık -->
             <path d="M 60,40 L 140,40 Q 200,88 228,82" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
             <path d="M 244,80 L 275,78 Q 318,115 255,190 L 60,190" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
-            <!-- Vitreus sıvısı giriş oku -->
             <path d="M 205,115 Q 225,95 236,68" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrBlue)"/>
             <text x="150" y="128" font-size="11" font-weight="bold" fill="#0369a1">Likefiye Vitreus Sıvısı Yırtıktan Girer</text>
 
@@ -204,9 +322,7 @@
 
           <!-- 2. Traksiyonel RD -->
           <g id="rdTRD" visibility="hidden">
-            <!-- Çadırlaşmış retina -->
             <path d="M 60,40 L 140,40 L 215,92 L 285,82 Q 318,115 255,190 L 60,190" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
-            <!-- Fibroglial bantlar -->
             <line x1="130" y1="135" x2="215" y2="92" stroke="#dc2626" stroke-width="3"/>
             <line x1="130" y1="135" x2="250" y2="86" stroke="#dc2626" stroke-width="2.5"/>
             <text x="105" y="152" font-size="11" font-weight="bold" fill="#b91c1c">Fibrovasküler Bant Çekintisi</text>
@@ -223,7 +339,6 @@
 
           <!-- 3. Eksüdatif RD -->
           <g id="rdERD" visibility="hidden">
-            <!-- Kubbe şeklinde sıvı birikimi -->
             <path d="M 140,188 Q 210,125 275,165 Q 250,192 140,188 Z" fill="#fef08a" stroke="#eab308"/>
             <path d="M 60,40 Q 252,40 318,115 Q 295,148 275,165 Q 210,125 140,188 L 60,190" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
             <text x="155" y="175" font-size="10.5" font-weight="bold" fill="#854d0e">Subretinal Eksüda (Yerçekimiyle Yer Değiştirir)</text>
@@ -247,43 +362,56 @@
       </div>
     </section>
 
-    <!-- 2. PREDİSPOZAN LEZYONLAR -->
+    <!-- 2. PREDİSPOZAN LEZYONLAR VE VİTREUS PATOGENEZİ -->
     <section>
-      <h2>2. Regmatojen RD'ye Predispozan Periferik Retinal Lezyonlar</h2>
+      <h2>2. Arka Vitreus Dekolmanı (AVD) ve Predispozan Periferik Lezyonlar</h2>
+      <p><strong>Arka Vitreus Dekolmanı (AVD):</strong> Yaşlanmayla birlikte vitreus jelindeki hyaluronik asit ve kollajen liflerinin sıvılaşması (<em>synchisis</em>) ve arka vitreus korteksinin retinanın iç limitan membranından ayrılmasıdır. 65 yaş üzerinde %60'ın üzerinde fizyolojik olarak gelişir; ancak vitreusun retinaya sıkı yapışık olduğu bölgelerde (<strong>vitreus tabanı, optik disk kenarı, majör damarlar ve lattis dejenerasyonu kenarları</strong>) çekinti yaparak <strong>at nalı (flepli) retina yırtığına</strong> yol açar.</p>
+
       <div class="grid-3">
         <div class="card red">
           <div class="card-title">1. Lattis (Kafes) Dejenerasyonu</div>
-          <p>Retina periferinde tel örgü/kafes şeklinde incelme alanları ve kenarlarında sıkı vitreoretinal yapışıklıklar vardır. <strong>Yüksek miyopilerde</strong> sıktır ve RRD'nin <strong>en önemli</strong> predispozan lezyonudur. Çevresine profilaktik <strong>Argon lazer</strong> veya <strong>kriyoterapi</strong> uygulanır.</p>
+          <p>Retina periferinde (özellikle üst-temporal kadranda) çaprazlaşan beyaz sklerotik damarların oluşturduğu kafes/tel örgü görünümüdür. İçinde retina incelmiştir, kenarlarında ise çok sıkı vitreoretinal yapışıklıklar vardır. <strong>Yüksek miyopilerde</strong> sıktır ve RRD'nin <strong>en önemli predispozan lezyonudur</strong>. Semptomatik veya karşı gözde RD varsa çevresine <strong>Argon lazer / kriyoterapi</strong> yapılır.</p>
         </div>
         <div class="card amber">
           <div class="card-title">2. Salyangoz İzi Dejenerasyonu</div>
-          <p>Periferik retinada salyangoz yürümüş gibi parlak beyaz, buzlu görünümlü incelme hatlarıdır; içinde yuvarlak atrofik delikler gelişebilir. Tedavisi lattis dejenerasyonu ile aynıdır.</p>
+          <p>Periferik retinada salyangoz yürümüş gibi parlak beyaz, buzlu/kar tanesi görünümlü keskin sınırlı incelme bantlarıdır. İçinde yuvarlak atrofik delikler gelişebilir ve RRD'ye yatkınlık oluşturur (eksüdatif dekolman sebebi değildir!).</p>
         </div>
         <div class="card sky">
-          <div class="card-title">3. Retinoskizis</div>
-          <p>Nörosensoriyal retinanın kendi katmanları arasında (en sık dış pleksiform – iç nükleer tabaka arası) yarılmasıdır. Mutlak skotom yapar; hem iç hem dış yaprakta yırtık oluşursa RRD gelişir.</p>
+          <div class="card-title">3. Dejeneratif Retinoskizis</div>
+          <p>Nörosensoriyal retinanın kendi katmanları arasında (en sık dış pleksiform ile iç nükleer tabaka arası) iki yaprağa ayrılmasıdır. Görme alanında <strong>mutlak skotom</strong> yapar (gerçek dekolmanda rölatif skotom vardır); yalnızca hem iç hem dış yaprakta birlikte yırtık gelişirse RRD'ye dönüşür.</p>
         </div>
+      </div>
+
+      <div class="card purple">
+        <div class="card-title">🔗 Retinal Yırtık ve Delik Tipleri (Lincoff Kuralları İpucu)</div>
+        <ul>
+          <li><strong>At Nalı (Flepli / U-şekilli) Yırtık:</strong> Vitreus traksiyonu ile oluşur; tabanı ora serrataya (perifere), tepesi arka kutba bakar. RRD oluşturma riski en yüksek yırtık tipidir!</li>
+          <li><strong>Operkulumlu Delik:</strong> Vitreus çekintisinin retina parçasını tamamen koparıp vitreus içine almasıyla oluşan yuvarlak deliktir.</li>
+          <li><strong>Atrofik Delik:</strong> Traksiyon olmadan kronik retina incelmesine (miyopi, lattis içi) bağlı gelişir; RD riski daha düşüktür.</li>
+          <li><strong>Retinal Diyaliz:</strong> Künt göz travması sonrası retinanın en ön yapışma yeri olan <strong>ora serratadan</strong> çepeçevre ayrılmasıdır (en sık alt-temporal ve üst-nazal kadranlarda).</li>
+        </ul>
       </div>
     </section>
 
     <!-- 3. KLİNİK BULGULAR VE TANI -->
     <section>
-      <h2>3. Klinik Belirtiler, Muayene ve Prognoz</h2>
+      <h2>3. Klinik Belirtiler, Muayene Bulguları ve Prognoz</h2>
       <div class="grid-2">
         <div class="card red">
           <div class="card-title">⚡ Subjektif Uyarıcı Belirtiler (Alarm Triad)</div>
           <ul>
-            <li><strong>1. Fotopsi (Işık Çakmaları):</strong> Vitreusun retinaya mekanik çekintisi (traksiyon) sonucu oluşur.</li>
-            <li><strong>2. Uçuşmalar (Miyodezopsi):</strong> Vitreus kondansasyonu veya yırtılan damardan sızan kan hücrelerine (<em>tütün tozu / Shafer belirtisi</em>) bağlı ani artan sinek uçuşmaları.</li>
-            <li><strong>3. Görme Alanı Kaybı ("Siyah Perde İnişi"):</strong> Dekolman ilerledikçe gelişir. <strong>Üst kadran dekolmanları</strong> yerçekimi nedeniyle makülaya çok hızlı iner (acil cerrahi gerekir!).</li>
+            <li><strong>1. Fotopsi (Işık Çakmaları):</strong> Vitreusun retinaya mekanik çekintisi (traksiyon) sonucu fotoreseptörlerin mekanik uyarılmasıyla özellikle karanlıkta ve göz hareketleriyle fark edilen şimşek çakmalarıdır.</li>
+            <li><strong>2. Uçuşmalar (Miyodezopsi):</strong> Vitreus kondansasyonuna (<em>Weiss halkası</em>) veya yırtılan retinal damardan vitreusa sızan eritrosit ve pigment granüllerine (<strong>Shafer belirtisi / "tütün tozu" görünümü</strong> — yırtık için %90 üzeri prediktiftir!) bağlı ani artan örümcek ağı / kurum yağması tarzı uçuşmalardır.</li>
+            <li><strong>3. Görme Alanı Kaybı ("Siyah Perde İnişi"):</strong> Subretinal sıvı arttıkça periferden merkeze doğru ilerleyen gölge/perde hissidir. <strong>Üst kadran dekolmanları</strong> yerçekimi nedeniyle makülaya çok hızlı iner (acil cerrahi gerekir!).</li>
           </ul>
         </div>
         <div class="card teal">
-          <div class="card-title">🩺 Objektif Bulgular &amp; Prognoz Kriteri</div>
+          <div class="card-title">🩺 Objektif Bulgular &amp; En Önemli Prognoz Kriteri</div>
           <ul>
-            <li><strong>Fundus:</strong> Dekole retina kabarık, opak/gri-beyaz, dalgalı ve katlantılıdır; yırtık bölgesi alttaki koroid nedeniyle parlak kırmızı görünür.</li>
-            <li><strong>GİB ve Pupilla:</strong> Genellikle GİB düşüktür (hipotoni); yaygın dekolmanda <strong>RAPD (+)</strong> bulunur. Ortam bulanıksa <strong>B-mod USG</strong> ile tanı konur.</li>
-            <li><strong>En Önemli Prognoz Kriteri:</strong> <strong>Makülanın tutulup tutulmadığıdır!</strong> Maküla henüz yatışıksa (<em>Macula-ON</em>) görmeyi korumak için acil cerrahi şarttır.</li>
+            <li><strong>Fundus Görünümü:</strong> Dekole retina kabarık, opak/gri-beyaz, kıvrımlı ve göz hareketleriyle dalgalanır; üzerindeki damarlar koyu renkli ve kıvrımlıdır. Yırtık bölgesi alttaki koroid vasküler yatağının görünmesiyle parlak kırmızı seçilir.</li>
+            <li><strong>Eksüdatif RD Ayırıcı Özelliği ("Shifting Fluid"):</strong> Eksüdatif dekolmanda bül düz yüzeyli, konveks ve gergindir; hasta başını çevirdiğinde subretinal sıvı yerçekimiyle yer değiştirir.</li>
+            <li><strong>GİB ve Pupilla:</strong> Genellikle GİB düşüktür (hipotoni — subretinal sıvının koroidden emilimi nedeniyle); yaygın dekolmanda <strong>RAPD (+)</strong> bulunur. Ortam bulanıksa (katarakt/vitreus hemorajisi) <strong>B-mod USG</strong> ile tanı konur.</li>
+            <li><strong>En Önemli Görsel Prognoz Kriteri:</strong> <strong>Makülanın tutulup tutulmadığıdır!</strong> Maküla henüz yatışıksa (<em>Macula-ON</em>) santral görmeyi korumak için ilk 24–48 saat içinde acil cerrahi şarttır.</li>
           </ul>
         </div>
       </div>
@@ -292,34 +420,53 @@
     <!-- 4. CERRAHİ TEDAVİ YÖNTEMLERİ -->
     <section>
       <h2>4. Regmatojen Retina Dekolmanında Cerrahi Yöntemler</h2>
+      <p>Regmatojen retina dekolmanı cerrahisinin 3 temel amacı vardır: <strong>(1) Tüm yırtıkları bulmak, (2) Yırtık çevresinde koryoretinal yapışıklık (retinopeksi — lazer veya kriyoterapi) oluşturmak ve (3) Vitreoretinal traksiyonu ortadan kaldırarak retinayı RPE ile buluşturmak.</strong></p>
       <table>
         <thead>
           <tr>
             <th style="width:24%;">Cerrahi Yöntem</th>
             <th style="width:44%;">Uygulama Prensibi</th>
-            <th style="width:32%;">Endikasyon &amp; Özellikler</th>
+            <th style="width:32%;">Endikasyon &amp; Komplikasyonlar</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>1. Pnömatik Retinopeksi</strong></td>
-            <td>Göz içine <strong>0.2–0.3 cc genleşen gaz</strong> (SF₆ veya C₃F₈) enjekte edilir; hastaya uygun baş pozisyonu verilerek gaz kabarcığının üstteki yırtığı kapatması sağlanır, ardından lazer/kriyoterapi yapılır.</td>
-            <td><strong>Üst kadran (saat 8–4 arası)</strong> yer alan, tek veya birbirine yakın küçük yırtıklarda ofis şartlarında uygulanabilen minimal invaziv yöntemdir.</td>
+            <td>Göz içine pars planadan <strong>0.2–0.3 cc genleşen gaz</strong> (SF₆ veya C₃F₈) enjekte edilir; hastaya uygun baş pozisyonu verilerek gaz kabarcığının üstteki yırtığı içeriden kapatması sağlanır, ardından lazer veya kriyoterapi ile yırtık çevresi yapıştırılır.</td>
+            <td><strong>Üst 2/3 kadranda (saat 8–4 arası)</strong> yer alan, tek veya 1 saat kadranı içinde birbirine yakın küçük yırtıklarda ofis şartlarında uygulanabilen minimal invaziv yöntemdir.</td>
           </tr>
           <tr>
-            <td><strong>2. Skleral Serklaj (Çevreleme)</strong></td>
-            <td>Dışarıdan sklera üzerine dikilen <strong>silikon bant/sünger</strong> ile göz duvarı içeri çökertilerek vitreus çekintisi gevşetilir ve yırtık RPE ile buluşturulur.</td>
-            <td>Genç, fakik, tek/ön yerleşimli yırtıklarda tercih edilir. Ön-arka çapı uzattığı için <strong>aksiyel miyopi</strong> ve postop ağrı yapabilir.</td>
+            <td><strong>2. Skleral Serklaj (Çevreleme / Çökertme)</strong></td>
+            <td>Dışarıdan sklera üzerine dikilen <strong>silikon bant veya sünger</strong> ile göz duvarı içeri doğru çökertilerek (indentation) vitreus çekintisi gevşetilir ve yırtık dudakları RPE ile yaklaştırılır; kriyoterapi ile yapıştırılır.</td>
+            <td>Genç, fakik (kendi lensi duran), tek/ön yerleşimli yırtıklarda ve retinal diyalizde tercih edilir. Ön-arka çapı uzattığı için <strong>aksiyel miyopi</strong>, diplopi ve postop ağrı yapabilir.</td>
           </tr>
           <tr>
             <td><strong>3. Pars Plana Vitrektomi (PPV)</strong></td>
-            <td>Limbusun 3–4 mm gerisindeki <strong>pars planadan</strong> 3 port (kesici, ışık, infüzyon) ile girilerek vitreus ve PVR membranları temizlenir, subretinal sıvı drene edilir, endolazer yapılır ve tamponad konur.</td>
-            <td><strong>Günümüzde en sık kullanılan yöntemdir.</strong> Tamponad olarak kısa süreli <strong>Gaz</strong> (kendiliğinden emilir, uçak yolculuğu yasak!) veya ağır/komplike olgularda <strong>Silikon yağı</strong> (iyileşince 3–6 ayda çıkarılmalıdır) kullanılır.</td>
+            <td>Limbusun 3–4 mm gerisindeki avasküler <strong>pars planadan</strong> 3 mikro-port (vitrektomi kesicisi, fiberoptik ışık, infüzyon kanülü) ile girilerek vitreus ve PVR membranları temizlenir, subretinal sıvı drene edilir, endolazer yapılır ve iç tamponad konur.</td>
+            <td><strong>Günümüzde en sık kullanılan yöntemdir</strong> (özellikle psödofakik, dev yırtıklı, arka yerleşimli, vitreus hemorajili veya PVR'li olgularda). Tamponad olarak kısa süreli <strong>Gaz</strong> (kendiliğinden emilir, <strong>uçak yolculuğu ve yüksek rakım yasaktır!</strong>) veya komplike olgularda <strong>Silikon yağı</strong> (iyileşince 3–6 ayda çıkarılır; katarakt ve glokom yapabilir) kullanılır.</td>
           </tr>
         </tbody>
       </table>
     </section>
   </main>
+
+  <!-- KONU SONU PEKİŞTİRME: FLASHCARD + TEST -->
+  <div class="study-section">
+    <h2>🧠 Konu Sonu Aktif Tekrar: Flashcard Kartları (Tıkla &amp; Çevir)</h2>
+    <p style="font-size:13.5px; color:#475569;">Kartların üzerine tıklayarak cevabı ve klinik gerekçeyi görebilirsin.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+
+    <h2 style="margin-top:32px;">📝 Konu Sonu Mini Test (5 Soru)</h2>
+    <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
+    <div class="quiz-box" id="quizContainer"></div>
+  </div>
+
+  <!-- ÇIKMIŞ SINAV SORULARI -->
+  <div class="past-exam-section">
+    <h2>🏛️ Çıkmış Sınav Soruları (Teorik)</h2>
+    <p style="font-size:13.5px; color:#78350f;">Bu konudan önceki dönem sınavlarında çıkmış teorik soru (doğru şıkkı işaretleyerek kontrol et):</p>
+    <div class="quiz-box" id="pastQuizContainer"></div>
+  </div>
 </div>
 
 <script>
@@ -330,6 +477,175 @@
     document.getElementById('rdTRD').setAttribute('visibility', mode === 'trd' ? 'visible' : 'hidden');
     document.getElementById('rdERD').setAttribute('visibility', mode === 'erd' ? 'visible' : 'hidden');
   }
+
+  const FLASHCARDS = [
+    {
+      q: "Retina dekolmanı anatomik olarak hangi iki tabakanın birbirinden ayrılmasıdır?",
+      a: "9 katlı Nörosensoriyal retinanın (fotoreseptör dış segmentleri), altındaki Retina Pigment Epitelinden (RPE) ayrılmasıdır. (RPE'nin Bruch membranından ayrılmasına ise RPE dekolmanı denir)."
+    },
+    {
+      q: "Biyomikroskopide ön vitreusta görülen 'Shafer belirtisi (tütün tozu)' nedir ve klinik önemi nedir?",
+      a: "Retina yırtığı sırasında RPE hücrelerinin ve eritrositlerin yırtıktan ön vitreusa dökülmesidir. Akut Arka Vitreus Dekolmanı (AVD) olan bir hastada Shafer belirtisi (+) ise %90'ın üzerinde tam kat retina yırtığı vardır!"
+    },
+    {
+      q: "Regmatojen retina dekolmanında görsel prognozu belirleyen en kritik faktör nedir?",
+      a: "Makülanın tutulup tutulmadığıdır! Maküla henüz ayrılmamışsa (Macula-ON) santral görmeyi korumak için ilk 24–48 saat içinde acil cerrahi gerekir; maküla ayrılmışsa (Macula-OFF) görsel prognoz daha kısıtlıdır."
+    },
+    {
+      q: "Eksüdatif (seröz) retina dekolmanını regmatojen tipten ayıran en tipik klinik bulgu ve tedavi prensibi nedir?",
+      a: "Retina yırtığı ve vitreus traksiyonu yoktur; hasta başını hareket ettirdiğinde subretinal sıvı yerçekimiyle yer değiştirir ('shifting fluid'). Tedavisi cerrahi DEĞİL, altta yatan nedenin (VKH, tümör, malign HT) tedavisidir."
+    },
+    {
+      q: "Pnömatik retinopeksi hangi yerleşimli yırtıklarda tercih edilir ve göz içine gaz verilen hastaya hangi kesin yasak uygulanır?",
+      a: "Üst 2/3 kadranda (saat 8–4 arası) yer alan küçük yırtıklarda tercih edilir. Göz içine genleşen gaz (SF6 / C3F8) verilen hastaların gaz tamamen emilene kadar UÇAK YOLCULUĞU yapması ve yüksek rakıma çıkması (gaz genleşip GİB'i patlatacağı için) kesinlikle yasaktır!"
+    },
+    {
+      q: "Künt göz travması sonrası retinanın en ön yapışma yerinden çepeçevre ayrılmasına ne ad verilir?",
+      a: "Retinal Diyaliz — retinanın ora serratadan ayrılmasıdır; künt travmalarda en sık alt-temporal ve üst-nazal kadranlarda görülür ve sıklıkla skleral serklaj ile tedavi edilir."
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: "1. Regmatojen (yırtıklı) retina dekolmanı gelişimi için en önemli periferik retinal predispozan lezyon aşağıdakilerden hangisidir?",
+      opts: [
+        "Sert maküler drusen",
+        "Lattis (kafes) dejenerasyonu",
+        "Medüllü sinir lifleri",
+        "Optik disk druseni",
+        "Konjenital RPE hipertrofisi"
+      ],
+      ans: 1,
+      exp: "Lattis (kafes) dejenerasyonu yüksek miyoplarda sık görülen, kenarlarında sıkı vitreoretinal yapışıklıklar bulunan periferik retina incelmesidir ve regmatojen retina dekolmanının en önemli predispozan lezyonudur."
+    },
+    {
+      stem: "2. 59 yaşında yüksek miyop kadın hasta 2 gündür sağ gözünde şimşek çakmaları (fotopsi) ve ani başlayan kurum yağması şeklinde uçuşmalar tarifliyor; bugün ise görme alanının alt nazal kısmında siyah bir perde indiğini ifade ediyor. Bu hastada yırtığın en olası yerleşimi ve cerrahi aciliyet durumu nedir?",
+      opts: [
+        "Alt nazal kadranda yırtık — 1 ay sonra elektif cerrahi",
+        "Üst temporal kadranda yırtık — Maküla tutulmadan (Macula-ON) acil cerrahi",
+        "Fovea merkezinde delik — Medikal steroid tedavisi",
+        "Optik disk başında ödem — Lomber ponksiyon",
+        "Alt temporal kadranda eksüda — İzlem"
+      ],
+      ans: 1,
+      exp: "Optik projeksiyon ters olduğu için alt nazal görme alanı kaybı ÜST TEMPORAL kadrandaki retina dekolmanını gösterir. Üst kadran dekolmanları yerçekimiyle makülaya çok hızlı ineceği için acil cerrahi endikasyonu vardır."
+    },
+    {
+      stem: "3. Aşağıdaki hastalıklardan hangisi yırtık olmaksızın vitreus içindeki fibrovasküler membranların kasılması sonucu Traksiyonel Retina Dekolmanına yol açar?",
+      opts: [
+        "Proliferatif diyabetik retinopati (PDR)",
+        "Kuru tip yaşa bağlı maküla dejenerasyonu",
+        "Primer açık açılı glokom",
+        "Senil nükleer katarakt",
+        "Santral seröz koryoretinopati"
+      ],
+      ans: 0,
+      exp: "Proliferatif diyabetik retinopati (PDR), prematüre retinopatisi (ROP), orak hücreli anemi ve penetran travma sonrası gelişen fibroglial bantlar retinayı RPE'den çekerek traksiyonel retina dekolmanı yapar."
+    },
+    {
+      stem: "4. Pars plana vitrektomi (PPV) ameliyatı sırasında iç tamponad olarak göz içine genleşen gaz (C3F8) verilen bir hastaya taburculukta mutlaka verilmesi gereken hayati uyarı aşağıdakilerden hangisidir?",
+      opts: [
+        "İlk 6 ay boyunca bol su içmemesi",
+        "Gaz tamamen emilene kadar uçak yolculuğu yapmaması ve yüksek rakıma çıkmaması",
+        "Gözüne her gün pilokarpin damlatması",
+        "Sürekli sırtüstü (supin) pozisyonda yatması",
+        "Katarakt gelişmeyeceği için kontrole gelmesine gerek olmadığı"
+      ],
+      ans: 1,
+      exp: "Atmosfer basıncı düştüğünde (uçak yolculuğu veya yüksek dağlara çıkış) göz içindeki gaz kabarcığı Boyle yasasına göre hızla genleşerek GİB'i 70–80 mmHg'ye çıkarır ve santral retinal arter tıkanıklığına yol açar."
+    },
+    {
+      stem: "5. Şiddetli hipertansiyon ve katarakt nedeniyle fundusu seçilemeyen bir hastada retina dekolmanı varlığını ve vitreus hemorajisini ortaya koymak için kullanılacak en uygun tanı yöntemi hangisidir?",
+      opts: [
+        "Humphrey otomatize görme alanı",
+        "B-mod oküler ultrasonografi (USG)",
+        "Gonioskopi",
+        "Pakimetri",
+        "Ishihara renkli görme testi"
+      ],
+      ans: 1,
+      exp: "Kornea opasitesi, yoğun katarakt veya vitreus hemorajisi nedeniyle optik ortamın kapalı olduğu durumlarda arka segmenti (retina dekolmanı, koroid dekolmanı, GİYC) değerlendirmenin altın standardı B-mod USG'dir."
+    }
+  ];
+
+  const PAST_QUIZ = [
+    {
+      stem: "Çıkmış Soru 1: Hangisi eksüdatif retina dekolmanı sebebi değildir?",
+      opts: [
+        "Salyangoz izi dejenerasyonu",
+        "Hipertansiyon",
+        "Harada hastalığı",
+        "Retinal vasküler yapıdaki telenjiektazik bozukluklar",
+        "Göz içi tümörleri"
+      ],
+      ans: 0,
+      exp: "Salyangoz izi dejenerasyonu (lattis dejenerasyonu gibi) periferik retinada incelme ve atrofik deliklere yol açarak REGMATOJEN (yırtıklı) retina dekolmanına zemin hazırlar; eksüdatif dekolman sebebi değildir. Malign HT, Vogt-Koyanagi-Harada (VKH) hastalığı, Coats hastalığı (retinal telenjiektazi) ve koroid tümörleri eksüdatif RD yapar."
+    }
+  ];
+
+  const fcCont = document.getElementById('fcContainer');
+  FLASHCARDS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'fc-card';
+    card.dataset.flipped = '0';
+    card.innerHTML = `
+      <div>
+        <div class="fc-tag">KART ${idx + 1} • SORU</div>
+        <div class="fc-body">${item.q}</div>
+      </div>
+      <div class="fc-hint">Cevabı görmek için tıkla ↻</div>
+    `;
+    card.onclick = () => {
+      const isFlipped = card.dataset.flipped === '1';
+      if (!isFlipped) {
+        card.dataset.flipped = '1';
+        card.classList.add('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • CEVAP`;
+        card.querySelector('.fc-body').textContent = item.a;
+        card.querySelector('.fc-hint').textContent = 'Soruya dönmek için tıkla ↺';
+      } else {
+        card.dataset.flipped = '0';
+        card.classList.remove('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • SORU`;
+        card.querySelector('.fc-body').textContent = item.q;
+        card.querySelector('.fc-hint').textContent = 'Cevabı görmek için tıkla ↻';
+      }
+    };
+    fcCont.appendChild(card);
+  });
+
+  function renderQuizList(items, containerId) {
+    const cont = document.getElementById(containerId);
+    items.forEach((q) => {
+      const box = document.createElement('div');
+      box.className = 'q-item';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      box.innerHTML = `
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-opts">
+          ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+        </div>
+        <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+      `;
+      const btns = box.querySelectorAll('.q-opt');
+      const exp = box.querySelector('.q-exp');
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          const chosen = parseInt(btn.dataset.idx, 10);
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === chosen) b.classList.add('wrong');
+          });
+          exp.classList.add('show');
+        };
+      });
+      cont.appendChild(box);
+    });
+  }
+
+  renderQuizList(QUIZ, 'quizContainer');
+  renderQuizList(PAST_QUIZ, 'pastQuizContainer');
 </script>
 </body>
 </html>
