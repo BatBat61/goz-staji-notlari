@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glokom-1: Tanı ve Muayene Yöntemleri | Prof. Dr. Nurşen Arıtürk</title>
+<title>Glokom-1: Tanım, Patofizyoloji ve Muayene Yöntemleri | Prof. Dr. Nurşen Arıtürk</title>
 <style>
   :root {
     --primary: #0f766e;
@@ -15,6 +15,8 @@
     --accent-light: #fffbeb;
     --danger: #b91c1c;
     --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -25,11 +27,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.68;
     padding: 24px;
   }
   .container {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
@@ -58,7 +60,7 @@
     margin-bottom: 8px;
   }
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
-  header p { font-size: 14px; opacity: 0.9; }
+  header p { font-size: 14px; opacity: 0.92; }
   .print-btn {
     background: #fff;
     color: var(--primary);
@@ -73,9 +75,9 @@
   }
   .print-btn:hover { transform: translateY(-1px); }
   main { padding: 28px 32px; }
-  section { margin-bottom: 32px; }
+  section { margin-bottom: 34px; }
   h2 {
-    font-size: 19px;
+    font-size: 19.5px;
     color: var(--primary);
     border-bottom: 2px solid var(--primary-border);
     padding-bottom: 8px;
@@ -84,11 +86,12 @@
     align-items: center;
     gap: 8px;
   }
-  h3 { font-size: 16px; color: #0f172a; margin: 14px 0 8px; }
-  p { margin-bottom: 10px; font-size: 14.5px; }
-  ul { padding-left: 20px; margin-bottom: 12px; }
+  h3 { font-size: 16px; color: #0f172a; margin: 16px 0 8px; }
+  p { margin-bottom: 11px; font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 6px; font-size: 14.5px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px; }
   .card {
     background: #fff;
     border: 1px solid var(--border);
@@ -99,11 +102,24 @@
   .card.blue { background: var(--secondary-light); border-color: #bfdbfe; }
   .card.amber { background: var(--accent-light); border-color: #fde68a; }
   .card.red { background: var(--danger-light); border-color: #fecaca; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
   .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .teal .card-title { color: var(--primary); }
   .blue .card-title { color: var(--secondary); }
   .amber .card-title { color: var(--accent); }
   .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  .callout-trap {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -156,16 +172,99 @@
     background: #0f172a;
     color: #f8fafc;
     font-family: monospace;
-    font-size: 14px;
+    font-size: 13.5px;
     padding: 6px 14px;
     border-radius: 8px;
     margin: 6px 0;
   }
   .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* FLASHCARD & QUIZ STYLES */
+  .study-section {
+    background: #f8fafc;
+    border-top: 2px solid var(--primary-border);
+    padding: 28px 32px;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 155px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .fc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .fc-card.flipped {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .fc-card.flipped .fc-tag { color: #115e59; }
+  .fc-body { font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.55; }
+  .fc-card.flipped .fc-body { font-weight: 500; color: #134e4a; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: right; }
+
+  .quiz-box {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .q-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.8px;
+    cursor: pointer;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: #e2e8f0; }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13.2px;
+    color: #334155;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
   @media print {
     body { background: #fff; padding: 0; }
     .container { box-shadow: none; border: none; }
-    .print-btn, .btn-group { display: none; }
+    .print-btn, .btn-group, .study-section { display: none; }
     .diagram-box { break-inside: avoid; }
   }
 </style>
@@ -174,37 +273,50 @@
 <div class="container">
   <header>
     <div>
-      <span class="badge">DERS 01 • GLOKOM BÖLÜM 1</span>
-      <h1>Glokom: Tanım, Patofizyoloji ve Muayene Yöntemleri</h1>
+      <span class="badge">DERS 01 • GLOKOM BÖLÜM 1 (GENİŞLETİLMİŞ NOT)</span>
+      <h1>Glokom: Tanım, Patofizyoloji, Hümör Aköz ve Muayene Yöntemleri</h1>
       <p>Prof. Dr. Nurşen Arıtürk Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
     </div>
     <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
   </header>
 
   <main>
-    <!-- 1. TANIM VE EPİDEMİYOLOJİ -->
+    <!-- 1. TANIM, EPİDEMİYOLOJİ VE KAVRAM AYRIMLARI -->
     <section>
-      <h2>1. Glokom Tanımı, Epidemiyoloji ve Göz İçi Basıncı (GİB)</h2>
-      <p><strong>Glokom:</strong> Etyolojisi kesin olarak bilinmeyen, multifaktöriyel, progresif seyirli; retina sinir lifi tabakası (RSLT) ve ganglion hücre kaybı ile giden <strong>kronik bir optik nöropatidir</strong>. Dünyada kalıcı (irreversible) körlüğün 2. en sık nedenidir (1. sırada tedavi edilebilir katarakt yer alır).</p>
-      
+      <h2>1. Glokom Tanımı, Epidemiyoloji ve Temel Kavramlar</h2>
+      <p><strong>Glokom (Karasu Hastalığı):</strong> Etyolojisi kesin olarak tek bir nedene bağlanamayan, multifaktöriyel, progresif seyirli; <strong>retina ganglion hücreleri (RGH) ve aksonlarının (retina sinir lifi tabakası — RSLT) kaybı</strong>, buna eşlik eden karakteristik <strong>optik sinir başı çukurlaşması (cupping)</strong> ve geri dönüşümsüz <strong>görme alanı defektleri</strong> ile seyreden kronik bir optik nöropatidir. Dünya genelinde <strong>kalıcı (irreversible) körlüğün 2. en sık nedenidir</strong> (1. sırada tedavi edilebilir körlük nedeni olan katarakt yer alır).</p>
+
+      <div class="callout-trap">
+        <strong>🎯 Sözlü &amp; Sınav Ayrımı — Yüksek GİB ≠ Tek Başına Glokom!</strong><br>
+        Eskiden glokom doğrudan "göz tansiyonu yüksekliği" olarak tanımlanırdı. Günümüzde glokomun merkezinde <strong>optik sinir hasarı</strong> vardır:
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li><strong>Oküler Hipertansiyon (OHT):</strong> GİB &gt; 21 mmHg olmasına rağmen optik disk başı ve görme alanı tamamen normaldir (5 yıl içinde yaklaşık %10'u glokoma dönüşür).</li>
+          <li><strong>Normal Tansiyonlu Glokom (NTG):</strong> GİB hiçbir ölçümde 21 mmHg'yi geçmemesine rağmen tipik glokomatöz optik disk çukurlaşması ve görme alanı kaybı vardır (vasküler yetmezlik/vazospazm ön plandadır).</li>
+        </ul>
+      </div>
+
       <div class="grid-2">
         <div class="card teal">
-          <div class="card-title">📊 Epidemiyolojik Veriler</div>
+          <div class="card-title">📊 Epidemiyolojik Veriler ve Halk Sağlığı Önemi</div>
           <ul>
             <li>Dünyada yaklaşık <strong>105 milyon</strong> glokom hastası ve <strong>7 milyon</strong> bilateral körlük mevcuttur.</li>
-            <li>Glokoma bağlı körlük oranı gelişmiş ülkelerde <strong>%2.5–8</strong> iken, gelişmekte olan ülkelerde <strong>%23</strong>'e çıkar.</li>
-            <li><strong>40 yaş</strong> üzerinde sıklığı artar; olguların %80'inde GİB yüksek iken %20'sinde normal sınırlardadır.</li>
-            <li>20 yıllık tedavi sürecinde bile tek taraflı körlük %27, çift taraflı körlük %10 oranında gelişebilir.</li>
+            <li>Glokoma bağlı körlük oranı tanı ve tedaviye erişimin iyi olduğu gelişmiş ülkelerde <strong>%2.5–8</strong> iken, gelişmekte olan ülkelerde <strong>%23</strong>'e kadar yükselir.</li>
+            <li><strong>40 yaş</strong> üzerinde sıklığı belirgin artar; glokom olgularının yaklaşık <strong>%80'inde GİB yüksek</strong>, <strong>%20'sinde ise normal</strong> sınırlardadır.</li>
+            <li>Sinsi seyirli olduğu için gelişmiş ülkelerde bile hastaların yarısı, gelişmekte olan ülkelerde ise %90'ı hastalığının farkında değildir. 20 yıllık tedavi sürecinde dahi tek taraflı körlük %27, çift taraflı körlük %10 oranında gelişebilmektedir.</li>
           </ul>
         </div>
         <div class="card blue">
           <div class="card-title">💧 Hümör Aköz Dinamiği &amp; Goldmann Denklemi</div>
           <ul>
-            <li><strong>Normal GİB:</strong> 10–21 mmHg (Kornea, sklera, lens ve vitreus hacmi sabittir; değişken tek parametre hümör aközdür).</li>
-            <li><strong>Üretim:</strong> Korpus siliare (pars plikata) non-pigmente epitelinden arka kamaraya <strong>2–3 µL/dk</strong> hızla salgılanır (AK: 60 µL, ÖK: 250 µL; 1.5–2 saatte yenilenir).</li>
-            <li><strong>Dışa Akım:</strong> %80 <em>Trabeküler sistem</em> (basınca bağımlı) + %20 <em>Uveaskleral sistem</em> (basınçtan bağımsız).</li>
+            <li><strong>GİB Dengesi:</strong> Göz küresindeki kornea, sklera, lens ve vitreus hacmi sabit olduğu için GİB'i belirleyen dinamik parametre <strong>hümör aköz yapımı ile dışa akımı arasındaki dengedir</strong>. Normal GİB: <strong>10–21 mmHg</strong> (gün içi diürnal varyasyon normalde &lt;4–5 mmHg, glokomda &gt;8–10 mmHg).</li>
+            <li><strong>Üretim Yeri ve Hızı:</strong> Korpus siliarenin <em>pars plikata</em> bölümündeki siliyer uzantıların non-pigmente epitelinden arka kamaraya <strong>2–3 µL/dk</strong> hızla salgılanır (%80 aktif sekresyon — Na⁺/K⁺-ATPaz ve karbonik anhidraz enzimi aracılı; %20 ultrafiltrasyon ve difüzyon).</li>
+            <li><strong>Hacim ve Yenilenme:</strong> Arka kamara <strong>60 µL</strong>, ön kamara <strong>250 µL</strong> hacmindedir; hümör aköz her <strong>1.5–2 saatte bir</strong> tamamen yenilenir.</li>
+            <li><strong>İki Dışa Akım Yolu:</strong>
+              <br>1. <em>Trabeküler (Konvansiyonel) Yol (%80–85):</em> GİB'e bağımlıdır. Trabeküler ağ → Schlemm kanalı → kollektör kanallar → episkleral venler.
+              <br>2. <em>Uveaskleral (Non-konvansiyonel) Yol (%15–20):</em> GİB'den bağımsızdır. Siliyer kas lifleri arasından suprakoroidal boşluğa ve skleraya geçer.</li>
           </ul>
-          <div class="formula-pill">P (GİB) = (F / C) + Pv &nbsp;veya&nbsp; P = F × R + Pv</div>
+          <div class="formula-pill">P (GİB) = (F / C) + Pv &nbsp;&nbsp;|&nbsp;&nbsp; P = F × R + Pv</div>
+          <p style="font-size:12.5px; color:#475569; margin-top:4px; margin-bottom:0;"><em>F:</em> Hümör aköz yapım hızı (µL/dk), <em>C:</em> Dışa akım kolaylığı (facility), <em>R:</em> Dışa akım direnci (1/C), <em>Pv:</em> Episkleral venöz basınç (~8–10 mmHg).</p>
         </div>
       </div>
 
@@ -219,44 +331,31 @@
           </div>
         </div>
         <svg id="aqSvg" viewBox="0 0 760 270" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-          <!-- Arka plan yapıları -->
-          <!-- Sklera ve Kornea -->
           <path d="M 80,40 Q 250,15 410,95 L 430,115 Q 250,45 95,65 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
           <text x="190" y="32" font-size="12" font-weight="bold" fill="#334155">KORNEA</text>
           <text x="415" y="92" font-size="12" font-weight="bold" fill="#334155">SKLERA</text>
 
-          <!-- Schlemm Kanalı -->
           <ellipse id="schlemm" cx="385" cy="95" rx="11" ry="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
           <text x="365" y="76" font-size="11" font-weight="bold" fill="#0369a1">Schlemm Kanalı</text>
 
-          <!-- Trabeküler Ağ -->
           <polygon id="trabecula" points="355,102 395,98 388,118 352,115" fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
           <text x="315" y="92" font-size="11" font-weight="bold" fill="#854d0e">Trabeküler Ağ</text>
 
-          <!-- Siliyer Cisim -->
           <path d="M 388,118 L 490,145 L 475,185 L 395,165 Q 375,145 388,118 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
           <text x="425" y="162" font-size="11" font-weight="bold" fill="#881337">Korpus Siliare</text>
 
-          <!-- Lens -->
           <path d="M 70,175 Q 190,140 315,185 Q 190,235 70,175 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
           <text x="165" y="185" font-size="13" font-weight="bold" fill="#0369a1">LENS</text>
-          <!-- Zonüller -->
           <line x1="315" y1="180" x2="395" y2="155" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
           <line x1="315" y1="190" x2="395" y2="165" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
 
-          <!-- İris (Dinamik pozisyon) -->
           <path id="irisPath" d="M 385,122 L 195,148 L 195,162 L 382,138 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
           <text x="235" y="143" font-size="12" font-weight="bold" fill="#1e3a8a">İRİS</text>
 
-          <!-- Akış Okları -->
-          <!-- Üretim -->
           <path id="flowProd" d="M 400,152 Q 360,170 330,162" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
-          <!-- Pupil geçişi -->
           <path id="flowPupil" d="M 320,162 L 175,158 Q 155,140 185,125 L 348,110" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
-          <!-- Uveaskleral -->
           <path id="flowUvea" d="M 365,120 Q 410,130 470,140" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowIndigo)"/>
           
-          <!-- Blokaj uyarısı -->
           <g id="blockBadge" visibility="hidden">
             <rect x="495" y="30" width="245" height="90" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
             <text id="blockTitle" x="510" y="54" font-size="13" font-weight="bold" fill="#b91c1c">Durum Başlığı</text>
@@ -273,21 +372,31 @@
             </marker>
           </defs>
         </svg>
-        <p class="caption" id="aqCaption"><strong>Normal Açık Açı:</strong> Arka kamarada üretilen hümör aköz pupilladan ön kamaraya geçer; %80'i trabeküler ağ → Schlemm kanalı → episkleral venler yoluyla, %20'si uveaskleral yolla gözü terk eder (GİB: 10–21 mmHg).</p>
+        <p class="caption" id="aqCaption"><strong>Normal Açık Açı:</strong> Arka kamarada üretilen hümör aköz pupilladan ön kamaraya geçer; %80–85'i trabeküler ağ → Schlemm kanalı → episkleral venler yoluyla, %15–20'si uveaskleral yolla gözü terk eder (GİB: 10–21 mmHg).</p>
       </div>
     </section>
 
     <!-- 2. PATOFİZYOLOJİ -->
     <section>
       <h2>2. Glokomatöz Optik Sinir Hasarı Mekanizmaları</h2>
+      <p>Glokomda retina ganglion hücrelerinin ölümünü açıklayan iki temel mekanizma birlikte rol oynar ve ortak son yol olan <strong>apoptozis</strong> (programlı hücre ölümü) üzerinden sinir lifi kaybına yol açar:</p>
       <div class="grid-2">
         <div class="card amber">
-          <div class="card-title">⚙️ 1. Mekanik Teori &amp; Apoptozis</div>
-          <p>Artan GİB doğrudan retina sinir liflerine bası yapar ve skleradaki elek şeklindeki <strong>lamina kribrozayı</strong> geriye doğru esnetir. Buradan geçen aksonlarda aksoplazmik akım bozulur; beyinden gelen <strong>nörotrofik faktörler</strong> retina ganglion hücrelerine ulaşamayınca programlı hücre ölümü (<strong>apoptozis</strong>) tetiklenir.</p>
+          <div class="card-title">⚙️ 1. Mekanik Teori &amp; Retrograd Aksoplazmik Blokaj</div>
+          <ul>
+            <li>Artan GİB, optik sinir başındaki sinir liflerine doğrudan bası yapar ve skleranın arka kısmındaki elek şeklindeki <strong>lamina kribrozayı</strong> geriye doğru esnetir (bowing).</li>
+            <li>Lamina kribroza deliklerinin deformasyonu içinden geçen ganglion aksonlarını sıkıştırır; <strong>retrograd aksoplazmik akım</strong> durur.</li>
+            <li>Beyindeki lateral genikülat nükleustan (LGN) akson yoluyla retina ganglion hücre gövdesine taşınan <strong>nörotrofik büyüme faktörleri (BDNF vb.)</strong> ulaşamayınca hücrede <strong>apoptozis</strong> tetiklenir.</li>
+            <li>Ölen hücrelerden ortama salınan aşırı <strong>glutamat</strong> (eksitotoksisite) ve serbest radikaller komşu sağlam ganglion hücrelerinde de ikincil hasar başlatır.</li>
+          </ul>
         </div>
         <div class="card red">
-          <div class="card-title">🩸 2. Vasküler (İskemik) Teori</div>
-          <p>Yüksek GİB veya sistemik hipotansiyon (özellikle nokturnal hipotansiyon), optik sinir başını besleyen kısa posterior siliyer arter kapillerlerinde perfüzyon basıncını düşürerek kronik iskemi ve sinir lifi kaybına yol açar.</p>
+          <div class="card-title">🩸 2. Vasküler (İskemik) Teori &amp; Perfüzyon Basıncı</div>
+          <ul>
+            <li>Optik sinir başının ön laminar ve laminar bölgeleri <strong>kısa posterior siliyer arterler</strong> (Zinn-Haller halkası) tarafından beslenir.</li>
+            <li><strong>Oküler Perfüzyon Basıncı = Ortalama Arteriyel Basınç − GİB</strong> formülüne göre; GİB'in yükselmesi veya sistemik kan basıncının düşmesi (özellikle gece antihipertansif ilaçlara bağlı <strong>nokturnal hipotansiyon</strong>) optik sinir başında kronik iskemiye yol açar.</li>
+            <li>Vasküler otoregülasyon bozukluğu (migren, Raynaud fenomeni, uyku apnesi) olan bireylerde düşük GİB değerlerinde bile (<strong>Normal Tansiyonlu Glokom</strong>) iskemik akson kaybı gelişir.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -295,51 +404,69 @@
     <!-- 3. TANI VE MUAYENE YÖNTEMLERİ -->
     <section>
       <h2>3. Glokomda Tanı ve Muayene Yöntemleri</h2>
+      <p>Tek bir testle glokom tanısı konmaz; yapısal hasar (optik disk + OCT) ile fonksiyonel hasar (görme alanı) ve risk faktörleri (GİB + pakimetri + gonioskopi) birlikte değerlendirilir.</p>
       <table>
         <thead>
           <tr>
-            <th style="width:22%;">Yöntem</th>
-            <th style="width:38%;">Teknik &amp; Prensip</th>
-            <th style="width:40%;">Klinik Önemi ve Sınav İpuçları</th>
+            <th style="width:21%;">Muayene Yöntemi</th>
+            <th style="width:39%;">Teknik &amp; Çalışma Prensibi</th>
+            <th style="width:40%;">Klinik Önemi ve Sınav Tuzakları</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>1. GİB Ölçümü (Tonometri)</strong></td>
             <td>
-              • <strong>Goldmann Aplanasyon (Altın Standart):</strong> Lokal anestezi + floresein + kobalt mavisi ışıkta iki yarım halkanın iç kenarlarının teması.<br>
-              • Diğerleri: Pnömotik (hava üflemeli), Tono-Pen, Schiötz (indentasyon).
+              • <strong>Goldmann Aplanasyon Tonometrisi (Altın Standart):</strong> Lokal anestezik + floresein damlatılıp kobalt mavisi ışık altında biprizma başlığı korneaya değdirilir; oluşan iki yeşil yarım halkanın <strong>iç kenarları tam temas ettiğinde</strong> okunan değer GİB'i verir (Imbert-Fick prensibi: 3.06 mm çaplı alan düzleştirilir).<br>
+              • <em>Diğerleri:</em> Pnömotik (hava üflemeli — tarama), Tono-Pen (skarlı/düzensiz kornea), Schiötz (indentasyon — skleral rijiditeden etkilenir), Pascal dinamik kontür tonometrisi.
             </td>
-            <td><strong>Santral kornea kalınlığı (pakimetri)</strong> ölçümü etkiler: Kalın kornea GİB'i olduğundan yüksek, ince kornea olduğundan düşük gösterir.</td>
+            <td>
+              • <strong>Santral Kornea Kalınlığı (SKK / Pakimetri — Normal: ~540–550 µm):</strong><br>
+              – <strong>Kalın kornea (&gt;580 µm):</strong> Kornea zor düzleştiği için GİB'i <strong>olduğundan YÜKSEK</strong> gösterir (yalancı OHT tanısı koydurabilir!).<br>
+              – <strong>İnce kornea (&lt;500 µm):</strong> GİB'i <strong>olduğundan DÜŞÜK</strong> gösterir (gerçek glokomu gizler ve PAAG için bağımsız risk faktörüdür!).
+            </td>
           </tr>
           <tr>
             <td><strong>2. Gonioskopi</strong></td>
-            <td>Ön kamara (iridokorneal) açısının gonyolens ile değerlendirilmesidir. Önden arkaya yapılar:<br>
-            <em>Schwalbe çizgisi → Trabekulum → Schlemm kanalı → Skleral mahmuz → Korpus siliare bandı → İris kökü</em>.</td>
-            <td><strong>Shaffer Sınıflaması:</strong><br>
-            • <strong>Evre 0:</strong> Hiçbir yapı görünmez (Kapalı açı).<br>
-            • <strong>Evre 1:</strong> Sadece Schwalbe çizgisi.<br>
-            • <strong>Evre 2:</strong> Trabekulum.<br>
-            • <strong>Evre 3–4:</strong> Skleral mahmuz ve siliyer cisim görünür (Açık açı).</td>
+            <td>Normalde iridokorneal açıdan gelen ışınlar kornea-hava arayüzünde tam iç yansımaya uğradığı için doğrudan görünmez; <strong>gonyolens</strong> (Goldmann 3 aynalı veya Zeiss 4 aynalı) ile açı görüntülenir.<br>
+            <strong>Önden (Kornea) Arkaya (İris) Yapılar ("I Can See This Stuff"):</strong><br>
+            1. <em>Schwalbe çizgisi</em> (Descemet sonu)<br>
+            2. <em>Trabeküler ağ</em> (pigmente/non-pigmente)<br>
+            3. <em>Schlemm kanalı</em><br>
+            4. <em>Skleral mahmuz</em> (parlak beyaz bant)<br>
+            5. <em>Korpus siliare bandı</em><br>
+            6. <em>İris kökü</em></td>
+            <td>
+              <strong>Shaffer Açı Sınıflaması (0–4):</strong><br>
+              • <strong>Evre 0 (0°):</strong> Hiçbir açı yapısı görünmez → <strong>Kapalı açı</strong> (iridokorneal temas).<br>
+              • <strong>Evre 1 (10°):</strong> Yalnızca <em>Schwalbe çizgisi</em> görünür (kapanma riski çok yüksek).<br>
+              • <strong>Evre 2 (20°):</strong> <em>Trabeküler ağ</em> görünür (kapanma olasılığı var).<br>
+              • <strong>Evre 3 (20–35°):</strong> <em>Skleral mahmuz</em> görünür (açık açı).<br>
+              • <strong>Evre 4 (35–45°):</strong> <em>Korpus siliare bandı</em> görünür (geniş açık açı).<br>
+              <em>İndentasyon gonioskopisi:</em> Apozisyonel kapanmayı sineşiyal (yapışık) kapanmadan ayırır.
+            </td>
           </tr>
           <tr>
             <td><strong>3. Gözdibi (Optik Disk) Muayenesi</strong></td>
-            <td>Normal optik disk çapı ~1.5 mm, fizyolojik çukurluk (cup) oranı <strong>C/D ≤ 0.3</strong>'tür.</td>
-            <td>Glokomda nöral rim incelir, <strong>C/D oranı artar (&gt;0.5–0.6)</strong>, iki göz arası C/D asimetrisi (&gt;0.2), damarlarda nazale itilme (bayonetleşme) ve disk kenarında kıymık (Drance) hemorajisi görülür.</td>
+            <td>Biyomikroskopta +78/+90 D lens ile stereoskopik değerlendirme yapılır. Normal optik disk çapı ~1.5 mm, nöral rim pembe-turuncu ve fizyolojik çukurluk oranı <strong>C/D ≤ 0.3</strong>'tür.</td>
+            <td>
+              • <strong>ISNT Kuralı:</strong> Normal diskte en kalın nöral rim <strong>İ</strong>nferior &gt; <strong>S</strong>üperior &gt; <strong>N</strong>azal &gt; <strong>T</strong>emporal sırasındadır; glokomda önce <strong>inferior ve süperior kutuplar</strong> incelir (vertikal C/D büyür!).<br>
+              • <strong>Alarm Bulguları:</strong> C/D &gt; 0.5–0.6, iki göz arası <strong>C/D farkı &gt; 0.2</strong>, damarlarda nazale itilme ve dirseklenme (<strong>bayonetleşme</strong>), lamina kribroza porlarının görünürleşmesi, disk kenarında kıymık tarzı <strong>Drance hemorajisi</strong> (progresyon göstergesi!) ve peripapiller beta-zon atrofisi.
+            </td>
           </tr>
           <tr>
-            <td><strong>4. RSLT Görüntüleme</strong></td>
+            <td><strong>4. RSLT &amp; Maküla Görüntüleme</strong></td>
             <td>
-              • <strong>OCT (Optik Koherens Tomografi):</strong> Peripapiller RSLT ve maküler ganglion hücre kalınlığını mikron düzeyinde ölçer.<br>
-              • <strong>HRT:</strong> Konfokal tarayıcı lazer oftalmoskop.<br>
+              • <strong>OCT (Optik Koherens Tomografi):</strong> Peripapiller RSLT kalınlığını (normal ~90–100 µm) ve maküler ganglion hücre kompleksini (GCC) mikron hassasiyetinde ölçer.<br>
+              • <strong>HRT:</strong> Konfokal tarayıcı lazer oftalmoskop (3D disk topografisi).<br>
               • <strong>GDx:</strong> Tarayıcı lazer polarimetri.
             </td>
-            <td>Görme alanı kaybı ortaya çıkmadan önce (pre-perimetrik glokom) yapısal sinir lifi kaybını yakalamayı sağlar.</td>
+            <td>Görme alanında defekt çıkabilmesi için ganglion hücrelerinin yaklaşık <strong>%30–40'ının</strong> kaybedilmiş olması gerekir; OCT bu kaybı çok daha erken (<strong>pre-perimetrik glokom</strong>) yakalar.</td>
           </tr>
           <tr>
             <td><strong>5. Görme Alanı (Perimetri)</strong></td>
-            <td><strong>Tanı ve takipte fonksiyonel altın standarttır</strong> (subjektiftir). Normal sınırlar: Temporal 90°, Alt 70°, Üst 60°, Nazal 50°.</td>
-            <td>Optik diske oblik giren <strong>arkuat (Bjerrum) lifleri</strong> ilk hasarlanır. Periferik kayıp kortekste baskılandığı için hasta son evreye (tünel görme) kadar fark etmez.</td>
+            <td><strong>Tanı ve takipte fonksiyonel altın standarttır</strong> (hasta kooperasyonuna dayalı subjektif testtir). Normal görme alanı sınırları: <strong>Temporal 90°, Alt 70°, Üst 60°, Nazal 50°</strong>. Humphrey statik otomatize perimetri kullanılır.</td>
+            <td>Optik diskin üst ve alt kutuplarına yay çizerek giren <strong>arkuat (Bjerrum) lifleri</strong> ilk hasarlanır; papillomaküler demet (santral görme) en son etkilenir. Periferik kayıp beyin tarafından doldurulduğu için hasta son evreye kadar fark etmez.</td>
           </tr>
         </tbody>
       </table>
@@ -358,19 +485,14 @@
           </div>
         </div>
         <svg viewBox="0 0 740 250" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-          <!-- Sol taraf: Retina Sinir Lifleri -->
           <g transform="translate(175,125)">
             <circle cx="0" cy="0" r="105" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
-            <!-- Horizontal raphe -->
             <line x1="-100" y1="0" x2="-25" y2="0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
             <text x="-95" y="-5" font-size="10" fill="#64748b">Horizontal Raphe (Temporal)</text>
-            <!-- Fovea -->
             <circle cx="-25" cy="0" r="4" fill="#ef4444"/>
             <text x="-42" y="14" font-size="10" font-weight="bold" fill="#b91c1c">Fovea</text>
-            <!-- Optik Disk -->
             <ellipse cx="42" cy="0" rx="12" ry="16" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
             <text x="24" y="28" font-size="10" font-weight="bold" fill="#854d0e">Optik Disk</text>
-            <!-- Arkuat Lifler -->
             <path d="M -85,-10 Q -20,-85 40,-14" fill="none" stroke="#0d9488" stroke-width="1.5"/>
             <path d="M -70,-8 Q -15,-65 38,-12" fill="none" stroke="#0d9488" stroke-width="1.5"/>
             <path d="M -85,10 Q -20,85 40,14" fill="none" stroke="#ef4444" stroke-width="2.2"/>
@@ -378,29 +500,24 @@
             <text x="-75" y="92" font-size="10" font-weight="bold" fill="#b91c1c">Alt Arkuat Lif Hasarı → Üst GA Defekti</text>
           </g>
 
-          <!-- Sağ taraf: Humphrey Görme Alanı (Sağ Göz) -->
           <g transform="translate(530,125)">
             <circle cx="0" cy="0" r="102" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
             <line x1="-102" y1="0" x2="102" y2="0" stroke="#94a3b8" stroke-width="1"/>
             <line x1="0" y1="-102" x2="0" y2="102" stroke="#94a3b8" stroke-width="1"/>
             <text x="-95" y="-6" font-size="10" font-weight="bold" fill="#475569">NAZAL</text>
             <text x="52" y="-6" font-size="10" font-weight="bold" fill="#475569">TEMPORAL</text>
-            <!-- Fizyolojik Kör Nokta (Temporalde 15 derece) -->
             <ellipse id="blindSpot" cx="32" cy="4" rx="7" ry="10" fill="#334155"/>
 
-            <!-- Erken defekt katmanı -->
             <g id="vfEarly">
               <path d="M -98,-2 L -60,-2 L -60,-26 L -92,-26 Z" fill="#1e293b" opacity="0.85"/>
               <circle cx="-18" cy="-22" r="7" fill="#1e293b" opacity="0.85"/>
               <circle cx="14" cy="-26" r="6" fill="#1e293b" opacity="0.85"/>
             </g>
 
-            <!-- Arkuat defekt katmanı -->
             <g id="vfArcuate" visibility="hidden">
               <path d="M -98,-2 Q -45,-75 32,-6 L 32,8 Q -35,-45 -98,-18 Z" fill="#0f172a" opacity="0.9"/>
             </g>
 
-            <!-- İleri evre katmanı -->
             <g id="vfLate" visibility="hidden">
               <path d="M 0,-102 A 102,102 0 1,0 0,102 A 102,102 0 1,0 0,-102 Z M 0,-18 A 18,18 0 1,1 0,18 A 18,18 0 1,1 0,-18 Z" fill="#0f172a" fill-rule="evenodd" opacity="0.92"/>
               <ellipse cx="75" cy="8" rx="14" ry="22" fill="#f8fafc"/>
@@ -408,10 +525,21 @@
             </g>
           </g>
         </svg>
-        <p class="caption" id="vfCaption"><strong>Erken Evre Defektler:</strong> Horizontal meridyene dayanan <em>Nazal Step</em> (en sık erken defektlerden biri), kör noktaya yakın <em>parasantral skotomlar</em>, kör noktanın büyümesi (Seidel skotomu) ve nadir olarak optik diskin nazal lif hasarına bağlı <em>temporal wedge (%5)</em> izlenir.</p>
+        <p class="caption" id="vfCaption"><strong>Erken Evre Defektler:</strong> Horizontal meridyene dayanan <em>Nazal Step (Rönne basamağı)</em> (en sık erken defektlerden biri), kör noktaya yakın <em>parasantral skotomlar</em>, kör noktanın vertikal büyümesi (<em>Seidel skotomu</em>) ve nadir olarak optik diskin nazal lif hasarına bağlı <em>temporal wedge (%5)</em> izlenir.</p>
       </div>
     </section>
   </main>
+
+  <!-- KONU SONU PEKİŞTİRME: FLASHCARD + TEST -->
+  <div class="study-section">
+    <h2>🧠 Konu Sonu Aktif Tekrar: Flashcard Kartları (Tıkla &amp; Çevir)</h2>
+    <p style="font-size:13.5px; color:#475569;">Kartların üzerine tıklayarak cevabı ve klinik gerekçeyi görebilirsin.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+
+    <h2 style="margin-top:32px;">📝 Konu Sonu Mini Test (5 Soru)</h2>
+    <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
+    <div class="quiz-box" id="quizContainer"></div>
+  </div>
 </div>
 
 <script>
@@ -433,7 +561,7 @@
       flowPupil.setAttribute('stroke', '#0d9488');
       flowPupil.setAttribute('stroke-dasharray', 'none');
       badge.setAttribute('visibility', 'hidden');
-      cap.innerHTML = '<strong>Normal Açık Açı:</strong> Arka kamarada üretilen hümör aköz pupilladan ön kamaraya geçer; %80'i trabeküler ağ → Schlemm kanalı → episkleral venler yoluyla, %20'si uveaskleral yolla gözü terk eder (GİB: 10–21 mmHg).';
+      cap.innerHTML = '<strong>Normal Açık Açı:</strong> Arka kamarada üretilen hümör aköz pupilladan ön kamaraya geçer; %80–85\'i trabeküler ağ → Schlemm kanalı → episkleral venler yoluyla, %15–20\'si uveaskleral yolla gözü terk eder (GİB: 10–21 mmHg).';
     } else if (mode === 'paag') {
       iris.setAttribute('d', 'M 385,122 L 195,148 L 195,162 L 382,138 Z');
       trabecula.setAttribute('fill', '#ef4444');
@@ -472,6 +600,155 @@
       cap.innerHTML = '<strong>İleri Evre (Son Dönem):</strong> Üst ve alt arkuat skotomların birleşmesiyle (çift arkuat / halka skotom) periferik görme tamamen kaybolur; yalnızca <em>santral tünel görme</em> ve en son sönen <em>temporal adacık</em> kalır.';
     }
   }
+
+  const FLASHCARDS = [
+    {
+      q: "Hümör aközün iki dışa akım yolunun yüzdeleri ve göz içi basıncına (GİB) bağımlılık farkı nedir?",
+      a: "%80–85 Trabeküler yol (GİB'e bağımlı; trabeküler ağ → Schlemm kanalı → episkleral venler) ve %15–20 Uveaskleral yol (GİB'den bağımsız; siliyer kas arasından suprakoroidal boşluğa)."
+    },
+    {
+      q: "Santral kornea kalınlığının (pakimetri) ince (<500 µm) olması Goldmann tonometrisini ve glokom riskini nasıl etkiler?",
+      a: "İnce kornea daha kolay düzleştiği için GİB'i olduğundan DÜŞÜK ölçtürür (gerçek glokomu maskeleyebilir) ve aynı zamanda PAAG gelişimi için bağımsız bir risk faktörüdür."
+    },
+    {
+      q: "Gonioskopide önden (kornea) arkaya (iris) doğru görülen 6 anatomik yapı sırasıyla nelerdir?",
+      a: "1. Schwalbe çizgisi → 2. Trabeküler ağ → 3. Schlemm kanalı → 4. Skleral mahmuz → 5. Korpus siliare bandı → 6. İris kökü. (Shaffer Evre 3'te skleral mahmuz görülür)."
+    },
+    {
+      q: "Oküler Hipertansiyon (OHT) ile Normal Tansiyonlu Glokom (NTG) arasındaki temel fark nedir?",
+      a: "OHT'de GİB > 21 mmHg'dir ama optik disk ve görme alanı normaldir. NTG'de ise GİB ≤ 21 mmHg olmasına rağmen glokomatöz optik disk çukurlaşması ve görme alanı defekti vardır."
+    },
+    {
+      q: "Glokomda optik disk başındaki ISNT kuralı nedir ve ilk olarak hangi kadranlar incelir?",
+      a: "Normalde nöral rim kalınlığı İnferior > Süperior > Nazal > Temporal sırasındadır. Glokomda ilk olarak inferior ve süperior kutuplar incelir ve vertikal C/D oranı büyür."
+    },
+    {
+      q: "Glokomatöz görme alanı kaybında en son korunan iki bölge hangileridir?",
+      a: "Santral görmeyi sağlayan papillomaküler demet (tünel görme) ve en son sönen temporal görme adacığı."
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: "1. Goldmann denklemine (P = F/C + Pv) göre hümör aköz dinamiği ile ilgili aşağıdakilerden hangisi doğrudur?",
+      opts: [
+        "Hümör aköz siliyer cismin pars plana bölümünden 20–30 µL/dk hızla salgılanır.",
+        "Uveaskleral dışa akım yolu göz içi basıncına doğrudan bağımlıdır.",
+        "Episkleral venöz basıncın (Pv) artması göz içi basıncını (P) yükseltir.",
+        "Ön kamara hacmi arka kamara hacminden daha küçüktür.",
+        "Trabeküler dışa akım kolaylığının (C) artması GİB'i yükseltir."
+      ],
+      ans: 2,
+      exp: "Goldmann denkleminde (P = F/C + Pv) episkleral venöz basıncın (Pv) artması (ör. karotid-kavernöz fistül, Sturge-Weber) doğrudan GİB'i artırır. Üretim pars plikatadan 2–3 µL/dk hızladır; ÖK 250 µL, AK 60 µL'dir."
+    },
+    {
+      stem: "2. Yapılan gonioskopi muayenesinde iridokorneal açıda yalnızca Schwalbe çizgisi seçilebiliyor, trabeküler ağ ve skleral mahmuz görülemiyorsa Shaffer sınıflamasına göre bu açı kaçıncı evredir?",
+      opts: [
+        "Evre 0 (Kapalı açı)",
+        "Evre 1 (Çok dar açı — kapanma riski yüksek)",
+        "Evre 2 (Orta derecede dar açı)",
+        "Evre 3 (Açık açı)",
+        "Evre 4 (Geniş açık açı)"
+      ],
+      ans: 1,
+      exp: "Shaffer Evre 0'da hiçbir yapı görülmez; Evre 1'de (10°) yalnızca en öndeki Schwalbe çizgisi görünür. Evre 2'de trabeküler ağ, Evre 3'te skleral mahmuz, Evre 4'te korpus siliare bandı seçilir."
+    },
+    {
+      stem: "3. Aşağıdaki muayene bulgularından hangisi glokomda yapısal hasarı (görme alanı defekti gelişmeden önceki pre-perimetrik dönemi) en erken dönemde saptar?",
+      opts: [
+        "Humphrey otomatize perimetride nazal step saptanması",
+        "Goldmann aplanasyon tonometrisinde GİB'in 24 mmHg ölçülmesi",
+        "OCT ile peripapiller retina sinir lifi tabakası (RSLT) ve maküler ganglion hücre kalınlığı ölçümü",
+        "Schiötz tonometrisi ile skleral rijidite ölçümü",
+        "Snellen eşelinde görme keskinliğinin 0.7'ye düşmesi"
+      ],
+      ans: 2,
+      exp: "Görme alanında defekt oluşması için ganglion hücrelerinin %30–40'ının kaybı gerekir. OCT peripapiller RSLT ve maküler GCC incelmesini pre-perimetrik evrede mikron düzeyinde yakalar."
+    },
+    {
+      stem: "4. Glokomatöz optik sinir hasarı patogenezinde mekanik teoriye göre retina ganglion hücrelerinde apoptozisi tetikleyen temel mekanizma aşağıdakilerden hangisidir?",
+      opts: [
+        "Lamina kribrozanın öne doğru bombeleşmesi ve kornea endotel kaybı",
+        "Lamina kribroza deformasyonuna bağlı retrograd aksoplazmik akımın durması ve nörotrofik faktörlerin hücre gövdesine ulaşamaması",
+        "Santral retinal arterin lamina kribroza önünde tıkanması",
+        "Müller hücrelerinin aşırı VEGF salgılaması",
+        "Siliyer cisim epitelinde Na+/K+-ATPaz pompasının durması"
+      ],
+      ans: 1,
+      exp: "Yüksek GİB skleradaki lamina kribrozayı geriye iter; sıkışan aksonlarda retrograd aksoplazmik akım kesilir ve LGN'den gelen nörotrofik faktörler ganglion hücre gövdesine ulaşamayınca apoptozis başlar."
+    },
+    {
+      stem: "5. Sağ gözünde alt arkuat (Bjerrum) retina sinir lifi demeti hasarı gelişen bir glokom hastasının sağ göz Humphrey görme alanında hangi defekt beklenir?",
+      opts: [
+        "Alt nazal kadranda arkuat skotom",
+        "Üst nazal kadrandan kör noktaya uzanan üst arkuat skotom",
+        "Bitemporal hemianopsi",
+        "Homonym sol hemianopsi",
+        "İzole santral skotom"
+      ],
+      ans: 1,
+      exp: "Optik projeksiyon ters olduğu için retinanın alt yarısındaki (inferior) arkuat lif hasarı, görme alanının ÜST yarısında (süperior arkuat skotom ve üst nazal step) defekt oluşturur."
+    }
+  ];
+
+  const fcCont = document.getElementById('fcContainer');
+  FLASHCARDS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'fc-card';
+    card.dataset.flipped = '0';
+    card.innerHTML = `
+      <div>
+        <div class="fc-tag">KART ${idx + 1} • SORU</div>
+        <div class="fc-body">${item.q}</div>
+      </div>
+      <div class="fc-hint">Cevabı görmek için tıkla ↻</div>
+    `;
+    card.onclick = () => {
+      const isFlipped = card.dataset.flipped === '1';
+      if (!isFlipped) {
+        card.dataset.flipped = '1';
+        card.classList.add('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • CEVAP`;
+        card.querySelector('.fc-body').textContent = item.a;
+        card.querySelector('.fc-hint').textContent = 'Soruya dönmek için tıkla ↺';
+      } else {
+        card.dataset.flipped = '0';
+        card.classList.remove('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • SORU`;
+        card.querySelector('.fc-body').textContent = item.q;
+        card.querySelector('.fc-hint').textContent = 'Cevabı görmek için tıkla ↻';
+      }
+    };
+    fcCont.appendChild(card);
+  });
+
+  const qCont = document.getElementById('quizContainer');
+  QUIZ.forEach((q, qIdx) => {
+    const box = document.createElement('div');
+    box.className = 'q-item';
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    box.innerHTML = `
+      <div class="q-stem">${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+      </div>
+      <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+    `;
+    const btns = box.querySelectorAll('.q-opt');
+    const exp = box.querySelector('.q-exp');
+    btns.forEach(btn => {
+      btn.onclick = () => {
+        const chosen = parseInt(btn.dataset.idx, 10);
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.ans) b.classList.add('correct');
+          else if (i === chosen) b.classList.add('wrong');
+        });
+        exp.classList.add('show');
+      };
+    });
+    qCont.appendChild(box);
+  });
 </script>
 </body>
 </html>
