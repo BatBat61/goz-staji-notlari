@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glokom-2: Glokom Tipleri ve Tedavi | Prof. Dr. Nurşen Arıtürk</title>
-<style>
+<title>Glokom-2: Glokom Tipleri, Acil Yaklaşım ve Tedavi | Prof. Dr. Nurşen Arıtürk</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=bPtowYWHVgtSNtHxX5ggJM9xmX_F8dk_0C8kIgeYNVhyCR3VqfjXZetWUaJ0vShXipdoFrKkvGe4eDM9PWjXfY07IdfPbK2Qn3rbAerjfVzd26VgmhgqvFVI_XMpf3xAxNmz5RCZroJbtUViMCvVJUm4qbDEBxcVu_qzxGeJjIYGiQVv2qhMEfLzqEIJ29ljrOjS14qEi52zw3RKveXxTsn1MjOFEaicPKsr71_0QrbmAzh9DfbASi9Sx7QgRpv-Yzbh_adblj1Zm0olF_IDnEySaIpGHJxgkOCZkoJFwujeJscA_iammwrrkCrTvWZPgC4gs6ri1CenO6DtdlJR2Q" charset="UTF-8"></script><style>
   :root {
     --primary: #1e3a8a;
     --primary-light: #eff6ff;
@@ -15,6 +15,8 @@
     --amber-light: #fffbeb;
     --danger: #b91c1c;
     --danger-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -25,11 +27,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.68;
     padding: 24px;
   }
   .container {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
@@ -54,10 +56,11 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.4px;
     margin-bottom: 8px;
   }
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
-  header p { font-size: 14px; opacity: 0.9; }
+  header p { font-size: 14px; opacity: 0.92; }
   .print-btn {
     background: #fff;
     color: var(--primary);
@@ -67,20 +70,27 @@
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
   }
+  .print-btn:hover { transform: translateY(-1px); }
   main { padding: 28px 32px; }
-  section { margin-bottom: 32px; }
+  section { margin-bottom: 34px; }
   h2 {
-    font-size: 19px;
+    font-size: 19.5px;
     color: var(--primary);
     border-bottom: 2px solid var(--primary-border);
     padding-bottom: 8px;
     margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  p { margin-bottom: 10px; font-size: 14.5px; }
-  ul { padding-left: 20px; margin-bottom: 12px; }
+  h3 { font-size: 16px; color: #0f172a; margin: 16px 0 8px; }
+  p { margin-bottom: 11px; font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 6px; font-size: 14.5px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px; }
   .card {
     background: #fff;
@@ -90,13 +100,26 @@
   }
   .card.blue { background: var(--primary-light); border-color: var(--primary-border); }
   .card.teal { background: var(--teal-light); border-color: #99f6e4; }
-  .card.amber { background: var(--amber-light); border-color: #fde68a; }
+  .card.amber { background: var(--accent-light); border-color: #fde68a; }
   .card.red { background: var(--danger-light); border-color: #fecaca; }
-  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .card.purple { background: var(--purple-light); border-color: #ddd6fe; }
+  .card-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .blue .card-title { color: var(--primary); }
   .teal .card-title { color: var(--teal); }
-  .amber .card-title { color: var(--amber); }
+  .amber .card-title { color: var(--accent); }
   .red .card-title { color: var(--danger); }
+  .purple .card-title { color: var(--purple); }
+  .callout-trap {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-top: 1px solid #fecaca;
+    border-right: 1px solid #fecaca;
+    border-bottom: 1px solid #fecaca;
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -137,13 +160,98 @@
     font-weight: 600;
     cursor: pointer;
     color: #334155;
+    transition: all 0.15s;
   }
   .sim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* FLASHCARD & QUIZ STYLES */
+  .study-section {
+    background: #f8fafc;
+    border-top: 2px solid var(--primary-border);
+    padding: 28px 32px;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 155px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .fc-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .fc-card.flipped {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .fc-card.flipped .fc-tag { color: #1e40af; }
+  .fc-body { font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.55; }
+  .fc-card.flipped .fc-body { font-weight: 500; color: #1e3a8a; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: right; }
+
+  .quiz-box {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .q-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.8px;
+    cursor: pointer;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: #e2e8f0; }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13.2px;
+    color: #334155;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
   @media print {
     body { background: #fff; padding: 0; }
     .container { box-shadow: none; border: none; }
-    .print-btn, .btn-group { display: none; }
+    .print-btn, .btn-group, .study-section { display: none; }
+    .diagram-box { break-inside: avoid; }
   }
 </style>
 </head>
@@ -151,7 +259,7 @@
 <div class="container">
   <header>
     <div>
-      <span class="badge">DERS 02 • GLOKOM BÖLÜM 2</span>
+      <span class="badge">DERS 02 • GLOKOM BÖLÜM 2 (GENİŞLETİLMİŞ NOT)</span>
       <h1>Glokom Tipleri, Acil Yaklaşım ve Tedavi Seçenekleri</h1>
       <p>Prof. Dr. Nurşen Arıtürk Ders Sunumu &amp; Dönem 5 Çalışma Notu Entegrasyonu</p>
     </div>
@@ -159,91 +267,110 @@
   </header>
 
   <main>
-    <!-- 1. GLOKOM SINIFLAMASI VE PAAG -->
+    <!-- 1. GLOKOM SINIFLAMASI, PAAG VE SEKONDER AÇIK AÇILI GLOKOMLAR -->
     <section>
-      <h2>1. Glokom Sınıflaması ve Primer Açık Açılı Glokom (PAAG)</h2>
+      <h2>1. Glokom Sınıflaması, PAAG ve Sekonder Açık Açılı Glokomlar</h2>
+      <p>Glokomlar öncelikle <strong>iridokorneal açının anatomik durumuna (açık vs. kapalı)</strong> ve ardından <strong>etyolojisine (primer vs. sekonder / konjenital)</strong> göre sınıflandırılır. Tedavi stratejisi tamamen bu ayrıma dayanır.</p>
+
       <div class="grid-3">
         <div class="card blue">
           <div class="card-title">1. Açık Açılı Glokomlar</div>
           <ul>
-            <li><strong>Primer Açık Açılı Glokom (PAAG):</strong> En sık tip (%2 prevalans).</li>
-            <li><strong>Sekonder AAG:</strong> Psödoeksfoliasyon, pigmenter glokom, steroid, hifema, üveit.</li>
-            <li><strong>Normal Tansiyonlu Glokom:</strong> GİB &lt;21 mmHg; sistemik hipotansiyon ve vazospazm ön planda.</li>
-            <li><strong>Oküler Hipertansiyon:</strong> GİB &gt;21 mmHg ama disk/GA hasarı yok (%10 glokoma dönüşür).</li>
+            <li><strong>Primer Açık Açılı Glokom (PAAG):</strong> Tüm glokomların en sık görülen tipidir (~%60–70).</li>
+            <li><strong>Sekonder AAG:</strong> Psödoeksfoliasyon (PEX), pigmenter glokom, kortikosteroid glokomu, hifema/hayalet hücreli glokom, açı resesyonu, üveit.</li>
+            <li><strong>Normal Tansiyonlu Glokom (NTG):</strong> GİB &lt;21 mmHg; sistemik hipotansiyon, migren, Raynaud ve uyku apnesi eşlik eder.</li>
+            <li><strong>Oküler Hipertansiyon:</strong> GİB &gt;21 mmHg ama disk ve görme alanı normaldir (%10 glokoma döner).</li>
           </ul>
         </div>
         <div class="card red">
           <div class="card-title">2. Kapalı Açılı Glokomlar</div>
           <ul>
-            <li><strong>Pupilla Bloklu:</strong> Primer (hipermetrop, sığ ön kamara) veya Sekonder (entümesan katarakt, sineşi).</li>
-            <li><strong>Pupilla Bloksuz:</strong> Primer (plato iris sendromu) veya Sekonder (neovasküler glokom, ICE sendromu).</li>
+            <li><strong>Pupilla Bloklu (En Sık):</strong>
+              <br>• <em>Primer:</em> Hipermetrop, kısa aksiyel uzunluk, sığ ön kamara.
+              <br>• <em>Sekonder:</em> Entümesan (şişmiş) katarakt (fakomorfik), 360° posterior sineşi (seclusio pupillae).</li>
+            <li><strong>Pupilla Bloksuz:</strong>
+              <br>• <em>Primer:</em> Plato iris konfigürasyonu/sendromu (siliyer cisim öne yerleşimlidir).
+              <br>• <em>Sekonder:</em> <strong>Neovasküler glokom</strong> (PDR, iskemik SRVO), ICE sendromu, iridokorneal sineşiler.</li>
           </ul>
         </div>
         <div class="card teal">
-          <div class="card-title">3. Konjenital (İnfantil) Glokom</div>
+          <div class="card-title">3. Konjenital (Gelişimsel) Glokom</div>
           <ul>
-            <li>İridokorneal açıdaki trabeküler yapıların izole gelişim anomalisi (Barkan membranı).</li>
-            <li>Doğumdan sonraki ilk 1 yıl içinde bulgu verir.</li>
+            <li><strong>Primer Konjenital / İnfantil Glokom:</strong> İridokorneal açıdaki trabeküler yapıların izole gelişim anomalisi (trabekülodisgenezi / Barkan membranı).</li>
+            <li><strong>Sekonder Gelişimsel Glokomlar:</strong> Sturge-Weber sendromu (port-wine lekesi + episkleral venöz basınç artışı), Axenfeld-Rieger sendromu, Peters anomalisi, aniridi.</li>
           </ul>
         </div>
       </div>
 
-      <div class="card blue">
-        <div class="card-title">🔍 Primer Açık Açılı Glokom (PAAG) Klinik Özeti</div>
-        <p><strong>Özellikleri:</strong> En sık görülen tiptir. Yaşa bağlı trabeküler dejenerasyon sonucu gelişir; genellikle bilateral, &gt;40 yaş, sinsi ve ağrısızdır (GİB genelde 30–40 mmHg).</p>
-        <p><strong>Risk Faktörleri:</strong> Yüksek GİB (en önemli), aile öyküsü, ileri yaş, siyah ırk, miyopi, migren/vazospazm (Raynaud), DM ve HT.</p>
+      <div class="grid-2">
+        <div class="card blue">
+          <div class="card-title">🔍 Primer Açık Açılı Glokom (PAAG) Klinik Özeti</div>
+          <ul>
+            <li><strong>Patogenez:</strong> İridokorneal açı gonioskopide tamamen açıktır (Shaffer Evre 3–4); ancak jukstakanaliküler trabeküler ağda yaşa bağlı hücre kaybı, glikozaminoglikan birikimi ve dışa akım direnci artışı vardır.</li>
+            <li><strong>Klinik Seyir:</strong> Genellikle <strong>bilateral (asimetrik)</strong>, &gt;40 yaş, tamamen <strong>ağrısız ve sinsi</strong> seyirlidir (GİB genelde 24–40 mmHg arasıdır; kornea ödemi olmaz). Hasta santral görme (tünel görme) bozulana kadar fark etmez.</li>
+            <li><strong>Majör Risk Faktörleri:</strong> Yüksek GİB (en önemli ve tek değiştirilebilir faktör), aile öyküsü (1. derece akrabada risk 4–9 kat artar), ileri yaş, siyah ırk, aksiyel miyopi, ince santral kornea kalınlığı (&lt;500 µm), DM, HT.</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <div class="card-title">🧬 Önemli Sekonder Açık Açılı Glokom Alt Tipleri</div>
+          <ul>
+            <li><strong>Psödoeksfoliasyon (PEX) Glokomu:</strong> İleri yaşta lens ön kapsülü, pupil kenarı ve trabeküler ağda kepek benzeri gri-beyaz fibriler materyal birikir. GİB dalgalanması çok yüksektir, tedaviye dirençlidir ve zonüller zayıf olduğu için <strong>katarakt cerrahisinde komplikasyon riski yüksektir</strong>!</li>
+            <li><strong>Pigmenter Glokom:</strong> Genç, miyop erkeklerde irisin arkaya çöküp lens zonüllerine sürtünmesiyle pigment dağılır → kornea endotelinde dikey <strong>Krukenberg iğciği</strong>, iriste mid-periferik transilüminasyon defektleri ve trabekulumda yoğun pigment birikimi oluşur.</li>
+            <li><strong>Steroid Glokomu:</strong> Topikal/sistemik kortikosteroidlerin trabeküler ağda ekstraselüler matriks birikimini artırmasıyla gelişir (özellikle deksametazon/prednizolon; loteprednol/florometolon riski daha düşüktür).</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- 2. MEDİKAL TEDAVİ -->
     <section>
       <h2>2. Glokomda Medikal Tedavi ve İlaç Grupları</h2>
-      <p>Tedavide temel hedef GİB'i düşürmektir. Bu amaçla <strong>hümör aköz yapımı azaltılır</strong> veya <strong>dışa akım artırılır</strong>. Monoterapide ilk tercih genellikle <strong>Prostaglandin analogları</strong>dır.</p>
+      <p>Medikal tedavide temel hedef optik sinir hasarını durduracak kişiselleştirilmiş <strong>"Hedef GİB (Target IOP)"</strong> düzeyine inmektir. İlaçlar ya <strong>hümör aköz yapımını azaltır</strong> ya da <strong>dışa akımı artırır</strong>. Monoterapide ilk tercih genellikle <strong>Prostaglandin analogları</strong>dır (günde tek doz kullanım ve en güçlü GİB düşüşü nedeniyle).</p>
       <table>
         <thead>
           <tr>
-            <th>İlaç Grubu</th>
-            <th>Etken Maddeler &amp; Doz</th>
-            <th>Etki Mekanizması</th>
-            <th>Önemli Yan Etkiler &amp; Kontrendikasyon</th>
+            <th style="width:18%;">İlaç Grubu</th>
+            <th style="width:20%;">Etken Maddeler &amp; Doz</th>
+            <th style="width:28%;">Etki Mekanizması</th>
+            <th style="width:34%;">Önemli Yan Etkiler &amp; Kontrendikasyon</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Prostaglandin Analogları</strong><br><em>(İlk Tercih)</em></td>
-            <td>Latanoprost, Travoprost, Bimatoprost<br><strong>1×1 (Akşam)</strong></td>
-            <td><strong>Uveaskleral dışa akımı artırır</strong> (%25–30 GİB düşüşü).</td>
-            <td>İriste kalıcı pigment artışı, kirpiklerde uzama/kalınlaşma, konjonktival hiperemi, üst kapak sulkus derinleşmesi, <strong>kistoid maküler ödem (KMÖ)</strong>, poliosis.</td>
+            <td>Latanoprost, Travoprost, Bimatoprost, Tafluprost<br><strong>1×1 (Akşam)</strong></td>
+            <td><strong>Uveaskleral dışa akımı artırır</strong> (siliyer kas ekstraselüler matriksini yeniden düzenleyerek) (%25–33 GİB düşüşü).</td>
+            <td>İriste kalıcı kahverengi pigment artışı (heterokromi), kirpiklerde uzama/kalınlaşma (hipertrikoz), konjonktival hiperemi, periorbital yağ atrofisi (derin sulkus), <strong>kistoid maküler ödem (KMÖ)</strong> ve ön üveit alevlenmesi.</td>
           </tr>
           <tr>
             <td><strong>Beta Blokörler</strong></td>
-            <td>Timolol, Betaksolol (β1 selektif), Levobunolol, Karteolol<br><strong>2×1</strong></td>
-            <td>Siliyer cisimden <strong>hümör aköz yapımını azaltır</strong> (%25 GİB düşüşü).</td>
-            <td><strong>Astım/KOAH'ta kontrendike</strong> (bronkospazm), bradikardi, hipotansiyon, AV blok, libido azalması/impotans.</td>
+            <td>Timolol (non-selektif), Betaksolol (β1 selektif), Levobunolol, Karteolol<br><strong>2×1</strong></td>
+            <td>Siliyer cisim epitelindeki β2 reseptörleri bloke ederek <strong>hümör aköz yapımını azaltır</strong> (%20–25 GİB düşüşü). Gece uykuda etkileri azalır.</td>
+            <td><strong>Astım ve KOAH'ta KESİNLİKLE KONTRENDİKE</strong> (bronkospazm — betaksolol daha güvenlidir ama yine de dikkat!), sinüs bradikardisi, 2.–3. derece AV blok, dekompanse KKY, hipotansiyon, depresyon ve impotans.</td>
           </tr>
           <tr>
             <td><strong>Alfa-2 Agonistler</strong></td>
-            <td>Brimonidin, Apraklonidin<br><strong>2×1</strong></td>
-            <td>Hümör aköz yapımını azaltır + uveaskleral akımı artırır (%25 düşüş).</td>
-            <td>Alerjik foliküler konjonktivit, ağız/burun kuruluğu. <strong>Bebek ve küçük çocuklarda kontrendike</strong> (SSS depresyonu/apne).</td>
+            <td>Brimonidin, Apraklonidin<br><strong>2×1 / 3×1</strong></td>
+            <td>Çift etki: Hem <strong>hümör aköz yapımını azaltır</strong> hem de <strong>uveaskleral dışa akımı artırır</strong> (%20–25 düşüş). Nöroprotektif etki potansiyeli vardır.</td>
+            <td>Alerjik foliküler konjonktivit ve blefarit (en sık bırakma nedeni), ağız/burun kuruluğu, sedasyon. <strong>Bebek ve küçük çocuklarda (&lt;2–6 yaş) KESİNLİKLE KONTRENDİKE</strong> (kan-beyin bariyerini geçip ağır SSS depresyonu, bradikardi ve apne yapar!).</td>
           </tr>
           <tr>
             <td><strong>Karbonik Anhidraz İnhibitörleri (CAİ)</strong></td>
-            <td>Topikal: Dorzolamid, Brinzolamid (2×1 / 3×1)<br>Sistemik: <strong>Asetazolamid</strong> (Oral/IV)</td>
-            <td>Hümör aköz yapımını azaltır (%25–30 düşüş).</td>
-            <td>Topikal: Yanma, batma, ağızda metalik tat.<br>Sistemik: Parestezi, hipokalemi, böbrek taşı, sülfonamid alerjisi.</td>
+            <td>Topikal: Dorzolamid, Brinzolamid (2×1 / 3×1)<br>Sistemik: <strong>Asetazolamid</strong> (Oral 250 mg / IV 500 mg)</td>
+            <td>Siliyer cisimdeki Karbonik Anhidraz Tip-II enzimini inhibe ederek bikarbonat ve sodyum transportunu durdurur → <strong>hümör aköz yapımını azaltır</strong> (%20–30 düşüş).</td>
+            <td>Topikal: Yanma, batma, ağızda metalik tat, kornea endotel yetmezliğinde dekompansasyon riski.<br>Sistemik: Parmak uçlarında parestezi, hipokalemi, metabolik asidoz, böbrek taşı, aplastik anemi, <strong>sülfonamid alerjisinde kontrendike</strong>.</td>
           </tr>
           <tr>
-            <td><strong>Kolinerjikler (Miyotikler)</strong></td>
-            <td>Pilokarpin, Aseklidin<br><strong>3×1 / 4×1</strong></td>
-            <td>Skleral mahmuzu kasarak trabeküler açıyı genişletir (dışa akım ↑).</td>
-            <td>Miyozis (gece görmede azalma), akomodasyon spazmı, kaş/baş ağrısı, retina dekolmanı riski. (Rutinde az kullanılır).</td>
+            <td><strong>Kolinerjikler (Parasempatomimetikler / Miyotikler)</strong></td>
+            <td>Pilokarpin, Aseklidin, Karbakol<br><strong>3×1 / 4×1</strong></td>
+            <td>Siliyer kasın longitudinal liflerini kasarak <strong>skleral mahmuzu çeker</strong> ve trabeküler ağ gözeneklerini mekanik olarak genişletir (<strong>trabeküler dışa akım ↑</strong>).</td>
+            <td>Miyozis (karanlıkta görme azalması ve kataraktlı hastada görme kaybı), gençlerde şiddetli akomodasyon spazmı ve kaş/baş ağrısı, <strong>yırtıklı retina dekolmanı riski</strong>, kan-aköz bariyeri bozulması.</td>
           </tr>
           <tr>
-            <td><strong>Hiperosmotikler</strong><br><em>(Akut Krizde)</em></td>
-            <td><strong>%20 Mannitol</strong> (1 g/kg IV, 45 dk)<br><strong>Gliserin</strong> (1 g/kg Oral)</td>
-            <td>Plazma ozmolaritesini artırarak <strong>vitreus hacmini küçültür</strong> (GİB &gt;35 mmHg'da etkili).</td>
-            <td><strong>Gliserin DM'li hastalarda kontrendike</strong> (hiperglisemi/ketoasidoz). KKY ve böbrek yetmezliğinde dikkat!</td>
+            <td><strong>Hiperosmotik Ajanlar</strong><br><em>(Sadece Akut Krizde)</em></td>
+            <td><strong>%20 Mannitol</strong> (1–2 g/kg IV, 30–45 dk'da)<br><strong>Gliserin</strong> (1–1.5 g/kg Oral)</td>
+            <td>Plazma ozmolaritesini hızla yükselterek <strong>vitreustan damar içine su çeker</strong> ve vitreus hacmini küçültür (GİB &gt;35 mmHg iken çok etkilidir).</td>
+            <td><strong>Gliserin diyabetik hastalarda KONTRENDİKE</strong> (hiperglisemi ve ketoasidozu tetikler). Mannitol ani intravasküler hacim yüklenmesi yaptığı için KKY ve böbrek yetmezliğinde dikkatli kullanılmalıdır.</td>
           </tr>
         </tbody>
       </table>
@@ -256,20 +383,31 @@
         <div class="card red">
           <div class="card-title">🚨 Klinik Tablo ve Objektif Bulgular</div>
           <ul>
-            <li><strong>Risk Profili:</strong> &gt;55–65 yaş kadın, hipermetrop (kısa aksiyel uzunluk, sığ ön kamara), karanlıkta kalma veya midriyatik damla sonrası.</li>
-            <li><strong>Semptomlar:</strong> GİB <strong>60–80 mmHg</strong>'ya fırlar; şiddetli tek taraflı göz/baş ağrısı, <strong>bulantı-kusma</strong> (akut batınla karışabilir), ışık çevresinde <strong>renkli haleler</strong>, ani görme azalması.</li>
-            <li><strong>Muayene:</strong> Siliyer hiperemi, <strong>buzlu cam görünümünde kornea ödemi</strong>, çok dar ön kamara, <em>iris bombe</em>, Tyndall (+), <strong>pupilla mid-dilate ve ışık reaksiyonu yok</strong>, lens ön kapsülünde <strong>Glaukom Flecken</strong>.</li>
+            <li><strong>Risk Profili:</strong> &gt;55–65 yaş kadın, <strong>hipermetrop</strong> (kısa aksiyel uzunluk, kalın/öne yerleşimli lens, sığ ön kamara), akşam karanlıkta kalma, duygusal stres veya midriyatik/antikolinerjik/sempatomimetik ilaç kullanımı sonrası tetiklenir.</li>
+            <li><strong>Semptomlar:</strong> GİB aniden <strong>60–80 mmHg</strong>'ya fırlar; tek taraflı zonklayıcı şiddetli göz ve baş ağrısı, <strong>bulantı-kusma</strong> (akut batın veya migren/intrakraniyal olayla karışabilir!), ışık kaynakları çevresinde kornea ödemine bağlı <strong>renkli haleler (halo)</strong> görme ve ani görme azalması.</li>
+            <li><strong>Biyomikroskopi Bulguları:</strong> Perilimbal siliyer hiperemi, <strong>buzlu cam görünümünde kornea ödemi</strong>, çok dar/sığ ön kamara, öne bombeleşmiş iris (<em>iris bombe</em>), ön kamarada flare/Tyndall (+), <strong>pupilla mid-dilate (4–6 mm), vertikal oval ve ışık reaksiyonu YOK</strong>, lens ön kapsülünde iskemik nekroz odakları (<strong>Glaukom Flecken</strong>).</li>
           </ul>
         </div>
         <div class="card teal">
           <div class="card-title">⚡ Basamaklı Acil Tedavi Protokolü</div>
-          <ul>
-            <li><strong>1. Hızlı GİB Düşürme (Medikal):</strong> IV <strong>Mannitol</strong> + Oral/IV <strong>Asetazolamid</strong> + Topikal Beta blokör + Topikal Steroid (inflamasyon için).</li>
-            <li><strong>2. Pupilla Bloku Çözümü:</strong> GİB düşüp kornea şeffaflaşınca <strong>Pilokarpin</strong> (GİB &gt;40–50 mmHg iken sfinkter iskemik olduğu için etki etmez!).</li>
-            <li><strong>3. Kesin Tedavi:</strong> <strong>Nd:YAG Lazer Periferik İridotomi (LPİ)</strong> (kornea ödemliyse önce Argon Lazer Periferik İridoplasti - ALPİ).</li>
-            <li><strong>4. Diğer Göz:</strong> Anatomik yatkınlık bilateral olduğu için sağlam göze mutlaka <strong>profilaktik lazer iridotomi</strong> yapılır!</li>
-          </ul>
+          <ol>
+            <li><strong>Hızlı Sistemik &amp; Topikal GİB Düşürme:</strong>
+              <br>• IV <strong>%20 Mannitol</strong> (1–2 g/kg, 45 dk'da) + IV/Oral <strong>Asetazolamid</strong> (500 mg)
+              <br>• Topikal Beta blokör (Timolol) + Alfa-2 agonist (Apraklonidin/Brimonidin)
+              <br>• Topikal Prednizolon asetat (intensif inflamasyonu baskılamak ve sineşiyi önlemek için) + Antiemetik/analjezik.</li>
+            <li><strong>Pupilla Blokunu Çözme (Miyozis):</strong>
+              <br>• GİB &lt;40 mmHg'ye düşüp kornea ödemi çözüldüğünde <strong>%2 Pilokarpin</strong> (15 dk arayla 2–3 kez) damlatılır.</li>
+            <li><strong>Kesin Anatomik Tedavi:</strong>
+              <br>• Kornea şeffaflaşınca <strong>Nd:YAG Lazer Periferik İridotomi (LPİ)</strong> uygulanır (kornea ödemliyse önce <em>Argon Lazer Periferik İridoplasti — ALPİ</em> ile iris periferisi büzülür).</li>
+            <li><strong>Profilaktik Sağlam Göz Tedavisi:</strong>
+              <br>• Anatomik dar açı bilateral olduğu için diğer göze mutlaka <strong>profilaktik lazer iridotomi</strong> yapılır!</li>
+          </ol>
         </div>
+      </div>
+
+      <div class="callout-trap">
+        <strong>⚠️ Sınav Tuzağı — Akut Krizin Başında Neden Hemen Pilokarpin Damlatılmaz?</strong><br>
+        GİB &gt; 40–50 mmHg iken yüksek basınç iris damarlarına bası yaparak pupilla sfinkter kasında <strong>iskemi ve paralizi</strong> oluşturur; bu nedenle pilokarpin sfinkteri kasamaz (etkisiz kalır). Ayrıca erken dönemde lens-iris diyaframını öne iterek açıyı daha da daraltabilir. Önce sistemik hiperosmotik + CAİ ile GİB düşürülür, sfinkter perfüzyonu dönünce pilokarpin damlatılır!
       </div>
 
       <!-- İNTERAKTİF DİYAGRAM 2: LAZER İRİDOTOMİ VE CERRAHİ -->
@@ -282,15 +420,12 @@
           </div>
         </div>
         <svg viewBox="0 0 740 230" width="100%" style="background:#fff; border-radius:10px; border:1px solid #e2e8f0;">
-          <!-- LPI Görünümü -->
           <g id="surgLPI">
             <path d="M 80,40 Q 250,15 410,95 L 425,110 Q 250,40 95,62 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
             <path d="M 70,175 Q 190,140 315,180 Q 190,220 70,175 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
             <path d="M 385,120 L 470,140 L 455,175 L 390,155 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
-            <!-- Düzleşmiş İris + İridotomi Deliği -->
             <path d="M 385,122 L 342,128 L 342,140 L 382,135 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
             <path d="M 326,130 L 195,152 L 195,164 L 326,142 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
-            <!-- Lazer ışını ve yeni akış -->
             <line x1="334" y1="20" x2="334" y2="135" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
             <text x="275" y="18" font-size="11" font-weight="bold" fill="#dc2626">Nd:YAG Lazer Atışı</text>
             <path d="M 365,155 Q 334,148 334,115 L 365,102" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
@@ -302,13 +437,10 @@
             <text x="500" y="150" font-size="12" font-weight="bold" fill="#15803d">• Diğer göze de profilaktik yapılır!</text>
           </g>
 
-          <!-- Trabekülektomi Görünümü -->
           <g id="surgTrab" visibility="hidden">
             <path d="M 80,45 Q 240,20 385,88 L 385,105 Q 240,42 95,65 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
-            <!-- Konjonktival Bleb -->
             <path d="M 355,75 Q 415,35 480,85" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
             <text x="385" y="48" font-size="11.5" font-weight="bold" fill="#0369a1">Filtrasyon Blebi (Subkonjonktival)</text>
-            <!-- Skleral Flep ve Fistül -->
             <rect x="378" y="88" width="16" height="22" fill="#22c55e" opacity="0.7"/>
             <path d="M 385,122 L 350,127 L 350,139 L 382,134 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
             <path d="M 332,130 L 195,152 L 195,164 L 332,142 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
@@ -326,7 +458,7 @@
             </marker>
           </defs>
         </svg>
-        <p class="caption" id="surgCaption"><strong>Lazer ve Cerrahi Basamaklar:</strong> Medikal tedaviye yanıtsız açık açılı glokomda <em>Argon/Selektif Lazer Trabeküloplasti (ALT/SLT)</em> (360° 100 spot, geçici etki), <em>Trabekülektomi</em> (altın standart filtran cerrahi), refrakter olgularda <em>Seton/Tüp implantları (Ahmed valf)</em> ve son basamakta <em>Siklokrioterapi / Siklofotokoagülasyon</em> uygulanır.</p>
+        <p class="caption" id="surgCaption"><strong>Lazer ve Cerrahi Basamaklar:</strong> Medikal tedaviye yanıtsız açık açılı glokomda <em>Argon/Selektif Lazer Trabeküloplasti (ALT/SLT)</em> (trabeküler ağ pigment hücrelerini uyararak dışa akımı artırır), <em>Trabekülektomi</em> (altın standart filtran cerrahi — nedbeleşmeyi önlemek için <em>Mitomisin-C</em> veya <em>5-FU</em> kullanılır), refrakter olgularda <em>Seton/Tüp implantları (Ahmed valf)</em> ve son basamakta <em>Siklokrioterapi / Siklofotokoagülasyon</em> uygulanır.</p>
       </div>
     </section>
 
@@ -337,23 +469,37 @@
         <div class="card amber">
           <div class="card-title">👶 Klinik Triad ve Yapısal Değişiklikler</div>
           <ul>
-            <li><strong>Epidemiyoloji:</strong> 1/10.000 doğum; %75 bilateral, %65 erkek; %80 ilk 1 yaşta tanı alır.</li>
-            <li><strong>Klasik Triad:</strong> <strong>1. Epifora (sulanma — ilk bulgu)</strong>, <strong>2. Fotofobi</strong>, <strong>3. Blefarospazm</strong>.</li>
-            <li><strong>Buftalmus &amp; Megalokornea:</strong> &lt;3 yaşta kornea ve &lt;10 yaşta sklera elastik olduğu için yüksek GİB göz küresini büyütür (kornea çapı &gt;12 mm), sklera incelip alttaki koroid yansıdığı için <strong>mavi sklera</strong> görünümü oluşur ve aksiyel miyopi gelişir.</li>
-            <li><strong>Haab Striaları:</strong> Kornea gerilmesine bağlı Descemet membranında oluşan horizontal yırtıklardır.</li>
+            <li><strong>Epidemiyoloji:</strong> 1/10.000 doğum; %75 bilateral, %65 erkek; %80 ilk 1 yaşta tanı alır. Nedeni trabeküler ağın embriyolojik gelişim kusurudur (<em>Barkan membranı</em>).</li>
+            <li><strong>Klasik Triad:</strong> <strong>1. Epifora (sulanma — ilk bulgu)</strong>, <strong>2. Fotofobi</strong> (ışığa bakamama), <strong>3. Blefarospazm</strong> (göz kapaklarını sıkma).</li>
+            <li><strong>Buftalmus &amp; Megalokornea:</strong> &lt;3 yaşta kornea ve &lt;10 yaşta sklera kollajeni elastik olduğu için yüksek GİB göz küresini her yönde büyütür ("öküz gözü / buftalmus", kornea çapı <strong>&gt;12 mm</strong>), sklera incelip alttaki koroid yansıdığı için <strong>mavi sklera</strong> görünümü oluşur ve aksiyel miyopi gelişir.</li>
+            <li><strong>Haab Striaları:</strong> Kornea gerilmesine bağlı Descemet membranında oluşan horizontal/konsantrik yırtıklardır (kornea ödemine yol açar).</li>
           </ul>
         </div>
         <div class="card teal">
           <div class="card-title">🩺 Ayırıcı Tanı ve Tedavi</div>
           <ul>
-            <li><strong>Ayırıcı Tanı:</strong> Konjenital nazolakrimal kanal tıkanıklığı (dakriyosistit — pürülan çapak vardır, kornea normal çaptadır), megalokornea, doğum travmasına bağlı Descemet yırtığı (vertikal/obliktir).</li>
-            <li><strong>Kesin Tedavi Cerrahidir:</strong> Kornea şeffafsa <strong>Goniotomi</strong>, kornea ödemli/bulanıksa dışarıdan yaklaşımla <strong>Trabekülotomi</strong> (veya kombine trabekülotomi-trabekülektomi).</li>
-            <li><strong>İlaç Uyarısı:</strong> Bebeklerde <strong>Alfa-2 agonistler (brimonidin) kontrendikedir</strong>; prostaglandin analogları ise reseptör immatüritesi nedeniyle etkisizdir.</li>
+            <li><strong>Ayırıcı Tanı:</strong>
+              <br>• <em>Konjenital nazolakrimal kanal tıkanıklığı (dakriyosistit):</em> Sulanma vardır ama <strong>pürülan çapaklanma</strong> ön plandadır; fotofobi ve kornea büyümesi/ödemi YOKTUR.
+              <br>• <em>Megalokornea:</em> Kornea &gt;13 mm'dir ama GİB, optik disk ve Descemet normaldir (X'e bağlı).
+              <br>• <em>Doğum travması (forseps):</em> Descemet yırtıkları tek taraflı ve <strong>vertikal/oblik</strong> uzanır (Haab striaları horizontaldir).</li>
+            <li><strong>Kesin Tedavi Cerrahidir:</strong> Kornea şeffafsa içten yaklaşımla <strong>Goniotomi</strong>, kornea ödemli/bulanıksa dışarıdan yaklaşımla <strong>Trabekülotomi</strong> (veya kombine trabekülotomi-trabekülektomi).</li>
+            <li><strong>İlaç Uyarısı:</strong> Bebeklerde <strong>Alfa-2 agonistler (brimonidin) kontrendikedir</strong> (apne/koma); prostaglandin analogları ise reseptör immatüritesi nedeniyle etkisizdir.</li>
           </ul>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- KONU SONU PEKİŞTİRME: FLASHCARD + TEST -->
+  <div class="study-section">
+    <h2>🧠 Konu Sonu Aktif Tekrar: Flashcard Kartları (Tıkla &amp; Çevir)</h2>
+    <p style="font-size:13.5px; color:#475569;">Kartların üzerine tıklayarak cevabı ve klinik gerekçeyi görebilirsin.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+
+    <h2 style="margin-top:32px;">📝 Konu Sonu Mini Test (6 Soru)</h2>
+    <p style="font-size:13.5px; color:#475569;">Doğru şıkkı işaretleyerek anında açıklamayı kontrol et.</p>
+    <div class="quiz-box" id="quizContainer"></div>
+  </div>
 </div>
 
 <script>
@@ -363,6 +509,167 @@
     document.getElementById('surgLPI').setAttribute('visibility', mode === 'lpi' ? 'visible' : 'hidden');
     document.getElementById('surgTrab').setAttribute('visibility', mode === 'trab' ? 'visible' : 'hidden');
   }
+
+  const FLASHCARDS = [
+    {
+      q: "Antiglokom ilaçlardan hangisi astım/KOAH hastalarında kesinlikle kontrendikedir ve mekanizması nedir?",
+      a: "Beta blokörler (özellikle non-selektif Timolol). Siliyer cisimde hümör aköz yapımını azaltır ancak sistemik emilimle β2 blokajı yaparak bronkospazm ve bradikardi oluşturur."
+    },
+    {
+      q: "Bebeklerde ve küçük çocuklarda kesinlikle kontrendike olan glokom ilacı hangisidir, neden?",
+      a: "Alfa-2 agonistler (Brimonidin). Kan-beyin bariyerini geçerek santral sinir sistemi depresyonu, hipotansiyon, bradikardi ve apne yapar."
+    },
+    {
+      q: "Diyabetik (DM) bir hastada akut açı kapanması glokomu krizinde hangi hiperosmotik ajan kontrendikedir?",
+      a: "Oral Gliserin kontrendikedir (metabolize olarak şiddetli hiperglisemi ve diyabetik ketoasidozu tetikler). Bunun yerine IV %20 Mannitol tercih edilir."
+    },
+    {
+      q: "Akut açı kapanması glokomu krizinin ilk dakikalarında neden hemen Pilokarpin damlatılmaz?",
+      a: "GİB > 40–50 mmHg iken iris sfinkter kası iskemik ve paralitik olduğu için pilokarpin etki etmez; önce IV Mannitol + Asetazolamid ile GİB düşürülüp kornea şeffaflaşınca pilokarpin damlatılır."
+    },
+    {
+      q: "Konjenital (primer infantil) glokomun klasik klinik triadı ve Haab strialarının özelliği nedir?",
+      a: "Triad: 1. Epifora (sulanma — ilk bulgu), 2. Fotofobi, 3. Blefarospazm. Haab striaları kornea gerilmesine bağlı Descemet membranında oluşan horizontal yırtıklardır (doğum travmasında vertikal/obliktir)."
+    },
+    {
+      q: "Psödoeksfoliasyon (PEX) glokomu ile Pigmenter glokomun ön segment muayene ipuçları nelerdir?",
+      a: "PEX'te ileri yaşta lens ön kapsülü ve pupil kenarında kepek benzeri gri-beyaz materyal + zayıf zonüller; Pigmenter glokomda genç miyop erkekte kornea endotelinde dikey Krukenberg iğciği ve iris transilüminasyon defekti görülür."
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: "1. Primer açık açılı glokom (PAAG) monoterapisinde en güçlü GİB düşüşü sağlaması ve günde tek doz (akşam) kullanılması nedeniyle ilk tercih olan ilaç grubu ile yan etkisi hangi seçenekte doğru verilmiştir?",
+      opts: [
+        "Timolol — İris pigment artışı ve kirpik uzaması",
+        "Latanoprost — İris pigment artışı, kirpik uzaması ve kistoid maküler ödem",
+        "Brimonidin — Bronkospazm ve AV blok",
+        "Dorzolamid — Şiddetli akomodasyon spazmı ve retina dekolmanı",
+        "Pilokarpin — Periorbital yağ atrofisi ve poliosis"
+      ],
+      ans: 1,
+      exp: "Latanoprost (prostaglandin F2α analoğu) uveaskleral dışa akımı artırarak %25–33 GİB düşüşü sağlar ve ilk tercihtir. İriste kalıcı pigment artışı, kirpiklerde uzama/kalınlaşma, derin üst kapak sulkusu ve kistoid maküler ödem yapabilir."
+    },
+    {
+      stem: "2. 62 yaşında hipermetrop kadın hasta akşam karanlıkta sinemadan çıktıktan sonra sağ gözde şiddetli ağrı, baş ağrısı, bulantı-kusma ve ışıklar etrafında renkli haleler görme şikayetiyle başvuruyor. Muayenede kornea buzlu cam görünümünde ödemli, ön kamara çok sığ ve pupilla mid-dilate/fikse saptanıyor. Bu hastada kriz yatıştıktan sonra uygulanacak kesin tedavi ve sağlam göze yaklaşım ne olmalıdır?",
+      opts: [
+        "Sağ göze trabekülektomi, sol göze yıllık takip",
+        "Sağ göze Nd:YAG lazer periferik iridotomi, sol göze profilaktik lazer periferik iridotomi",
+        "Her iki göze ömür boyu pilokarpin tedavisi",
+        "Sağ göze goniotomi, sol göze latanoprost başlanması",
+        "Sağ göze siklokrioterapi, sol göze atropin damlatılması"
+      ],
+      ans: 1,
+      exp: "Tablo tipik Akut Açı Kapanması Glokomudur. Medikal olarak GİB düşürülüp kornea şeffaflaşınca arka ve ön kamara basıncını eşitlemek için Nd:YAG lazer periferik iridotomi yapılır; anatomik yatkınlık bilateral olduğu için sağlam göze de mutlaka profilaktik iridotomi uygulanır."
+    },
+    {
+      stem: "3. 5 aylık erkek bebek doğumdan beri olan göz sulanması, ışığa bakamama (fotofobi) ve göz kapaklarını sıkma şikayetiyle getiriliyor. Muayenede kornea çapı 13.5 mm, kornea hafif ödemli ve Descemet membranında horizontal çizgilenmeler izleniyor. En olası tanı ve ilk seçenek tedavi aşağıdakilerden hangisidir?",
+      opts: [
+        "Konjenital nazolakrimal kanal tıkanıklığı — Crigler masajı",
+        "Konjenital glokom — Trabekülotomi (veya goniotomi)",
+        "Megalokornea — Gözlük reçetesi",
+        "Bakteriyel konjonktivit — Topikal florokinolon",
+        "Konjenital katarakt — Lensektomi"
+      ],
+      ans: 1,
+      exp: "Epifora + fotofobi + blefarospazm triadı, buftalmus (>12 mm kornea) ve horizontal Haab striaları Konjenital (Primer İnfantil) Glokom için patognomoniktir. Kesin tedavisi cerrahidir (kornea bulanıksa dışarıdan trabekülotomi, şeffafsa goniotomi)."
+    },
+    {
+      stem: "4. Astım bronşiale ve kalp yetmezliği öyküsü bulunan 68 yaşındaki PAAG hastasında aşağıdaki antiglokom ilaçlardan hangisinin kullanılması kontrendikedir?",
+      opts: [
+        "Travoprost",
+        "Brinzolamid",
+        "Timolol",
+        "Brimonidin",
+        "Tafluprost"
+      ],
+      ans: 2,
+      exp: "Timolol non-selektif bir beta blokördür; nazolakrimal kanaldan emilerek sistemik dolaşıma geçer ve bronkospazm, bradikardi ile kalp yetmezliğinde kötüleşmeye neden olur."
+    },
+    {
+      stem: "5. İskemik santral retinal ven tıkanıklığı (SRVO) veya proliferatif diyabetik retinopati (PDR) zemininde iridokorneal açıda fibrovasküler membran gelişimine bağlı ortaya çıkan glokom tipi aşağıdakilerden hangisidir?",
+      opts: [
+        "Pupilla bloklu primer açı kapanması glokomu",
+        "Normal tansiyonlu glokom",
+        "Pupilla bloksuz sekonder açı kapanması glokomu (Neovasküler glokom)",
+        "Pigmenter glokom",
+        "Fakolitik açık açılı glokom"
+      ],
+      ans: 2,
+      exp: "Retinal iskemiden salınan yoğun VEGF, iriste rubeozis iridis ve açıda fibrovasküler membran oluşturur. Bu membran kasılıp irisi trabeküler ağa yapıştırarak pupilla bloku olmaksızın açıyı kapatır (Neovasküler glokom)."
+    },
+    {
+      stem: "6. Altın standart filtran glokom cerrahisi olan trabekülektomide cerrahi başarıyı düşüren en önemli neden olan subkonjonktival fibrozisi (bleb nedbeleşmesini) önlemek amacıyla ameliyat sırasında kullanılan antimetabolit ajan aşağıdakilerden hangisidir?",
+      opts: [
+        "Asetazolamid",
+        "Mitomisin-C veya 5-Florourasil",
+        "Pilokarpin",
+        "Mannitol",
+        "Siklopentolat"
+      ],
+      ans: 1,
+      exp: "Trabekülektomide oluşturulan filtrasyon blebinin fibroblast proliferasyonuyla kapanmasını önlemek için skleral flep bölgesine Mitomisin-C (MMC) veya 5-Florourasil (5-FU) uygulanır."
+    }
+  ];
+
+  const fcCont = document.getElementById('fcContainer');
+  FLASHCARDS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'fc-card';
+    card.dataset.flipped = '0';
+    card.innerHTML = `
+      <div>
+        <div class="fc-tag">KART ${idx + 1} • SORU</div>
+        <div class="fc-body">${item.q}</div>
+      </div>
+      <div class="fc-hint">Cevabı görmek için tıkla ↻</div>
+    `;
+    card.onclick = () => {
+      const isFlipped = card.dataset.flipped === '1';
+      if (!isFlipped) {
+        card.dataset.flipped = '1';
+        card.classList.add('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • CEVAP`;
+        card.querySelector('.fc-body').textContent = item.a;
+        card.querySelector('.fc-hint').textContent = 'Soruya dönmek için tıkla ↺';
+      } else {
+        card.dataset.flipped = '0';
+        card.classList.remove('flipped');
+        card.querySelector('.fc-tag').textContent = `KART ${idx + 1} • SORU`;
+        card.querySelector('.fc-body').textContent = item.q;
+        card.querySelector('.fc-hint').textContent = 'Cevabı görmek için tıkla ↻';
+      }
+    };
+    fcCont.appendChild(card);
+  });
+
+  const qCont = document.getElementById('quizContainer');
+  QUIZ.forEach((q, qIdx) => {
+    const box = document.createElement('div');
+    box.className = 'q-item';
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    box.innerHTML = `
+      <div class="q-stem">${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((opt, oIdx) => `<button class="q-opt" data-idx="${oIdx}">${letters[oIdx]}) ${opt}</button>`).join('')}
+      </div>
+      <div class="q-exp"><strong>Açıklama:</strong> ${q.exp}</div>
+    `;
+    const btns = box.querySelectorAll('.q-opt');
+    const exp = box.querySelector('.q-exp');
+    btns.forEach(btn => {
+      btn.onclick = () => {
+        const chosen = parseInt(btn.dataset.idx, 10);
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.ans) b.classList.add('correct');
+          else if (i === chosen) b.classList.add('wrong');
+        });
+        exp.classList.add('show');
+      };
+    });
+    qCont.appendChild(box);
+  });
 </script>
 </body>
 </html>
